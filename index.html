@@ -281,7 +281,95 @@ nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
 .notice-bar.paused .notice-track{animation-play-state:paused!important}
 .notice-speed{flex:none;display:flex;gap:4px;padding:4px 6px 4px 2px}
 .notice-speed button{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.22);color:inherit;font-size:17px;font-weight:900;line-height:1}
+.float-contact{position:fixed;right:14px;bottom:92px;z-index:60;display:flex;flex-direction:column;gap:12px}
+.float-contact a{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28);text-decoration:none}
+.float-contact a.wa-float{background:#25d366}.float-contact a.tg-float{background:#229ed9}
+.float-contact svg{width:32px;height:32px}
+@media(min-width:560px){.float-contact{right:calc(50% - 256px)}}
+
+/* Customer complaint box */
+.complaint-btn{display:flex;align-items:center;gap:13px;width:calc(100% - 24px);margin:14px 12px;padding:18px;border-radius:20px;text-align:left;color:#fff;background:linear-gradient(125deg,#7a2d08,#f06414 60%,#0b8a44);box-shadow:0 10px 24px rgba(240,100,20,.32);font-weight:900}
+.complaint-btn .ic{font-size:36px;flex:none;background:rgba(255,255,255,.2);border-radius:16px;width:62px;height:62px;display:grid;place-items:center}
+.complaint-btn b{font-size:20px;display:block}.complaint-btn small{font-weight:700;opacity:.94}
+.complaint-wrap{padding:14px 12px 30px}.complaint-card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 2px 12px rgba(20,50,30,.06);margin-bottom:16px}
+.complaint-card h3{font-size:21px;color:var(--dgreen)}
+.chat{display:flex;flex-direction:column;gap:9px;margin:12px 0}
+.bubble{max-width:86%;padding:12px 15px;border-radius:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.me{align-self:flex-end;background:#dcf5e3;border-bottom-right-radius:5px}
+.bubble.admin{align-self:flex-start;background:#eef4ee;border:1.5px solid #cfe6d5;border-bottom-left-radius:5px}
+.bubble small{display:block;color:var(--muted);font-weight:800;margin-bottom:4px}
+.del-btn{background:#d32f2f;color:#fff;font-weight:900;padding:11px 18px;border-radius:13px}
+.cancel-btn{width:100%;background:#fff;border:1.5px solid #d32f2f;color:#c62828;padding:15px;border-radius:16px;font-weight:900;margin-top:11px}
+.success-box{background:#e9f7ec;border:1.5px solid #8fd0a5;color:#075c33;border-radius:16px;padding:16px;font-weight:800;line-height:1.65;margin-top:14px}
+.error-box{background:#fdeceb;border:1.5px solid #f0a8a3;color:#b71c1c;border-radius:16px;padding:16px;font-weight:800;line-height:1.65;margin-top:14px}
+.red-badge{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:99px;background:#d32f2f;color:#fff;font-size:13px;font-weight:900;margin-left:5px;vertical-align:middle}
+.new-dot{color:#d32f2f;font-weight:900}
 .notice-admin-row{background:#f7f5ee;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+
+/* ===== Account extras: referral, quick actions, settings, animated light ===== */
+.acct-extras{position:relative;padding:6px 12px 26px;overflow:hidden}
+.acct-extras:before,.acct-extras:after{content:"";position:absolute;border-radius:50%;filter:blur(38px);opacity:.55;pointer-events:none;animation:acctOrb 9s ease-in-out infinite alternate!important}
+.acct-extras:before{width:210px;height:210px;background:#7CFC9B;top:40px;left:-90px}
+.acct-extras:after{width:230px;height:230px;background:#ffb3d9;bottom:120px;right:-110px;animation-delay:-4s!important}
+@keyframes acctOrb{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,34px) scale(1.18)}}
+.acct-extras>*{position:relative;z-index:1}
+.refer-card{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;color:#fff;background:linear-gradient(120deg,#045c2e,#0b9a4c 45%,#12b76a 70%,#f06414 130%);background-size:220% 220%;animation:referGlow 6s ease infinite!important;box-shadow:0 12px 30px rgba(4,92,46,.35);display:flex;gap:14px;align-items:center}
+@keyframes referGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.refer-card:before{content:"";position:absolute;inset:-40% auto -40% -30%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:lightSweep 3.4s ease-in-out infinite!important;pointer-events:none}
+@keyframes lightSweep{0%{left:-35%}55%,100%{left:115%}}
+.refer-card .gift{font-size:44px;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.refer-card h3{font-size:20px;line-height:1.3}
+.refer-card p{font-weight:700;opacity:.96;margin-top:4px;line-height:1.5}
+.refer-btn{margin-left:auto;flex:none;background:var(--orange);color:#fff;font-weight:900;font-size:16px;padding:14px 20px;border-radius:15px;box-shadow:0 8px 20px rgba(240,100,20,.5);position:relative;z-index:1}
+.acct-sec-title{font-size:19px;font-weight:900;margin:22px 4px 12px}
+.acct-sec-title.red{color:#c62828;font-size:16px}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+.qa-tile{text-align:center;font-weight:800;font-size:13.5px;padding:4px 2px;border-radius:18px}
+.qa-tile .tile{height:66px;border-radius:19px;display:grid;place-items:center;font-size:29px;margin-bottom:7px;position:relative;overflow:hidden;animation:tileGlow 5s ease-in-out infinite!important}
+.qa-tile:nth-child(2) .tile{animation-delay:-.7s!important}.qa-tile:nth-child(3) .tile{animation-delay:-1.4s!important}.qa-tile:nth-child(4) .tile{animation-delay:-2.1s!important}.qa-tile:nth-child(5) .tile{animation-delay:-2.8s!important}.qa-tile:nth-child(6) .tile{animation-delay:-3.5s!important}.qa-tile:nth-child(7) .tile{animation-delay:-4.2s!important}.qa-tile:nth-child(8) .tile{animation-delay:-4.9s!important}
+@keyframes tileGlow{0%,100%{filter:brightness(1) saturate(1);box-shadow:0 4px 12px rgba(0,0,0,.06)}50%{filter:brightness(1.16) saturate(1.35);box-shadow:0 6px 20px rgba(240,100,20,.28)}}
+.qa-tile .tile:after{content:"";position:absolute;inset:-30% auto -30% -40%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:lightSweep 4.6s ease-in-out infinite!important}
+.set-card{background:var(--card);border-radius:20px;padding:6px 16px;box-shadow:0 2px 12px rgba(20,50,30,.06);position:relative;overflow:hidden}
+.set-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,214,120,.20) 48%,rgba(140,255,190,.18) 55%,transparent 72%);background-size:250% 100%;animation:cardShine 7s ease-in-out infinite!important;pointer-events:none}
+@keyframes cardShine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+.set-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);position:relative}
+.set-row:last-child{border-bottom:0}
+.set-row .sic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:21px}
+.set-row b{font-size:16.5px;display:block}
+.set-row small{color:var(--muted);font-weight:700}
+.set-row .chev{margin-left:auto;color:var(--muted);font-size:20px;font-weight:900}
+.seg{margin-left:auto;display:flex;background:#eef1ed;border-radius:13px;padding:4px;gap:4px;flex:none}
+.seg button{padding:9px 15px;border-radius:10px;font-weight:900;font-size:15px;color:#555}
+.seg button.on{background:var(--orange);color:#fff;box-shadow:0 4px 12px rgba(240,100,20,.4)}
+.switch{margin-left:auto;width:56px;height:32px;border-radius:99px;background:#cfd5cf;position:relative;flex:none}
+.switch i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch.on{background:var(--green)}.switch.on i{left:28px}
+.faq-item{background:var(--card);border-radius:16px;margin:10px 12px;padding:4px 16px;box-shadow:0 2px 10px rgba(20,50,30,.05)}
+.faq-item summary{font-weight:900;font-size:16.5px;padding:15px 0;cursor:pointer;list-style:none}
+.faq-item p{color:var(--muted);font-weight:700;line-height:1.65;padding:0 0 16px}
+.star-row{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.star-row button{font-size:42px;color:#d8ddd8;line-height:1;padding:4px}
+.star-row button.on{color:#f5b921;text-shadow:0 3px 12px rgba(245,185,33,.55)}
+/* Dark theme (site-wide, persisted) */
+html.dark{--bg:#101812;--card:#1b2620;--text:#eef5ef;--muted:#a7b8ab;--line:#2c3d33;--dgreen:#7fe0a8}
+html.dark body{background:#0a0f0c}
+html.dark #app{background:var(--bg)}
+html.dark header.top{background:#141e17}
+html.dark .p-card,html.dark .cat-card,html.dark .cart-item,html.dark .summary,html.dark .form-card,html.dark .sheet,html.dark .list-row,html.dark .stat,html.dark .pp-item,html.dark .complaint-card,html.dark .chip,html.dark .opt-chip,html.dark .alt-btn,html.dark .admin-tabs button,html.dark .cancel-btn{background:var(--card);color:var(--text)}
+html.dark nav.bottom{background:#141e17}
+html.dark nav.bottom button{color:#cfe0d2}
+html.dark input,html.dark select,html.dark textarea{background:#223028;color:var(--text)}
+html.dark .search-box,html.dark .icon-btn{background:#223028;color:var(--text)}
+html.dark .search-box input{background:transparent}
+html.dark .login-card{background:rgba(24,36,29,.95);color:var(--text)}
+html.dark .login-logo{background:#223028}
+html.dark .qty,html.dark .seg{background:#223028}
+html.dark .qty button,html.dark .back,html.dark .heart{background:#2c3d33;color:var(--text)}
+html.dark .seg button{color:#cfe0d2}
+html.dark .bubble.me{background:#14532d}html.dark .bubble.admin{background:#223028;border-color:#2c3d33}
+html.dark .notice-admin-row{background:#223028}
+html.dark .stock{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.acct-extras:before,.acct-extras:after,.refer-card,.refer-card:before,.qa-tile .tile,.qa-tile .tile:after,.set-card:before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -293,7 +381,7 @@ nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
         <div class="logo-wrap"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0b8a44" stroke-width="2"><path d="M5 19C5 10 11 4 20 4c0 9-5 15-13 15"/><path d="M5 19c3-6 7-9 11-11"/></svg><i>খ</i></span><div class="logo"><span class="k">খিদমাহ্</span> <span class="s">সওদা বাজার</span><small>বিশ্বস্ত উৎসের অরিজিনাল পণ্য</small></div></div>
         <div class="head-btns">
           <button class="icon-btn" id="langBtn" onclick="toggleLang()" aria-label="Language">EN</button>
-          <button class="icon-btn" onclick="toast('ডার্ক মোড শীঘ্রই আসছে')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg></button>
+          <button class="icon-btn" onclick="toggleTheme()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg></button>
           <button class="icon-btn" onclick="toast('নতুন অফার চলছে! অফার পেজ দেখুন')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>
         </div>
       </div>
@@ -328,6 +416,7 @@ nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
     <div class="grid" id="beautyProducts"></div>
     <div style="text-align:center;padding:14px"><button class="big-btn" style="width:auto;padding:15px 44px" onclick="showView('offers')">আরও দেখুন</button></div>
     <div id="homeContact"></div>
+    <button class="complaint-btn" onclick="showView('complaint')"><span class="ic">📩</span><span><b>কাস্টমার অভিযোগ বক্স</b><small>কোনো সমস্যা বা অভিযোগ থাকলে এখানে টাচ করে লিখে পাঠান</small></span></button>
     <div style="height:18px"></div>
   </section>
 
@@ -359,7 +448,9 @@ nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
   </section>
 
   <section class="view" id="view-probashi"></section>
+  <section class="view" id="view-complaint"></section>
   <section class="view" id="view-account"></section>
+  <section class="view" id="view-acctsub"></section>
   <section class="view" id="view-admin"></section>
 </div>
 
@@ -371,6 +462,7 @@ nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
   <button data-nav="account" onclick="showView('account')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></span>অ্যাকাউন্ট</button>
 </nav>
 
+<div class="float-contact" id="floatContact"></div>
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -503,7 +595,18 @@ const EN_MAP={
 "নেট নেই — আগের ডেটা দেখাচ্ছে, নেট এলে আবার চলবে":"No connection — showing saved data, will resume when back online","নেট ফিরেছে":"Connection restored","দিন":"Day","পয়েন্ট":"points","পয়েন্ট যোগ হয়েছে! মোট":"points added! Total",
 "লাল":"Red","সবুজ":"Green","নীল":"Blue","কালো":"Black","হলুদ":"Yellow","গোলাপি":"Pink","আকাশি":"Sky blue","সাদা":"White","মেরুন":"Maroon","বেগুনি":"Purple","সোনালি":"Golden","কমলা":"Orange","ধূসর":"Grey","নেভি ব্লু":"Navy blue","ফ্রি সাইজ":"Free size",
 "২-৩ বছর":"2-3 years","৪-৫ বছর":"4-5 years","৬-৭ বছর":"6-7 years","৮-৯ বছর":"8-9 years","০-৬ মাস":"0-6 months","৬-১২ মাস":"6-12 months","১-২ বছর":"1-2 years",
-"শাড়ি":"Saree","মধু":"Honey","খেজুর":"Dates","বাদাম":"Nuts","তেল":"Oil","দুধ":"Milk","পানীয়":"Tea & Coffee","চকলেট":"Chocolates","খাবার":"Foods","ফ্যাশন":"Fashion","হিজাব":"Hijab","বোরকা":"Burqa","মেয়েদের পোশাক":"Women's Clothing","বাচ্চাদের পোশাক":"Kids' Clothing","ছেলেদের পোশাক":"Men's Clothing","থ্রি-পিস/কুর্তি":"Three-Piece/Kurti","বোরকা/হিজাব":"Burqa/Hijab","পারফিউম/আতর":"Perfume/Attar","চুলের যত্ন":"Hair Care","গিয়ার এন্ড গ্যাজেট":"Gear & Gadgets","বেবী আইটেম":"Baby Items","শীতের":"Winter","বিউটি কেয়ার":"Beauty Care","যেমন: মসলা Spices":"e.g. Spices","যেমন: Premium Dates 1kg":"e.g. Premium Dates 1kg","লাল, নীল, কালো":"Red, Blue, Black","S, M, L, XL, XXL / ফ্রি সাইজ":"S, M, L, XL, XXL / Free size"
+"শাড়ি":"Saree","মধু":"Honey","খেজুর":"Dates","বাদাম":"Nuts","তেল":"Oil","দুধ":"Milk","পানীয়":"Tea & Coffee","চকলেট":"Chocolates","খাবার":"Foods","ফ্যাশন":"Fashion","হিজাব":"Hijab","বোরকা":"Burqa","মেয়েদের পোশাক":"Women's Clothing","বাচ্চাদের পোশাক":"Kids' Clothing","ছেলেদের পোশাক":"Men's Clothing","থ্রি-পিস/কুর্তি":"Three-Piece/Kurti","বোরকা/হিজাব":"Burqa/Hijab","পারফিউম/আতর":"Perfume/Attar","চুলের যত্ন":"Hair Care","গিয়ার এন্ড গ্যাজেট":"Gear & Gadgets","বেবী আইটেম":"Baby Items","শীতের":"Winter","বিউটি কেয়ার":"Beauty Care","যেমন: মসলা Spices":"e.g. Spices","যেমন: Premium Dates 1kg":"e.g. Premium Dates 1kg","লাল, নীল, কালো":"Red, Blue, Black","S, M, L, XL, XXL / ফ্রি সাইজ":"S, M, L, XL, XXL / Free size",
+"কাস্টমার অভিযোগ বক্স":"Customer Complaint Box","কোনো সমস্যা বা অভিযোগ থাকলে এখানে টাচ করে লিখে পাঠান":"Tap here to write and send any problem or complaint",
+"অভিযোগ পাঠান":"Send complaint","অভিযোগ বাতিল করুন":"Cancel complaint","আপনার অভিযোগ লিখুন":"Write your complaint","অভিযোগের বিবরণ লিখুন…":"Write your complaint details…",
+"নাম (ঐচ্ছিক)":"Name (optional)","মোবাইল নম্বর * (অবশ্যই দিতে হবে)":"Mobile number * (required)","অনুগ্রহ করে আপনার কন্টাক্ট মোবাইল নাম্বার দিন। ধন্যবাদ প্রিয় কাস্টমার।":"Please give your contact mobile number. Thank you, dear customer.","আমার অভিযোগসমূহ":"My complaints","এখনো কোনো অভিযোগ পাঠাননি।":"You have not sent any complaint yet.",
+"আপনি":"You","এডমিনের উত্তর":"Admin reply","উত্তরের অপেক্ষায়":"Waiting for reply","উত্তর দেওয়া হয়েছে":"Replied","ডিলেট":"Delete","নতুন অভিযোগ":"New complaint",
+"রিপ্লাই পাঠান":"Send reply","রিপ্লাই বাতিল করুন":"Cancel reply","রিপ্লাই লিখুন…":"Write your reply…","কোনো অভিযোগ নেই এখনো।":"No complaints yet.",
+"অভিযোগ লিখুন":"Please write your complaint","রিপ্লাই লিখুন":"Please write your reply","এই অভিযোগটা ডিলেট করবেন?":"Delete this complaint?",
+"আমার অভিযোগ টি সফল ভাবে খিদমাহ্ সওদা বাজার অফিসিয়াল ওয়েবসাইটে পাঠানো হয়েছে, কিছুক্ষণ পরে উত্তর পাবেন মেসেজ অথবা ফোন কলের মাধ্যমে অনুগ্রহ করে অপেক্ষা করুন, ধন্যবাদ প্রিয় কাস্টমার।":"Your complaint has been sent successfully to the official Khidmah Sawda Bazar website. You will receive a reply shortly by message or phone call, please wait. Thank you, dear customer.",
+"কাস্টমারের অভিযোগের রিপ্লাই সফল হয়েছে":"Reply to the customer's complaint sent successfully",
+"দুঃখিত এই মূহুর্তে নেটওয়ার্কের সমস্যা অভিযোগ বা রিপ্লাই দিতে অনুগ্রহ করে আবার চেষ্টা করুন।":"Sorry, there is a network problem right now. Please try again to send your complaint or reply."
+,"বন্ধুকে রেফার করুন":"Refer a friend","বন্ধু পাবে ফ্রি ডেলিভারি, আপনি পাবেন ৳৫০০":"Your friend gets free delivery, you get ৳500","শুরু করুন":"Start","কুইক অ্যাকশন":"Quick Actions","অর্ডার":"Orders","পছন্দ":"Favourites","ঠিকানা":"Address","রেফার":"Refer","রিভিউ":"Review","সাপোর্ট":"Support","পেমেন্ট":"Payment","অ্যাপ সেটিংস":"App Settings","থিম মোড":"Theme mode","লাইট বা ডার্ক":"Light or dark","ভাষা":"Language","বাংলা বা ইংরেজি":"Bengali or English","নোটিফিকেশন":"Notifications","অফার ও অর্ডারের খবর":"Offers and order updates","যোগাযোগ করুন":"Contact us","হটলাইন ও হোয়াটসঅ্যাপ":"Hotline & WhatsApp","আমাদের সম্পর্কে":"About us","খিদমাহ্ সওদা বাজারের গল্প ও প্রতিশ্রুতি":"The story and promise of Khidmah Sawda Bazar","অ্যাপ":"App","রেটিং দিন":"Rate us","আপনার মতামত দিন":"Share your feedback","অ্যাপ শেয়ার করুন":"Share the app","বন্ধুদের সাথে শেয়ার করুন":"Share with friends","লিংক কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন":"Link copied — send it to your friends","আমার অর্ডারসমূহ":"My orders","এখনো কোনো অর্ডার করেননি।":"You have not placed any order yet.","এই ফোন থেকে করা অর্ডার এখানে দেখাবে।":"Orders placed from this phone will show here.","আমার পছন্দের পণ্য":"My favourite products","এখনো কোনো পণ্য পছন্দে যোগ করেননি।":"You have not added any favourite yet.","আমার ঠিকানা":"My address","ঠিকানা সেভ করুন":"Save address","ঠিকানা সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে":"Address saved — it will fill in at checkout","রিভিউ দিন":"Write a review","আপনার রিভিউ লিখুন…":"Write your review…","রিভিউ পাঠান":"Send review","ধন্যবাদ! আপনার রিভিউ পেয়েছি 💚":"Thank you! We received your review 💚","আগে স্টার দিয়ে রেটিং দিন":"Please tap the stars to rate first","পেমেন্ট পদ্ধতি":"Payment methods","সাধারণ জিজ্ঞাসা":"Frequently asked questions","ডার্ক মোড চালু হয়েছে":"Dark mode on","লাইট মোড চালু হয়েছে":"Light mode on","নোটিফিকেশন চালু হয়েছে":"Notifications on","নোটিফিকেশন বন্ধ হয়েছে":"Notifications off","এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই":"Notifications are not supported in this browser","নোটিফিকেশনের অনুমতি পাওয়া যায়নি":"Notification permission was not granted","হোয়াটসঅ্যাপ নম্বর শীঘ্রই যোগ হবে":"WhatsApp number coming soon","ধন্যবাদ! আপনার রেটিং সেভ হয়েছে ⭐":"Thank you! Your rating has been saved ⭐","নম্বর শীঘ্রই যোগ হবে":"Number coming soon","অর্ডারের সময় পেমেন্ট করুন":"Pay when you order","প্রবাসী পে দিয়ে পেমেন্ট করুন":"Pay with Probashi Pay","সততা আর সেবায়, সওদা সাশ্রয়ী দামে":"Honest service, groceries at fair prices",
+
 };
 const EN_PHRASES=Object.entries(EN_MAP).sort((a,b)=>b[0].length-a[0].length);
 const enDigits=s=>String(s).replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d)));
@@ -665,27 +768,70 @@ const DEFAULT_SETTINGS={shopName:"খিদমাহ্ সওদা বাজ�
  ]};
 const DISTRICTS=["Bagerhat","Bandarban","Barguna","Barishal","Bhola","Bogura","Brahmanbaria","Chandpur","Chapainababganj","Chattogram","Chuadanga","Cox's Bazar","Cumilla","Dhaka","Dinajpur","Faridpur","Feni","Gaibandha","Gazipur","Gopalganj","Habiganj","Jamalpur","Jashore","Jhalokati","Jhenaidah","Joypurhat","Khagrachhari","Khulna","Kishoreganj","Kurigram","Kushtia","Lakshmipur","Lalmonirhat","Madaripur","Magura","Manikganj","Meherpur","Moulvibazar","Munshiganj","Mymensingh","Naogaon","Narail","Narayanganj","Narsingdi","Natore","Netrokona","Nilphamari","Noakhali","Pabna","Panchagarh","Patuakhali","Pirojpur","Rajbari","Rajshahi","Rangamati","Rangpur","Satkhira","Shariatpur","Sherpur","Sirajganj","Sunamganj","Sylhet","Tangail","Thakurgaon"];
 const THANAS={
- "Jhenaidah":["Harinakundu","Jhenaidah Sadar","Kaliganj","Kotchandpur","Maheshpur","Shailkupa"],
- "Dhaka":["Dhanmondi","Gulshan","Mirpur","Mohammadpur","Motijheel","Uttara","Savar","Keraniganj","Nawabganj","Dohar","Tejgaon","Pallabi","Badda","Rampura","Jatrabari"],
- "Chattogram":["Chattogram Sadar","Patiya","Hathazari","Sitakunda","Raozan","Rangunia","Anwara","Banshkhali","Boalkhali","Chandanaish","Fatikchhari","Lohagara","Mirsharai","Sandwip","Satkania"],
- "Khulna":["Khulna Sadar","Batiaghata","Dacope","Dumuria","Dighalia","Koyra","Paikgachha","Phultala","Rupsa","Terokhada"],
- "Rajshahi":["Rajshahi Sadar","Bagha","Bagmara","Charghat","Durgapur","Godagari","Mohanpur","Paba","Puthia","Tanore"],
- "Sylhet":["Sylhet Sadar","Beanibazar","Bishwanath","Companiganj","Dakshin Surma","Fenchuganj","Golapganj","Gowainghat","Jaintiapur","Kanaighat","Osmani Nagar","Zakiganj"],
- "Barishal":["Barishal Sadar","Agailjhara","Babuganj","Bakerganj","Banaripara","Gaurnadi","Hizla","Mehendiganj","Muladi","Wazirpur"],
- "Rangpur":["Rangpur Sadar","Badarganj","Gangachara","Kaunia","Mithapukur","Pirgachha","Pirganj","Taraganj"],
- "Mymensingh":["Mymensingh Sadar","Bhaluka","Dhobaura","Fulbaria","Gaffargaon","Gauripur","Haluaghat","Ishwarganj","Muktagachha","Nandail","Phulpur","Trishal"],
- "Cumilla":["Cumilla Sadar","Barura","Brahmanpara","Burichang","Chandina","Chauddagram","Daudkandi","Debidwar","Homna","Laksam","Meghna","Muradnagar","Nangalkot","Titas"],
- "Narayanganj":["Narayanganj Sadar","Araihazar","Bandar","Rupganj","Sonargaon"],
- "Gazipur":["Gazipur Sadar","Kaliakair","Kaliganj","Kapasia","Sreepur"],
- "Jashore":["Jashore Sadar","Abhaynagar","Bagherpara","Chaugachha","Jhikargachha","Keshabpur","Manirampur","Sharsha"],
- "Bogura":["Bogura Sadar","Adamdighi","Dhunat","Dupchanchia","Gabtali","Kahaloo","Nandigram","Sariakandi","Shajahanpur","Sherpur","Shibganj","Sonatala"],
- "Kushtia":["Kushtia Sadar","Bheramara","Daulatpur","Khoksa","Kumarkhali","Mirpur"],
- "Magura":["Magura Sadar","Mohammadpur","Shalikha","Sreepur"],
- "Chuadanga":["Chuadanga Sadar","Alamdanga","Damurhuda","Jibannagar"],
- "Meherpur":["Meherpur Sadar","Gangni","Mujibnagar"],
- "Narail":["Narail Sadar","Kalia","Lohagara"],
- "Satkhira":["Satkhira Sadar","Assasuni","Debhata","Kalaroa","Kaliganj","Shyamnagar","Tala"],
- "Dinajpur":["Dinajpur Sadar","Birampur","Birganj","Biral","Bochaganj","Chirirbandar","Fulbari","Ghoraghat","Hakimpur","Kaharole","Khansama","Nawabganj","Parbatipur"]
+ "Bagerhat":["Bagerhat Sadar", "Chitalmari", "Fakirhat", "Kachua", "Mollahat", "Mongla", "Morelganj", "Rampal", "Sharankhola"],
+ "Bandarban":["Alikadam", "Bandarban Sadar", "Lama", "Naikkhongchhari", "Rowangchhari", "Ruma", "Thanchi"],
+ "Barguna":["Amtali", "Bamna", "Barguna Sadar", "Betagi", "Patharghata", "Taltali"],
+ "Barishal":["Agailjhara", "Babuganj", "Bakerganj", "Banaripara", "Barishal Sadar", "Barishal Sadar (Kotwali)", "Gaurnadi", "Hijla", "Hizla", "Mehendiganj", "Muladi", "Ujirpur", "Wazirpur"],
+ "Bhola":["Bhola Sadar", "Borhanuddin", "Charfasson", "Daulatkhan", "Lalmohan", "Monpura", "Tazumuddin"],
+ "Bogura":["Adamdighi", "Bogura Sadar", "Dhunat", "Dupchachia", "Dupchanchia", "Gabtali", "Kahaloo", "Nandigram", "Sariakandi", "Shajahanpur", "Sherpur", "Shibganj", "Sonatala"],
+ "Brahmanbaria":["Akhaura", "Ashuganj", "Banchharampur", "Bijoynagar", "Brahmanbaria Sadar", "Kasba", "Nabinagar", "Nasirnagar", "Sarail"],
+ "Chandpur":["Chandpur Sadar", "Faridganj", "Haimchar", "Hajiganj", "Kachua", "Matlab Dakkhin", "Matlab Uttar", "Shahrasti"],
+ "Chapainababganj":["Bholahat", "Chapainawabganj Sadar", "Gomastapur", "Nachole", "Shibganj"],
+ "Chattogram":["Anwara", "Banshkhali", "Boalkhali", "Chandanaish", "Chattogram Sadar", "Fatikchhari", "Hathazari", "Karnaphuli", "Lohagara", "Mirsarai", "Mirsharai", "Patiya", "Rangunia", "Raozan", "Sandwip", "Satkania", "Sitakunda"],
+ "Chuadanga":["Alamdanga", "Chuadanga Sadar", "Damurhuda", "Jibannagar"],
+ "Cox's Bazar":["Chakaria", "Coxs Bazar Sadar", "Eidgaon", "Kutubdia", "Maheshkhali", "Pekua", "Ramu", "Teknaf", "Ukhia"],
+ "Cumilla":["Adarsha Sadar", "Barura", "Brahmanpara", "Burichang", "Chandina", "Chauddagram", "Cumilla Sadar", "Daudkandi", "Debidwar", "Homna", "Laksam", "Lalmai", "Manoharganj", "Meghna", "Muradnagar", "Nangalkot", "Sadar Dakkhin", "Titas"],
+ "Dhaka":["Badda", "Dhamrai", "Dhanmondi", "Dohar", "Gulshan", "Jatrabari", "Keraniganj", "Mirpur", "Mohammadpur", "Motijheel", "Nawabganj", "Pallabi", "Rampura", "Savar", "Tejgaon", "Uttara"],
+ "Dinajpur":["Biral", "Birampur", "Birganj", "Birol", "Bochaganj", "Chirirbandar", "Dinajpur Sadar", "Fulbari", "Ghoraghat", "Hakimpur", "Kaharole", "Khansama", "Nababganj", "Nawabganj", "Parbatipur"],
+ "Faridpur":["Alfadanga", "Bhanga", "Boalmari", "Char Bhadrasan", "Faridpur Sadar", "Madhukhali", "Nagarkanda", "Sadarpur", "Saltha"],
+ "Feni":["Chhagalnaiya", "Daganbhuiyan", "Feni Sadar", "Fulgazi", "Parashuram", "Sonagazi"],
+ "Gaibandha":["Fulchhari", "Gaibandha Sadar", "Gobindaganj", "Palashbari", "Sadullapur", "Saghata", "Sundarganj"],
+ "Gazipur":["Gazipur Sadar", "Kaliakair", "Kaliganj", "Kapasia", "Sreepur"],
+ "Gopalganj":["Gopalganj Sadar", "Kashiani", "Kotalipara", "Muksudpur", "Tungipara"],
+ "Habiganj":["Ajmiriganj", "Bahubal", "Baniachong", "Chunarughat", "Habiganj Sadar", "Lakhai", "Madhabpur", "Nabiganj", "Shayestaganj"],
+ "Jamalpur":["Bakshiganj", "Dewanganj", "Islampur", "Jamalpur Sadar", "Madarganj", "Melandaha", "Sarishabari"],
+ "Jashore":["Abhaynagar", "Bagharpara", "Bagherpara", "Chaugachha", "Jashore Sadar", "Jhikargachha", "Keshabpur", "Manirampur", "Sharsha"],
+ "Jhalokati":["Jhalokathi Sadar", "Kanthalia", "Nalchhity", "Rajapur"],
+ "Jhenaidah":["Harinakundu", "Jhenaidah Sadar", "Kaliganj", "Kotchandpur", "Maheshpur", "Shailkupa"],
+ "Joypurhat":["Akkelpur", "Joypurhat Sadar", "Kalai", "Khetlal", "Panchbibi"],
+ "Khagrachhari":["Dighinala", "Guimara", "Khagrachhari Sadar", "Lakkhichhari", "Mahalchhari", "Manikchhari", "Matiranga", "Panchhari", "Ramgarh"],
+ "Khulna":["Batiaghata", "Dacope", "Dighalia", "Dumuria", "Khulna Sadar", "Koyra", "Paikgachha", "Phultala", "Rupsa", "Terokhada"],
+ "Kishoreganj":["Austagram", "Bajitpur", "Bhairab", "Hossainpur", "Itna", "Karimganj", "Katiadi", "Kishoreganj Sadar", "Kuliarchar", "Mithamain", "Nikli", "Pakundia", "Tarail"],
+ "Kurigram":["Bhurungamari", "Chilmari", "Kurigram Sadar", "Nageshwari", "Phulbari", "Rajarhat", "Rajibpur", "Roumari", "Ulipur"],
+ "Kushtia":["Bheramara", "Daulatpur", "Khoksa", "Kumarkhali", "Kushtia Sadar", "Mirpur"],
+ "Lakshmipur":["Kamalnagar", "Lakshmipur Sadar", "Raipur", "Ramganj", "Ramgati"],
+ "Lalmonirhat":["Aditmari", "Hatibandha", "Kaliganj", "Lalmonirhat Sadar", "Patgram"],
+ "Madaripur":["Dasar", "Kalkini", "Madaripur Sadar", "Rajoir", "Shibchar"],
+ "Magura":["Magura Sadar", "Mohammadpur", "Shalikha", "Sreepur"],
+ "Manikganj":["Daulatpur", "Ghior", "Harirampur", "Manikganj Sadar", "Saturia", "Shibalay", "Singair"],
+ "Meherpur":["Gangni", "Meherpur Sadar", "Mujibnagar"],
+ "Moulvibazar":["Baralekha", "Juri", "Kamalganj", "Kulaura", "Moulvibazar Sadar", "Rajnagar", "Sreemangal"],
+ "Munshiganj":["Gazaria", "Louhajang", "Munshiganj Sadar", "Sirajdikhan", "Sreenagar", "Tongibari"],
+ "Mymensingh":["Bhaluka", "Dhobaura", "Fulbaria", "Fulpur", "Gafargaon", "Gaffargaon", "Gauripur", "Gouripur", "Haluaghat", "Ishwarganj", "Muktagachha", "Mymensingh Sadar", "Nandail", "Phulpur", "Tarakanda", "Trishal"],
+ "Naogaon":["Atrai", "Badalgachhi", "Dhamoirhat", "Mahadebpur", "Manda", "Naogaon Sadar", "Niamatpur", "Patnitala", "Porsha", "Raninagar", "Sapahar"],
+ "Narail":["Kalia", "Lohagara", "Narail Sadar"],
+ "Narayanganj":["Araihazar", "Bandar", "Narayanganj Sadar", "Rupganj", "Sonargaon"],
+ "Narsingdi":["Belabo", "Manohardi", "Narsingdi Sadar", "Palash", "Raipura", "Shibpur"],
+ "Natore":["Bagatipara", "Baraigram", "Gurudaspur", "Lalpur", "Naldanga", "Natore Sadar", "Singra"],
+ "Netrokona":["Atpara", "Barhatta", "Durgapur", "Kalmakanda", "Kendua", "Khaliajuri", "Madan", "Mohanganj", "Netrakona Sadar", "Purbadhala"],
+ "Nilphamari":["Dimla", "Domar", "Jaldhaka", "Kishoreganj", "Nilphamari Sadar", "Saidpur"],
+ "Noakhali":["Begumganj", "Chatkhil", "Companiganj", "Hatiya", "Kabirhat", "Noakhali Sadar", "Senbag", "Sonaimuri", "Subarnachar"],
+ "Pabna":["Atgharia", "Bera", "Bhangura", "Chatmohar", "Faridpur", "Ishwardi", "Pabna Sadar", "Santhia", "Sujanagar"],
+ "Panchagarh":["Atowari", "Boda", "Debiganj", "Panchagarh Sadar", "Tentulia"],
+ "Patuakhali":["Bauphal", "Dashmina", "Dumki", "Galachipa", "Kalapara", "Mirzaganj", "Patuakhali Sadar", "Rangabali"],
+ "Pirojpur":["Bhandaria", "Indurkani", "Kawkhali", "Mathbaria", "Nazirpur", "Nesarabad (Swarupkathi)", "Pirojpur Sadar"],
+ "Rajbari":["Baliakandi", "Goalanda", "Kalukhali", "Pangsha", "Rajbari Sadar"],
+ "Rajshahi":["Bagha", "Bagmara", "Charghat", "Durgapur", "Godagari", "Mohanpur", "Paba", "Puthia", "Rajshahi Sadar", "Tanore"],
+ "Rangamati":["Baghaichhari", "Barkal", "Belaichhari", "Jurachhari", "Kaptai", "Kawkhali", "Langadu", "Naniarchar", "Rajasthali", "Rangamati Sadar"],
+ "Rangpur":["Badarganj", "Gangachara", "Kaunia", "Mithapukur", "Pirgachha", "Pirganj", "Rangpur Sadar", "Taraganj"],
+ "Satkhira":["Ashashuni", "Assasuni", "Debhata", "Kalaroa", "Kaliganj", "Satkhira Sadar", "Shyamnagar", "Tala"],
+ "Shariatpur":["Bhedarganj", "Damudya", "Gosairhat", "Naria", "Shariatpur Sadar", "Zajira"],
+ "Sherpur":["Jhenaigati", "Nakla", "Nalitabari", "Sherpur Sadar", "Sreebardi"],
+ "Sirajganj":["Belkuchi", "Chouhali", "Kamarkhanda", "Kazipur", "Rayganj", "Shahjadpur", "Sirajganj Sadar", "Tarash", "Ullapara"],
+ "Sunamganj":["Bishwambharpur", "Chhatak", "Derai", "Dharmapasha", "Dowarabazar", "Jagannathpur", "Jamalganj", "Madhyanagar", "Shalla", "Shantiganj", "Sunamganj Sadar", "Tahirpur"],
+ "Sylhet":["Balaganj", "Beanibazar", "Bishwanath", "Companiganj", "Dakkhin Surma", "Dakshin Surma", "Fenchuganj", "Golapganj", "Gowainghat", "Jaintapur", "Jaintiapur", "Kanaighat", "Osmani Nagar", "Osmaninagar", "Sylhet Sadar", "Zakiganj"],
+ "Tangail":["Basail", "Bhuanpur", "Delduar", "Dhanbari", "Ghatail", "Gopalpur", "Kalihati", "Madhupur", "Mirzapur", "Nagarpur", "Sakhipur", "Tangail Sadar"],
+ "Thakurgaon":["Baliadangi", "Haripur", "Pirganj", "Ranishankail", "Thakurgaon Sadar"]
 };
 const ORDER_STATUSES=["নতুন","কনফার্ম","প্যাকিং","ডেলিভারিতে","সম্পন্ন","বাতিল"];
 
@@ -709,6 +855,8 @@ let points=store.get("ksb_points",0);
 let lastCollect=store.get("ksb_last_collect","");
 let customer=store.get("ksb_customer",null);
 let checkoutInfo={name:"",mobile:"",address:"",district:"",thana:"",payment:"ক্যাশ অন ডেলিভারি",txnId:""};
+let complaintsAdmin=[],openComplaintId=null;
+let myComplaints=store.get("ksb_my_complaints",[]);
 let bannerIdx=0, adminTab="dashboard", editingProductId=null, adminAuthed=false, pinPassed=false;
 const cfg=window.FIREBASE_CONFIG||{};
 const FIREBASE_ON=!!(cfg.apiKey&&cfg.apiKey!=="YOUR_API_KEY"&&cfg.projectId&&cfg.projectId!=="YOUR_PROJECT_ID");
@@ -788,11 +936,11 @@ function initData(){
   }
   if(FIREBASE_ON&&window.firebase){
     try{
-      firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
+      firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();listenMyComplaints();
       db.collection("products").onSnapshot(s=>{if(!s.empty){products=s.docs.map(d=>normalizeProduct({id:d.id,...d.data()}));renderAll();}},e=>fbToast(e));
       db.collection("categories").onSnapshot(s=>{if(!s.empty){categories=s.docs.map(d=>normalizeCategory({id:d.id,...d.data()}));renderAll();}},e=>fbToast(e));
       db.collection("settings").doc("shop").onSnapshot(d=>{if(d.exists){settings=normalizeSettings(d.data());renderAll();}},e=>fbToast(e));
-      auth.onAuthStateChanged(u=>{if(u&&isAdminUser(u)&&pinPassed){adminAuthed=true;listenOrders();if(location.hash==="#admin")renderAdmin();}});
+      auth.onAuthStateChanged(u=>{if(u&&isAdminUser(u)&&pinPassed){adminAuthed=true;listenOrders();listenComplaints();if(location.hash==="#admin")renderAdmin();}});
       return;
     }catch(e){console.warn("Firebase init failed, demo mode",e);db=null;auth=null;
       setTimeout(()=>toast("⚠️ Firebase চালু হয়নি — firebase-config.js-এর মানগুলো চেক করুন (README ধাপ ১)"),600);}
@@ -845,6 +993,7 @@ function showView(name){
   $("bottomNav").style.display=(name==="admin")?"none":"grid";
   if(name==="cart")renderCart();
   if(name==="account")renderAccount();
+  if(name==="complaint")renderComplaint();
   if(name==="offers")renderOffers();
   if(name==="probashi")renderProbashi();
   window.scrollTo(0,0);
@@ -1054,6 +1203,7 @@ function contactSectionHTML(){
   const b=contactButtonsHTML();
   return b?`<div class="contact-wrap"><h3>📞 যোগাযোগ করুন</h3>${b}</div>`:"";
 }
+function renderFloatingContact(){const el=$("floatContact");if(!el)return;const w=whatsappLink(pp().whatsapp),t=telegramLink(pp().telegram);el.innerHTML=(w?`<a class="wa-float" href="${esc(w)}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg></a>`:"")+(t?`<a class="tg-float" href="${esc(t)}" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8L18 6.3c.4-.3-.1-.5-.6-.2L6.6 12.9 2 11.5c-1-.3-1-1 .2-1.5l18.2-7c.8-.3 1.6.2 1.5 1.4z"/></svg></a>`:"");}
 function renderHomeContact(){const el=$("homeContact");if(el)el.innerHTML=contactSectionHTML();}
 
 /* ---------- Probashi Pay (প্রবাসী পে) ---------- */
@@ -1102,7 +1252,7 @@ function renderProbashi(){
   <div class="pad" style="text-align:center"><a class="pp-cta" style="display:block" href="${esc(ppLink())}" target="_blank" rel="noopener">ডাউনলোড করুন, গর্বিত সদস্য হোন 💚</a></div>
   <div style="height:14px"></div>`;
 }
-function renderAll(){renderNotice();renderHomeContact();renderProbashiHome();renderBanner();renderStrip();renderReward();renderCats();renderHome();if($("view-offers").classList.contains("on"))renderOffers();if($("view-probashi").classList.contains("on"))renderProbashi();if($("view-account").classList.contains("on"))renderAccount();if($("view-checkout").classList.contains("on")){saveCheckoutFields();renderCheckout();}}
+function renderAll(){renderNotice();renderHomeContact();renderFloatingContact();renderProbashiHome();renderBanner();renderStrip();renderReward();renderCats();renderHome();if($("view-offers").classList.contains("on"))renderOffers();if($("view-probashi").classList.contains("on"))renderProbashi();if($("view-account").classList.contains("on"))renderAccount();if($("view-checkout").classList.contains("on")){saveCheckoutFields();renderCheckout();}}
 
 /* ---------- Cart & Checkout ---------- */
 function renderCart(){
@@ -1142,6 +1292,7 @@ function renderCheckout(){
   if(!paymentOptions().includes(checkoutInfo.payment))checkoutInfo.payment="ক্যাশ অন ডেলিভারি";
   const items=cartItems(),t=totals(),need=Math.max(0,settings.freeThreshold-t.count);
   if(customer){checkoutInfo.name=checkoutInfo.name||customer.name||"";checkoutInfo.mobile=checkoutInfo.mobile||customer.mobile||"";}
+  const _sa=store.get("ksb_address",null);if(_sa){for(const k of["name","mobile","district","thana","address"])if(!checkoutInfo[k])checkoutInfo[k]=_sa[k]||"";}
   $("view-checkout").innerHTML=`
   <div class="title-row"><button class="back" onclick="showView('cart')">‹</button><h2>চেকআউট</h2></div>
   ${items.map(({key,p,qty,size,color})=>`<div class="cart-item"><div class="thumb">${p.image?`<img src="${esc(imgSrc(p.image))}" alt="" loading="lazy" onerror="this.remove()">`:esc(p.emoji||"🛍️")}</div>
@@ -1235,6 +1386,7 @@ async function placeOrder(){
     createdAt:db?firebase.firestore.FieldValue.serverTimestamp():new Date().toISOString()};
   try{
     const id=await createOrder(order);
+    const _mo=store.get("ksb_my_orders",[]);_mo.unshift({id:String(id),total:t.total,status:"নতুন",date:new Date().toLocaleDateString(LANG==="en"?"en-GB":"bn-BD"),items:order.items.map(i=>({name:i.name,qty:i.qty}))});store.set("ksb_my_orders",_mo.slice(0,50));
     cart={};store.set("ksb_cart",cart);renderStrip();
     $("view-checkout").innerHTML=`<div class="empty"><div class="circ">✅</div><h3>অর্ডার সফল হয়েছে!</h3>
       <p style="color:var(--muted);margin-bottom:22px">ধন্যবাদ ${esc(checkoutInfo.name)} 💚<br>অর্ডার নম্বর: <b>${esc(String(id).slice(0,12))}</b><br>শীঘ্রই কল করে কনফার্ম করা হবে ইনশাআল্লাহ।</p>
@@ -1256,8 +1408,9 @@ function renderAccount(){
     <p style="margin-top:10px;font-weight:800">⭐ রিওয়ার্ড পয়েন্ট: ${bn(points)}/${bn(settings.rewardTarget)}</p></div>
     <div class="card"><h3>আমার অর্ডার</h3><p style="color:var(--muted);margin-top:6px">অর্ডারের আপডেট মোবাইলে কল/মেসেজে জানানো হবে।</p></div>
     ${contactSectionHTML()}
+    <button class="complaint-btn" onclick="showView('complaint')"><span class="ic">📩</span><span><b>কাস্টমার অভিযোগ বক্স</b><small>কোনো সমস্যা বা অভিযোগ থাকলে এখানে টাচ করে লিখে পাঠান</small></span></button>
     <div class="pad">${pp().visible?`<button class="alt-btn" style="background:#e9f7ec;border-color:#bfe6cb" onclick="location.hash='probashi-pay';showView('probashi')">💚 প্রবাসী পে — টাকা পাঠান ও মোবাইল রিচার্জ</button>`:""}
-    <button class="alt-btn" onclick="logout()">লগআউট</button></div>`;
+    <button class="alt-btn" onclick="logout()">লগআউট</button></div>`+accountExtrasHTML();
     return;
   }
   el.innerHTML=`<div class="login-wrap"><div class="login-card">
@@ -1277,7 +1430,8 @@ function renderAccount(){
     <div id="codeArea"></div>
     ${pp().visible?`<button class="alt-btn" style="background:#e9f7ec;border-color:#bfe6cb" onclick="location.hash='probashi-pay';showView('probashi')">💚 প্রবাসী পে — টাকা পাঠান ও মোবাইল রিচার্জ</button>`:""}
     ${contactButtonsHTML()?`<div style="margin-top:14px"><p style="font-weight:800;margin-bottom:10px">📞 যোগাযোগ করুন</p>${contactButtonsHTML()}</div>`:""}
-  </div></div>`;
+    <button class="complaint-btn" style="width:100%;margin:16px 0 0" onclick="showView('complaint')"><span class="ic">📩</span><span><b>কাস্টমার অভিযোগ বক্স</b><small>কোনো সমস্যা বা অভিযোগ থাকলে এখানে টাচ করে লিখে পাঠান</small></span></button>
+  </div></div>`+accountExtrasHTML();
 }
 function togglePw(){const i=$("loginPw");i.type=i.type==="password"?"text":"password";}
 async function doLogin(){
@@ -1308,6 +1462,300 @@ function verifyCode(){
   store.set("ksb_customer",customer);toast("স্বাগতম 💚");renderAccount();
 }
 function logout(){customer=null;store.set("ksb_customer",null);if(auth)auth.signOut();renderAccount();}
+
+
+
+/* ---------- Account extras: referral / quick actions / settings ---------- */
+function shopLink(){return location.protocol.indexOf("http")===0?location.origin+location.pathname:"https://khidmah-sauda-project.github.io/Khidmah-bazaar-new/";}
+async function shareShop(){
+  const url=shopLink(),data={title:"খিদমাহ্ সওদা বাজার",text:"খিদমাহ্ সওদা বাজার — সততা আর সেবায়, সওদা সাশ্রয়ী দামে। এখানে কেনাকাটা করুন: ",url};
+  if(navigator.share){try{await navigator.share(data);return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  try{await navigator.clipboard.writeText(url);}
+  catch(e){const ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(_){}ta.remove();}
+  toast("লিংক কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন");
+}
+function applyTheme(){document.documentElement.classList.toggle("dark",store.get("ksb_theme","light")==="dark");}
+function setTheme(t){store.set("ksb_theme",t);applyTheme();toast(t==="dark"?"ডার্ক মোড চালু হয়েছে":"লাইট মোড চালু হয়েছে");if($("view-account").classList.contains("on"))renderAccount();}
+function toggleTheme(){setTheme(store.get("ksb_theme","light")==="dark"?"light":"dark");}
+function setLangChoice(l){if(LANG!==l)toggleLang();if($("view-account").classList.contains("on"))renderAccount();}
+async function toggleNotif(){
+  const on=store.get("ksb_notif",false);
+  if(on){store.set("ksb_notif",false);toast("নোটিফিকেশন বন্ধ হয়েছে");renderAccount();return;}
+  if(!("Notification" in window)){toast("এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই");return;}
+  try{const perm=await Notification.requestPermission();
+    if(perm==="granted"){store.set("ksb_notif",true);toast("নোটিফিকেশন চালু হয়েছে");}
+    else toast("নোটিফিকেশনের অনুমতি পাওয়া যায়নি");
+  }catch(e){toast("এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই");}
+  renderAccount();
+}
+function accountExtrasHTML(){
+  const dark=store.get("ksb_theme","light")==="dark",notif=store.get("ksb_notif",false);
+  const qa=[["🛍️","অর্ডার","#fde8e0","openAcctSub('orders')"],["❤️","পছন্দ","#fde3ee","openAcctSub('favs')"],["📍","ঠিকানা","#e2f4e5","openAcctSub('address')"],["🏷️","রেফার","#fdf3d8","shareShop()"],["⭐","রিভিউ","#e3ecfd","openAcctSub('review')"],["🎧","সাপোর্ট","#ece4fb","showView('complaint')"],["💳","পেমেন্ট","#dcf5ec","openAcctSub('payment')"],["💬","FAQs","#eef1ed","openAcctSub('faq')"]];
+  return `<div class="acct-extras">
+  <div class="refer-card"><span class="gift">🎁</span><div><h3>বন্ধুকে রেফার করুন</h3><p>বন্ধু পাবে ফ্রি ডেলিভারি, আপনি পাবেন ৳৫০০</p></div><button class="refer-btn" onclick="shareShop()">শুরু করুন</button></div>
+  <div class="acct-sec-title">কুইক অ্যাকশন</div>
+  <div class="qa-grid">${qa.map(x=>`<button class="qa-tile" onclick="${x[3]}"><span class="tile" style="background:${x[2]}">${x[0]}</span>${x[1]}</button>`).join("")}</div>
+  <div class="acct-sec-title red">অ্যাপ সেটিংস</div>
+  <div class="set-card">
+    <div class="set-row"><span class="sic" style="background:#f3e8fd">🌗</span><span><b>থিম মোড</b><small>লাইট বা ডার্ক</small></span>
+      <span class="seg"><button class="${dark?"":"on"}" onclick="setTheme('light')" aria-label="Light">☀️</button><button class="${dark?"on":""}" onclick="setTheme('dark')" aria-label="Dark">🌙</button></span></div>
+    <div class="set-row"><span class="sic" style="background:#e3ecfd">🌐</span><span><b>ভাষা</b><small>বাংলা বা ইংরেজি</small></span>
+      <span class="seg"><button class="${LANG==="bn"?"on":""}" onclick="setLangChoice('bn')">বাং</button><button class="${LANG==="en"?"on":""}" onclick="setLangChoice('en')">EN</button></span></div>
+    <button class="set-row" onclick="toggleNotif()"><span class="sic" style="background:#fde3ee">🔔</span><span><b>নোটিফিকেশন</b><small>অফার ও অর্ডারের খবর</small></span><span class="switch ${notif?"on":""}"><i></i></span></button>
+  </div>
+  <div class="acct-sec-title red">সাপোর্ট</div>
+  <div class="set-card">
+    <button class="set-row" onclick="acctContact()"><span class="sic" style="background:#fde8e0">✉️</span><span><b>যোগাযোগ করুন</b><small>হটলাইন ও হোয়াটসঅ্যাপ</small></span><span class="chev">›</span></button>
+    <button class="set-row" onclick="openAcctSub('about')"><span class="sic" style="background:#e3ecfd">ℹ️</span><span><b>আমাদের সম্পর্কে</b><small>খিদমাহ্ সওদা বাজারের গল্প ও প্রতিশ্রুতি</small></span><span class="chev">›</span></button>
+    <button class="set-row" onclick="showView('complaint')"><span class="sic" style="background:#fde3ee">📩</span><span><b>কাস্টমার অভিযোগ বক্স</b><small>কোনো সমস্যা বা অভিযোগ থাকলে এখানে টাচ করে লিখে পাঠান</small></span><span class="chev">›</span></button>
+  </div>
+  <div class="acct-sec-title red">অ্যাপ</div>
+  <div class="set-card">
+    <button class="set-row" onclick="openRating()"><span class="sic" style="background:#fdf3d8">⭐</span><span><b>রেটিং দিন</b><small>আপনার মতামত দিন</small></span><span class="chev">›</span></button>
+    <button class="set-row" onclick="shareShop()"><span class="sic" style="background:#e2f4e5">📤</span><span><b>অ্যাপ শেয়ার করুন</b><small>বন্ধুদের সাথে শেয়ার করুন</small></span><span class="chev">›</span></button>
+  </div></div>`;
+}
+function acctContact(){
+  const w=whatsappLink(pp().whatsapp);
+  if(w){window.open(w,"_blank");return;}
+  if(contactButtonsHTML()){openSheet(`<h3>📞 যোগাযোগ করুন</h3>${contactButtonsHTML()}`);return;}
+  toast("হোয়াটসঅ্যাপ নম্বর শীঘ্রই যোগ হবে");
+}
+let _stars=0;
+function starRowHTML(){return `<div class="star-row">${[1,2,3,4,5].map(n=>`<button class="${n<=_stars?"on":""}" onclick="setStars(${n})" aria-label="${n}">★</button>`).join("")}</div>`;}
+function setStars(n){_stars=n;const el=$("starRow");if(el)el.innerHTML=starRowHTML();}
+function openRating(){_stars=store.get("ksb_rating",0);
+  openSheet(`<h3>⭐ রেটিং দিন</h3><p style="color:var(--muted);font-weight:700">খিদমাহ্ সওদা বাজার আপনার কেমন লাগলো?</p><div id="starRow">${starRowHTML()}</div>
+  <button class="big-btn" onclick="saveRating()">রেটিং দিন</button>`);}
+function saveRating(){if(!_stars){toast("আগে স্টার দিয়ে রেটিং দিন");return;}store.set("ksb_rating",_stars);closeSheet();toast("ধন্যবাদ! আপনার রেটিং সেভ হয়েছে ⭐");}
+function acctSubHead(title){return `<div class="title-row"><button class="back" onclick="showView('account')">‹</button><h2>${title}</h2></div>`;}
+function openAcctSub(kind){
+  const el=$("view-acctsub");let body="";
+  if(kind==="orders"){
+    const list=store.get("ksb_my_orders",[]);
+    body=acctSubHead("আমার অর্ডারসমূহ")+(list.length?list.map(o=>`<div class="list-row"><div class="row"><b>${esc(String(o.id).slice(0,12))}</b><span style="margin-left:auto" class="status">${esc(o.status||"নতুন")}</span></div>
+      <p style="color:var(--muted);margin-top:6px" data-no-i18n>${esc((o.items||[]).map(i=>i.name+" ×"+i.qty).join(", "))}</p>
+      <p style="margin-top:6px;font-weight:900">${money(o.total)} · <span style="color:var(--muted);font-weight:700">${esc(o.date||"")}</span></p></div>`).join("")
+      :`<div class="empty"><div class="circ">🛍️</div><h3>এখনো কোনো অর্ডার করেননি।</h3><p style="color:var(--muted);margin-bottom:20px">এই ফোন থেকে করা অর্ডার এখানে দেখাবে।</p><button class="big-btn" onclick="showView('home')">কেনাকাটা চালিয়ে যান</button></div>`);
+  }else if(kind==="favs"){
+    const list=products.filter(p=>favs.includes(p.id));
+    body=acctSubHead("আমার পছন্দের পণ্য")+(list.length?`<div class="grid">${list.map(productCard).join("")}</div>`
+      :`<div class="empty"><div class="circ">❤️</div><h3>এখনো কোনো পণ্য পছন্দে যোগ করেননি।</h3><button class="big-btn" onclick="showView('home')">কেনাকাটা চালিয়ে যান</button></div>`);
+  }else if(kind==="address"){
+    const a=store.get("ksb_address",{name:"",mobile:"",district:"",thana:"",address:""});
+    const thanas=THANAS[a.district]||[];
+    body=acctSubHead("আমার ঠিকানা")+`<div class="form-card">
+      <label>আপনার নাম *</label><input id="adName" value="${esc(a.name)}" placeholder="নাম লিখুন">
+      <label>মোবাইল নম্বর *</label><input id="adMobile" inputmode="tel" value="${esc(a.mobile)}" placeholder="01XXXXXXXXX">
+      <label>জেলা (District) *</label><select id="adDistrict" onchange="addrDistrictChange()"><option value="">জেলা বেছে নিন ⌄</option>${DISTRICTS.map(d=>`<option ${a.district===d?"selected":""}>${d}</option>`).join("")}</select>
+      <label>থানা (Thana) *</label><select id="adThana"><option value="">থানা বেছে নিন ⌄</option>${thanas.map(t=>`<option ${a.thana===t?"selected":""}>${esc(t)}</option>`).join("")}</select>
+      <label>সম্পূর্ণ ঠিকানা *</label><textarea id="adAddress" rows="2" placeholder="বাসা/হোল্ডিং, রাস্তা, এলাকা">${esc(a.address)}</textarea>
+      <button class="big-btn" style="margin-top:16px" onclick="saveAddress()">ঠিকানা সেভ করুন</button></div>`;
+  }else if(kind==="review"){
+    _stars=0;const revs=store.get("ksb_reviews",[]);
+    body=acctSubHead("রিভিউ দিন")+`<div class="form-card"><div id="starRow">${starRowHTML()}</div>
+      <textarea id="revText" rows="4" placeholder="আপনার রিভিউ লিখুন…"></textarea>
+      <button class="big-btn" style="margin-top:14px" onclick="saveReview()">রিভিউ পাঠান</button>
+      ${revs.length?`<div style="margin-top:18px">${revs.map(r=>`<p style="padding:10px 0;border-top:1px solid var(--line)"><span style="color:#f5b921">${"★".repeat(r.stars)}</span> <span data-no-i18n>${esc(r.text)}</span></p>`).join("")}</div>`:""}</div>`;
+  }else if(kind==="payment"){
+    const rows=[["💵","ক্যাশ অন ডেলিভারি","অর্ডারের সময় পেমেন্ট করুন"]];
+    for(const[k,label,ic]of MOBILE_PAYMENTS){if(!payCfg(k).visible)continue;const num=(payCfg(k).number||"").trim();
+      rows.push([ic,label,num?("নম্বর: "+num+" (Send Money)"):"নম্বর শীঘ্রই যোগ হবে"]);}
+    if(pp().visible)rows.push(["💚","প্রবাসী পে","প্রবাসী পে দিয়ে পেমেন্ট করুন"]);
+    body=acctSubHead("পেমেন্ট পদ্ধতি")+rows.map(r=>`<div class="pp-item"><span class="ic">${r[0]}</span><div><b>${r[1]}</b><p data-no-i18n>${esc(r[2])}</p></div></div>`).join("")
+      +(contactButtonsHTML()?`<div class="contact-wrap"><h3>📞 যোগাযোগ করুন</h3>${contactButtonsHTML()}</div>`:"");
+  }else if(kind==="faq"){
+    const faqs=[["ডেলিভারি চার্জ কত?","সাধারণ ডেলিভারি চার্জ "+money(settings.deliveryCharge)+"। তবে "+bn(settings.freeThreshold)+"টি বা তার বেশি পণ্য কিনলেই ডেলিভারি সম্পূর্ণ ফ্রি!"],
+    ["ডেলিভারি পেতে কতদিন লাগবে?","অর্ডারের পর আমরা কল করে কনফার্ম করবো ইনশাআল্লাহ। সাধারণত ২–৫ কর্মদিবসের মধ্যে ডেলিভারি পৌঁছে যায়।"],
+    ["কীভাবে পেমেন্ট করবো?","ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট ও প্রবাসী পে — যেকোনো মাধ্যমে পেমেন্ট করতে পারবেন।"],
+    ["আমার অর্ডার কোথায় আছে জানবো কীভাবে?","অর্ডারের আপডেট মোবাইলে কল/মেসেজে জানানো হবে। অ্যাকাউন্ট পেজের ‘অর্ডার’ অপশনেও আপনার অর্ডার দেখতে পাবেন।"],
+    ["পণ্যে সমস্যা হলে কী করবো?","কাস্টমার অভিযোগ বক্সে লিখে পাঠান, অথবা হোয়াটসঅ্যাপে মেসেজ করুন — আমরা দ্রুত সমাধান করে দেব ইনশাআল্লাহ।"]];
+    body=acctSubHead("সাধারণ জিজ্ঞাসা (FAQs)")+faqs.map(f=>`<details class="faq-item"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+  }else if(kind==="about"){
+    body=acctSubHead("আমাদের সম্পর্কে")+`<div class="pp-hero"><div class="big">🌿</div><h2>খিদমাহ্ সওদা বাজার</h2><p>সততা আর সেবায়, সওদা সাশ্রয়ী দামে</p></div>
+    <div class="card"><p style="line-height:1.8;font-weight:700">খিদমাহ্ সওদা বাজার আপনার বিশ্বস্ত অনলাইন দোকান। খেজুর, মধু, বাদাম, পারফিউম-আতর, বিউটি কেয়ার, গ্যাজেট আর ফ্যাশন-গার্মেন্টস — সবকিছু এক জায়গায়, সাশ্রয়ী দামে।</p>
+    <p style="line-height:1.8;font-weight:700;margin-top:12px">আমাদের প্রতিশ্রুতি: অরিজিনাল পণ্য, সঠিক দাম, আর কাস্টমারের সন্তুষ্টি। কোনো সমস্যা হলে অভিযোগ বক্সে লিখুন — আমরা আছি আপনার পাশে ইনশাআল্লাহ। 💚</p></div>
+    ${contactButtonsHTML()?`<div class="contact-wrap"><h3>📞 যোগাযোগ করুন</h3>${contactButtonsHTML()}</div>`:""}`;
+  }
+  el.innerHTML=body;showView("acctsub");
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav==="account"));
+}
+function addrDistrictChange(){
+  const d=$("adDistrict").value,list=THANAS[d]||[];
+  $("adThana").innerHTML=`<option value="">থানা বেছে নিন ⌄</option>`+list.map(t=>`<option>${esc(t)}</option>`).join("");
+}
+function saveAddress(){
+  const a={name:$("adName").value.trim(),mobile:$("adMobile").value.trim(),district:$("adDistrict").value,thana:$("adThana").value,address:$("adAddress").value.trim()};
+  if(!a.name||!/^01[3-9]\d{8}$/.test(a.mobile.replace(/[\s-]/g,""))){toast("নাম ও সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)");return;}
+  if(!a.district||!a.thana||!a.address){toast("জেলা, থানা ও ঠিকানা দিন");return;}
+  store.set("ksb_address",a);Object.assign(checkoutInfo,a);
+  toast("ঠিকানা সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে");showView("account");
+}
+function saveReview(){
+  if(!_stars){toast("আগে স্টার দিয়ে রেটিং দিন");return;}
+  const text=$("revText").value.trim();if(!text){toast("আপনার রিভিউ লিখুন…");return;}
+  const revs=store.get("ksb_reviews",[]);revs.unshift({stars:_stars,text,date:new Date().toISOString()});store.set("ksb_reviews",revs);
+  toast("ধন্যবাদ! আপনার রিভিউ পেয়েছি 💚");openAcctSub("review");
+}
+
+/* ---------- Customer complaint box (কাস্টমার অভিযোগ বক্স) ---------- */
+const COMPLAINT_OK="আমার অভিযোগ টি সফল ভাবে খিদমাহ্ সওদা বাজার অফিসিয়াল ওয়েবসাইটে পাঠানো হয়েছে, কিছুক্ষণ পরে উত্তর পাবেন মেসেজ অথবা ফোন কলের মাধ্যমে অনুগ্রহ করে অপেক্ষা করুন, ধন্যবাদ প্রিয় কাস্টমার।";
+const REPLY_OK="কাস্টমারের অভিযোগের রিপ্লাই সফল হয়েছে";
+const COMPLAINT_NET_ERR="দুঃখিত এই মূহুর্তে নেটওয়ার্কের সমস্যা অভিযোগ বা রিপ্লাই দিতে অনুগ্রহ করে আবার চেষ্টা করুন।";
+const demoComplaints=()=>store.get("ksb_complaints",[]);
+const saveDemoComplaints=list=>store.set("ksb_complaints",list);
+const saveMyComplaints=()=>store.set("ksb_my_complaints",myComplaints);
+function complaintDate(c){try{const d=c.createdAt&&c.createdAt.toDate?c.createdAt.toDate():new Date(c.createdAt);return isNaN(d)?"":d.toLocaleString(LANG==="en"?"en-GB":"bn-BD");}catch(e){return "";}}
+function unreadComplaints(){const list=db?complaintsAdmin:demoComplaints();return list.filter(c=>c.status==="new"&&!c.customerDeleted).length;}
+function complaintThreadsHTML(){
+  if(!myComplaints.length)return `<p style="color:var(--muted)">এখনো কোনো অভিযোগ পাঠাননি।</p>`;
+  return myComplaints.map(c=>`<div class="complaint-card">
+    <div class="chat">
+      <div class="bubble me"><small>আপনি · ${complaintDate(c)}</small><span data-no-i18n>${esc(c.message)}</span></div>
+      ${c.reply?`<div class="bubble admin"><small>এডমিনের উত্তর</small><span data-no-i18n>${esc(c.reply)}</span></div>`
+        :`<p style="color:var(--muted);font-weight:800">⏳ উত্তরের অপেক্ষায়</p>`}
+    </div>
+    <button class="del-btn" onclick="deleteMyComplaint('${c.id}')">🗑️ ডিলেট</button>
+  </div>`).join("");
+}
+function renderComplaint(){
+  const el=$("view-complaint");
+  const name=(customer&&customer.name&&customer.name!=="গ্রাহক")?customer.name:(checkoutInfo.name||"");
+  const phone=(customer&&customer.mobile)||checkoutInfo.mobile||"";
+  el.innerHTML=`<div class="title-row"><button class="back" onclick="showView('home')">‹</button><h2>📩 কাস্টমার অভিযোগ বক্স</h2></div>
+  <div class="complaint-wrap">
+    <div class="complaint-card">
+      <h3>আপনার অভিযোগ লিখুন</h3>
+      <label>নাম (ঐচ্ছিক)</label><input id="compName" value="${esc(name)}" placeholder="আপনার নাম">
+      <label>মোবাইল নম্বর * (অবশ্যই দিতে হবে)</label><input id="compPhone" inputmode="tel" value="${esc(phone)}" placeholder="01XXXXXXXXX">
+      <label>অভিযোগের বিবরণ লিখুন…</label><textarea id="compMsg" rows="5" placeholder="অভিযোগের বিবরণ লিখুন…"></textarea>
+      <div id="compResult"></div>
+      <button class="big-btn green-btn" style="margin-top:16px" onclick="sendComplaint()">📩 অভিযোগ পাঠান</button>
+      <button class="cancel-btn" onclick="cancelComplaint()">অভিযোগ বাতিল করুন</button>
+    </div>
+    <h3 style="font-size:20px;margin:6px 2px 12px">আমার অভিযোগসমূহ</h3>
+    <div id="myComplaintThreads">${complaintThreadsHTML()}</div>
+  </div>`;
+}
+function refreshMyThreads(){const el=$("myComplaintThreads");if(el)el.innerHTML=complaintThreadsHTML();}
+function cancelComplaint(){const m=$("compMsg");if(m)m.value="";const r=$("compResult");if(r)r.innerHTML="";showView("home");}
+async function sendComplaint(){
+  const name=$("compName").value.trim(),phone=$("compPhone").value.trim(),message=$("compMsg").value.trim();
+  const phoneDigits=phone.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g,"");
+  if(phoneDigits.length<11){const warn="অনুগ্রহ করে আপনার কন্টাক্ট মোবাইল নাম্বার দিন। ধন্যবাদ প্রিয় কাস্টমার।";const r=$("compResult");if(r)r.innerHTML=`<div class="error-box">⚠️ ${warn}</div>`;toast(warn);$("compPhone").focus();return;}
+  if(!message){toast("অভিযোগ লিখুন");return;}
+  const data={name,phone,message,reply:"",status:"new",createdAt:Date.now(),repliedAt:null};
+  try{
+    if(!navigator.onLine)throw new Error("offline");
+    if(db){
+      const ref=await db.collection("complaints").add(data);
+      myComplaints.unshift({id:ref.id,...data});
+    }else if(FIREBASE_ON){throw new Error("firebase-not-loaded");}
+    else{
+      data.id="comp"+Date.now();
+      const list=demoComplaints();list.unshift(data);saveDemoComplaints(list);
+      myComplaints.unshift({...data});
+    }
+  }catch(e){
+    console.warn(e);
+    const r=$("compResult");if(r)r.innerHTML=`<div class="error-box">${COMPLAINT_NET_ERR}</div>`;
+    toast(COMPLAINT_NET_ERR);return; /* লেখা থেকে যাবে, আবার চেষ্টা করা যাবে */
+  }
+  saveMyComplaints();
+  $("compMsg").value="";
+  $("compResult").innerHTML=`<div class="success-box">✅ ${COMPLAINT_OK}</div>`;
+  toast(COMPLAINT_OK);
+  refreshMyThreads();listenMyComplaints();
+}
+const _myCompUnsub={};
+function listenMyComplaints(){
+  if(!db)return;
+  myComplaints.forEach(c=>{
+    if(_myCompUnsub[c.id])return;
+    _myCompUnsub[c.id]=db.collection("complaints").doc(c.id).onSnapshot(d=>{
+      if(!d.exists)return;
+      const data=d.data(),mine=myComplaints.find(x=>x.id===c.id);
+      if(mine&&(mine.reply!==(data.reply||"")||mine.status!==data.status)){
+        mine.reply=data.reply||"";mine.status=data.status||mine.status;mine.repliedAt=data.repliedAt||null;
+        saveMyComplaints();refreshMyThreads();
+      }
+    },e=>console.warn(e));
+  });
+}
+async function deleteMyComplaint(id){
+  if(!confirm(tr("এই অভিযোগটা ডিলেট করবেন?")))return;
+  myComplaints=myComplaints.filter(c=>c.id!==id);saveMyComplaints();refreshMyThreads();
+  if(_myCompUnsub[id]){_myCompUnsub[id]();delete _myCompUnsub[id];}
+  try{
+    if(db)await db.collection("complaints").doc(id).update({customerDeleted:true});
+    else{const list=demoComplaints().map(c=>c.id===id?{...c,customerDeleted:true}:c);saveDemoComplaints(list);}
+  }catch(e){console.warn(e);} /* নিজের কপি মুছেছে; সার্ভারে ফ্ল্যাগ না গেলেও সমস্যা নেই */
+  toast("ডিলেট হয়েছে");
+}
+/* Admin side */
+function listenComplaints(){
+  if(!db||listenComplaints._on)return;listenComplaints._on=true;
+  db.collection("complaints").orderBy("createdAt","desc").onSnapshot(s=>{
+    complaintsAdmin=s.docs.map(d=>({id:d.id,...d.data()}));
+    const typing=document.activeElement&&/^replyText/.test(document.activeElement.id||"");
+    if(adminAuthed&&!typing&&$("view-admin").classList.contains("on"))renderAdmin();
+  },e=>console.warn(e));
+}
+function adminComplaintList(){return (db?complaintsAdmin:demoComplaints()).filter(c=>!c.customerDeleted);}
+function adminComplaints(){
+  const list=adminComplaintList();
+  if(!list.length)return `<p class="pad" style="color:var(--muted)">কোনো অভিযোগ নেই এখনো।</p>`;
+  return list.map(c=>`<div class="list-row">
+    <div class="row"><div><b data-no-i18n>${esc(c.name||"গ্রাহক")}</b> · <span data-no-i18n>${esc(c.phone||"")}</span><br>
+    <small style="color:var(--muted)">${complaintDate(c)}</small></div>
+    <span style="margin-left:auto" class="${c.status==="new"?"new-dot":"status"}">${c.status==="new"?"🔴 নতুন অভিযোগ":"✅ উত্তর দেওয়া হয়েছে"}</span></div>
+    <div class="chat">
+      <div class="bubble me" style="align-self:flex-start;background:#fff4e8"><small>কাস্টমার</small><span data-no-i18n>${esc(c.message)}</span></div>
+      ${c.reply?`<div class="bubble admin"><small>এডমিনের উত্তর</small><span data-no-i18n>${esc(c.reply)}</span></div>`:""}
+    </div>
+    ${openComplaintId===c.id?`
+      <label>রিপ্লাই লিখুন…</label><textarea id="replyText-${c.id}" rows="4" placeholder="রিপ্লাই লিখুন…"></textarea>
+      <div id="replyResult-${c.id}"></div>
+      <button class="big-btn green-btn" style="margin-top:14px" onclick="sendReply('${c.id}')">📩 রিপ্লাই পাঠান</button>
+      <button class="cancel-btn" onclick="openComplaintId=null;renderAdmin()">রিপ্লাই বাতিল করুন</button>`
+    :`<div class="row" style="margin-top:8px;gap:10px">
+      <button class="mini orange" style="padding:13px 20px" onclick="openComplaintId='${c.id}';renderAdmin()">💬 রিপ্লাই দিন</button>
+      <button class="del-btn" onclick="deleteComplaintAdmin('${c.id}')">🗑️ ডিলেট</button>
+    </div>`}
+  </div>`).join("");
+}
+async function sendReply(id){
+  const box=$("replyText-"+id),reply=box.value.trim();
+  if(!reply){toast("রিপ্লাই লিখুন");return;}
+  try{
+    if(!navigator.onLine)throw new Error("offline");
+    if(db)await db.collection("complaints").doc(id).update({reply,status:"replied",repliedAt:Date.now()});
+    else if(FIREBASE_ON)throw new Error("firebase-not-loaded");
+    else{
+      const list=demoComplaints().map(c=>c.id===id?{...c,reply,status:"replied",repliedAt:Date.now()}:c);
+      saveDemoComplaints(list);
+      const mine=myComplaints.find(c=>c.id===id);
+      if(mine){mine.reply=reply;mine.status="replied";saveMyComplaints();}
+    }
+  }catch(e){
+    console.warn(e);
+    const r=$("replyResult-"+id);if(r)r.innerHTML=`<div class="error-box">${COMPLAINT_NET_ERR}</div>`;
+    toast(COMPLAINT_NET_ERR);return; /* রিপ্লাইয়ের লেখা থেকে যাবে */
+  }
+  if(db){const c=complaintsAdmin.find(x=>x.id===id);if(c){c.reply=reply;c.status="replied";}}
+  openComplaintId=null;renderAdmin();toast("✅ "+REPLY_OK);
+}
+async function deleteComplaintAdmin(id){
+  if(!confirm(tr("এই অভিযোগটা ডিলেট করবেন?")))return;
+  try{
+    if(db)await db.collection("complaints").doc(id).delete();
+    else saveDemoComplaints(demoComplaints().filter(c=>c.id!==id));
+  }catch(e){toast(COMPLAINT_NET_ERR);return;}
+  complaintsAdmin=complaintsAdmin.filter(c=>c.id!==id);
+  myComplaints=myComplaints.filter(c=>c.id!==id);saveMyComplaints();
+  if(openComplaintId===id)openComplaintId=null;
+  renderAdmin();toast("ডিলেট হয়েছে");
+}
 
 /* ---------- Admin board (separate #admin) ---------- */
 /* ---------- Hidden admin entry: bags x5, greeting x3, welcome x5, then PIN ---------- */
@@ -1344,7 +1792,7 @@ function submitPin(){
   }else if(pin!==saved){pinError("পিন ভুল হয়েছে, আবার চেষ্টা করুন");return;}
   pinPassed=true;
   if(!auth){adminAuthed=true;renderAdmin();toast("স্বাগতম, এডমিন 💚");return;}
-  if(auth.currentUser&&isAdminUser(auth.currentUser)){adminAuthed=true;listenOrders();renderAdmin();toast("স্বাগতম, এডমিন 💚");return;}
+  if(auth.currentUser&&isAdminUser(auth.currentUser)){adminAuthed=true;listenOrders();listenComplaints();renderAdmin();toast("স্বাগতম, এডমিন 💚");return;}
   renderAdmin();
 }
 function renderPinPage(el){
@@ -1390,12 +1838,13 @@ function renderAdmin(){
     <div class="stat"><b>${bn(stockOut)}</b><span>স্টক আউট</span></div>
   </div>
   <div class="admin-tabs">
-    ${[["dashboard","📊 ড্যাশবোর্ড"],["orders","🧾 অর্ডার"],["products","🛍️ পণ্য"],["categories","▦ ক্যাটাগরি"],["settings","⚙️ ব্যানার ও সেটিংস"]].map(([k,l])=>`<button class="${adminTab===k?"on":""}" onclick="adminTab='${k}';renderAdmin()">${l}</button>`).join("")}
+    ${[["dashboard","📊 ড্যাশবোর্ড"],["orders","🧾 অর্ডার"],["products","🛍️ পণ্য"],["categories","▦ ক্যাটাগরি"],["complaints","📩 কাস্টমার অভিযোগ বক্স"+(unreadComplaints()?'<span class="red-badge">'+bn(unreadComplaints())+"</span>":"")],["settings","⚙️ ব্যানার ও সেটিংস"]].map(([k,l])=>`<button class="${adminTab===k?"on":""}" onclick="adminTab='${k}';renderAdmin()">${l}</button>`).join("")}
   </div>
   <div class="admin-sec ${adminTab==="dashboard"?"on":""}">${adminDashboard()}</div>
   <div class="admin-sec ${adminTab==="orders"?"on":""}">${adminOrders()}</div>
   <div class="admin-sec ${adminTab==="products"?"on":""}">${adminProducts()}</div>
   <div class="admin-sec ${adminTab==="categories"?"on":""}">${adminCategories()}</div>
+  <div class="admin-sec ${adminTab==="complaints"?"on":""}">${adminComplaints()}</div>
   <div class="admin-sec ${adminTab==="settings"?"on":""}">${adminSettings()}</div>
   <div style="height:30px"></div>`;
   if(adminTab==="settings")contactPreview();
@@ -1405,7 +1854,7 @@ async function adminLogin(){
   if(auth){
     try{const cred=await auth.signInWithEmailAndPassword($("adminEmail").value.trim(),pw);
       if(!isAdminUser(cred.user)){await auth.signOut();toast("এই ইমেইল এডমিন নয়");return;}
-      adminAuthed=true;listenOrders();renderAdmin();toast("স্বাগতম, এডমিন 💚");
+      adminAuthed=true;listenOrders();listenComplaints();renderAdmin();toast("স্বাগতম, এডমিন 💚");
     }catch(e){fbToast(e);}
     return;
   }
@@ -1625,6 +2074,7 @@ window.addEventListener("offline",netStatus);
 window.addEventListener("online",()=>toast("✅ নেট ফিরেছে"));
 
 /* ---------- Init ---------- */
+applyTheme();
 initData();
 renderAll();
 new MutationObserver(()=>{if(!applyingI18n)queueI18n();}).observe(document.body,{childList:true,subtree:true,characterData:true});
