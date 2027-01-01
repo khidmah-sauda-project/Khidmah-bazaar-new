@@ -29,7 +29,15 @@ header.top{background:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:
 .head-btns{margin-left:auto;display:flex;gap:8px}
 .icon-btn{width:42px;height:42px;border-radius:50%;background:#f0f3ef;display:grid;place-items:center;font-size:17px;font-weight:800;position:relative}
 .icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
-.loc{color:#3d4a3f;font-weight:700;margin:10px 0 12px;font-size:15px}
+.loc{color:#3d4a3f;font-weight:700;margin:6px 0 8px;font-size:15px;cursor:pointer;padding:6px 2px;-webkit-tap-highlight-color:transparent}
+.loc-sheet h3{font-size:21px;color:var(--dgreen,#045c2e)}
+.loc-sheet .sub{color:var(--muted);font-weight:600;line-height:1.6;margin-top:6px}
+.geo-btn{width:100%;margin-top:16px;padding:15px;border-radius:16px;border:1.5px solid var(--green);background:#eaf6ee;color:var(--green);font-weight:900;font-size:16px}
+.loc-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin:18px 0 4px}
+.loc-divider:before,.loc-divider:after{content:"";flex:1;border-top:1.5px solid var(--line)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.loc-grid select{padding:14px 10px;font-weight:700}
+.loc-later{width:100%;padding:13px;font-weight:800;color:var(--muted);background:none}
 .search-row{display:flex;gap:10px}
 .search-box{flex:1;display:flex;align-items:center;gap:8px;background:#eef2ec;border-radius:16px;padding:0 14px}
 .search-box input{border:0;background:transparent;padding:14px 0}
@@ -378,14 +386,14 @@ html.dark .stock{color:var(--muted)}
   <section class="view on" id="view-home">
     <header class="top">
       <div class="logo-row">
-        <div class="logo-wrap"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0b8a44" stroke-width="2"><path d="M5 19C5 10 11 4 20 4c0 9-5 15-13 15"/><path d="M5 19c3-6 7-9 11-11"/></svg><i>খ</i></span><div class="logo"><span class="k">খিদমাহ্</span> <span class="s">সওদা বাজার</span><small>বিশ্বস্ত উৎসের অরিজিনাল পণ্য</small></div></div>
+        <div class="logo-wrap"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0b8a44" stroke-width="2"><path d="M5 19C5 10 11 4 20 4c0 9-5 15-13 15"/><path d="M5 19c3-6 7-9 11-11"/></svg><i id="logoBadge" data-no-i18n>খ</i></span><div class="logo"><span class="k">খিদমাহ্</span> <span class="s">সওদা বাজার</span><small>বিশ্বস্ত উৎসের অরিজিনাল পণ্য</small></div></div>
         <div class="head-btns">
           <button class="icon-btn" id="langBtn" onclick="toggleLang()" aria-label="Language">EN</button>
           <button class="icon-btn" onclick="toggleTheme()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg></button>
           <button class="icon-btn" onclick="toast('নতুন অফার চলছে! অফার পেজ দেখুন')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button>
         </div>
       </div>
-      <div class="loc"><span style="color:var(--orange)">●</span> <span id="locText">আপনার লোকেশন দিন</span> ⌄</div>
+      <div class="loc" onclick="openLocationSheet()" role="button" aria-label="আপনার লোকেশন দিন"><span style="color:var(--orange)">📍</span> <span id="locText">আপনার লোকেশন দিন</span> ⌄</div>
       <div class="search-row">
         <div class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b8a44" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="পণ্য খুঁজুন" onfocus="showView('search')"></div>
         <button class="voice" onclick="voiceSearch()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -605,7 +613,7 @@ const EN_MAP={
 "আমার অভিযোগ টি সফল ভাবে খিদমাহ্ সওদা বাজার অফিসিয়াল ওয়েবসাইটে পাঠানো হয়েছে, কিছুক্ষণ পরে উত্তর পাবেন মেসেজ অথবা ফোন কলের মাধ্যমে অনুগ্রহ করে অপেক্ষা করুন, ধন্যবাদ প্রিয় কাস্টমার।":"Your complaint has been sent successfully to the official Khidmah Sawda Bazar website. You will receive a reply shortly by message or phone call, please wait. Thank you, dear customer.",
 "কাস্টমারের অভিযোগের রিপ্লাই সফল হয়েছে":"Reply to the customer's complaint sent successfully",
 "দুঃখিত এই মূহুর্তে নেটওয়ার্কের সমস্যা অভিযোগ বা রিপ্লাই দিতে অনুগ্রহ করে আবার চেষ্টা করুন।":"Sorry, there is a network problem right now. Please try again to send your complaint or reply."
-,"বন্ধুকে রেফার করুন":"Refer a friend","বন্ধু পাবে ফ্রি ডেলিভারি, আপনি পাবেন ৳৫০০":"Your friend gets free delivery, you get ৳500","শুরু করুন":"Start","কুইক অ্যাকশন":"Quick Actions","অর্ডার":"Orders","পছন্দ":"Favourites","ঠিকানা":"Address","রেফার":"Refer","রিভিউ":"Review","সাপোর্ট":"Support","পেমেন্ট":"Payment","অ্যাপ সেটিংস":"App Settings","থিম মোড":"Theme mode","লাইট বা ডার্ক":"Light or dark","ভাষা":"Language","বাংলা বা ইংরেজি":"Bengali or English","নোটিফিকেশন":"Notifications","অফার ও অর্ডারের খবর":"Offers and order updates","যোগাযোগ করুন":"Contact us","হটলাইন ও হোয়াটসঅ্যাপ":"Hotline & WhatsApp","আমাদের সম্পর্কে":"About us","খিদমাহ্ সওদা বাজারের গল্প ও প্রতিশ্রুতি":"The story and promise of Khidmah Sawda Bazar","অ্যাপ":"App","রেটিং দিন":"Rate us","আপনার মতামত দিন":"Share your feedback","অ্যাপ শেয়ার করুন":"Share the app","বন্ধুদের সাথে শেয়ার করুন":"Share with friends","লিংক কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন":"Link copied — send it to your friends","আমার অর্ডারসমূহ":"My orders","এখনো কোনো অর্ডার করেননি।":"You have not placed any order yet.","এই ফোন থেকে করা অর্ডার এখানে দেখাবে।":"Orders placed from this phone will show here.","আমার পছন্দের পণ্য":"My favourite products","এখনো কোনো পণ্য পছন্দে যোগ করেননি।":"You have not added any favourite yet.","আমার ঠিকানা":"My address","ঠিকানা সেভ করুন":"Save address","ঠিকানা সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে":"Address saved — it will fill in at checkout","রিভিউ দিন":"Write a review","আপনার রিভিউ লিখুন…":"Write your review…","রিভিউ পাঠান":"Send review","ধন্যবাদ! আপনার রিভিউ পেয়েছি 💚":"Thank you! We received your review 💚","আগে স্টার দিয়ে রেটিং দিন":"Please tap the stars to rate first","পেমেন্ট পদ্ধতি":"Payment methods","সাধারণ জিজ্ঞাসা":"Frequently asked questions","ডার্ক মোড চালু হয়েছে":"Dark mode on","লাইট মোড চালু হয়েছে":"Light mode on","নোটিফিকেশন চালু হয়েছে":"Notifications on","নোটিফিকেশন বন্ধ হয়েছে":"Notifications off","এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই":"Notifications are not supported in this browser","নোটিফিকেশনের অনুমতি পাওয়া যায়নি":"Notification permission was not granted","হোয়াটসঅ্যাপ নম্বর শীঘ্রই যোগ হবে":"WhatsApp number coming soon","ধন্যবাদ! আপনার রেটিং সেভ হয়েছে ⭐":"Thank you! Your rating has been saved ⭐","নম্বর শীঘ্রই যোগ হবে":"Number coming soon","অর্ডারের সময় পেমেন্ট করুন":"Pay when you order","প্রবাসী পে দিয়ে পেমেন্ট করুন":"Pay with Probashi Pay","সততা আর সেবায়, সওদা সাশ্রয়ী দামে":"Honest service, groceries at fair prices",
+,"বন্ধুকে রেফার করুন":"Refer a friend","বন্ধু পাবে ফ্রি ডেলিভারি, আপনি পাবেন ৳৫০০":"Your friend gets free delivery, you get ৳500","শুরু করুন":"Start","কুইক অ্যাকশন":"Quick Actions","অর্ডার":"Orders","পছন্দ":"Favourites","ঠিকানা":"Address","রেফার":"Refer","রিভিউ":"Review","সাপোর্ট":"Support","পেমেন্ট":"Payment","অ্যাপ সেটিংস":"App Settings","থিম মোড":"Theme mode","লাইট বা ডার্ক":"Light or dark","ভাষা":"Language","বাংলা বা ইংরেজি":"Bengali or English","নোটিফিকেশন":"Notifications","অফার ও অর্ডারের খবর":"Offers and order updates","যোগাযোগ করুন":"Contact us","হটলাইন ও হোয়াটসঅ্যাপ":"Hotline & WhatsApp","আমাদের সম্পর্কে":"About us","খিদমাহ্ সওদা বাজারের গল্প ও প্রতিশ্রুতি":"The story and promise of Khidmah Sawda Bazar","অ্যাপ":"App","রেটিং দিন":"Rate us","আপনার মতামত দিন":"Share your feedback","অ্যাপ শেয়ার করুন":"Share the app","বন্ধুদের সাথে শেয়ার করুন":"Share with friends","লিংক কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন":"Link copied — send it to your friends","আমার অর্ডারসমূহ":"My orders","এখনো কোনো অর্ডার করেননি।":"You have not placed any order yet.","এই ফোন থেকে করা অর্ডার এখানে দেখাবে।":"Orders placed from this phone will show here.","আমার পছন্দের পণ্য":"My favourite products","এখনো কোনো পণ্য পছন্দে যোগ করেননি।":"You have not added any favourite yet.","আমার ঠিকানা":"My address","ঠিকানা সেভ করুন":"Save address","ঠিকানা সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে":"Address saved — it will fill in at checkout","রিভিউ দিন":"Write a review","আপনার রিভিউ লিখুন…":"Write your review…","রিভিউ পাঠান":"Send review","ধন্যবাদ! আপনার রিভিউ পেয়েছি 💚":"Thank you! We received your review 💚","আগে স্টার দিয়ে রেটিং দিন":"Please tap the stars to rate first","পেমেন্ট পদ্ধতি":"Payment methods","সাধারণ জিজ্ঞাসা":"Frequently asked questions","ডার্ক মোড চালু হয়েছে":"Dark mode on","লাইট মোড চালু হয়েছে":"Light mode on","নোটিফিকেশন চালু হয়েছে":"Notifications on","নোটিফিকেশন বন্ধ হয়েছে":"Notifications off","এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই":"Notifications are not supported in this browser","নোটিফিকেশনের অনুমতি পাওয়া যায়নি":"Notification permission was not granted","হোয়াটসঅ্যাপ নম্বর শীঘ্রই যোগ হবে":"WhatsApp number coming soon","ধন্যবাদ! আপনার রেটিং সেভ হয়েছে ⭐":"Thank you! Your rating has been saved ⭐","নম্বর শীঘ্রই যোগ হবে":"Number coming soon","অর্ডারের সময় পেমেন্ট করুন":"Pay when you order","প্রবাসী পে দিয়ে পেমেন্ট করুন":"Pay with Probashi Pay","সততা আর সেবায়, সওদা সাশ্রয়ী দামে":"Honest service, groceries at fair prices","সঠিক ডেলিভারি চার্জ ও সময় দেখাতে আপনার জেলা ও থানা বাছুন। চেকআউটে এটা নিজে থেকে বসে যাবে।":"Choose your district and thana to see the correct delivery charge and time. It will fill in automatically at checkout.","বর্তমান লোকেশন ব্যবহার করুন":"Use current location","অথবা নিজে বাছুন":"or choose yourself","জেলা বাছুন":"Choose district","আগে জেলা বাছুন":"Choose district first","থানা / উপজেলা":"Thana / Upazila","লোকেশন সেভ করুন":"Save location","পরে করব":"Do it later","লোকেশন সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে":"Location saved — it will fill in at checkout","লোকেশন খোঁজা হচ্ছে…":"Finding your location…","লোকেশন পাওয়া গেছে — জেলা ও থানা মিলিয়ে সেভ করুন":"Location found — check district and thana, then save","লোকেশন পাওয়া যায়নি — নিজে জেলা ও থানা বাছুন":"Could not get your location — please choose district and thana yourself","এই ফোনে লোকেশন সাপোর্ট নেই — নিজে জেলা ও থানা বাছুন":"Location is not supported on this phone — please choose district and thana yourself",
 
 };
 const EN_PHRASES=Object.entries(EN_MAP).sort((a,b)=>b[0].length-a[0].length);
@@ -653,6 +661,7 @@ function applyI18n(){
       }
     });
     const btn=$("langBtn");if(btn)btn.textContent=LANG==="en"?"বাংলা":"EN";
+    const badge=$("logoBadge");if(badge){const bl=LANG==="en"?"K":"খ";if(badge.textContent!==bl)badge.textContent=bl;}
     document.documentElement.lang=LANG==="en"?"en":"bn";
   }finally{applyingI18n=false;}
 }
@@ -1365,7 +1374,7 @@ function openDistrictPicker(){
   openSheet(`<h3>জেলা বেছে নিন</h3><input placeholder="লিখে খুঁজুন" oninput="filterPicks(this.value)">
   <div id="pickList">${DISTRICTS.map(d=>`<button class="pick ${checkoutInfo.district===d?"sel":""}" data-v="${d}" onclick="pickDistrict('${d}')">${d}<span>${checkoutInfo.district===d?"✓":""}</span></button>`).join("")}</div>`);
 }
-function pickDistrict(d){checkoutInfo.district=d;checkoutInfo.thana="";$("locText").textContent=d;closeSheet();renderCheckout();}
+function pickDistrict(d){checkoutInfo.district=d;checkoutInfo.thana="";if(!savedLocation())$("locText").textContent=d;closeSheet();renderCheckout();}
 function openThanaPicker(){
   saveCheckoutFields();
   const list=THANAS[checkoutInfo.district]||[];
@@ -1374,6 +1383,113 @@ function openThanaPicker(){
 }
 function pickThana(t){checkoutInfo.thana=t;closeSheet();renderCheckout();}
 function filterPicks(q){q=q.toLowerCase();document.querySelectorAll("#pickList .pick").forEach(b=>b.style.display=b.dataset.v.toLowerCase().includes(q)?"flex":"none");}
+/* ---------- Location sheet (আপনার লোকেশন দিন) ---------- */
+function savedLocation(){
+  const l=store.get("ksb_location",null);
+  if(l&&l.district&&l.thana)return l;
+  const a=store.get("ksb_address",null);
+  if(a&&a.district&&a.thana)return{district:a.district,thana:a.thana};
+  return null;
+}
+function renderLocText(){
+  const el=$("locText");if(!el)return;
+  const l=savedLocation();
+  el.textContent=l?(l.thana+", "+l.district):"আপনার লোকেশন দিন";
+}
+function locSaveState(){
+  const d=$("locDistrict"),t=$("locThana"),b=$("locSave");
+  if(b)b.disabled=!(d&&d.value&&t&&t.value);
+}
+function locThanaOptions(district,selected){
+  const list=THANAS[district]||[];
+  return `<option value="">${district?"থানা বেছে নিন ⌄":"আগে জেলা বাছুন"}</option>`+
+    list.map(t=>`<option value="${esc(t)}" ${t===selected?"selected":""}>${esc(t)}</option>`).join("");
+}
+function openLocationSheet(){
+  const cur=savedLocation()||{district:checkoutInfo.district||"",thana:checkoutInfo.thana||""};
+  openSheet(`<div class="loc-sheet">
+    <h3>📍 আপনার লোকেশন দিন</h3>
+    <p class="sub">সঠিক ডেলিভারি চার্জ ও সময় দেখাতে আপনার জেলা ও থানা বাছুন। চেকআউটে এটা নিজে থেকে বসে যাবে।</p>
+    <button class="geo-btn" id="geoBtn" onclick="useCurrentLocation()">◎ বর্তমান লোকেশন ব্যবহার করুন</button>
+    <div class="loc-divider">অথবা নিজে বাছুন</div>
+    <div class="loc-grid">
+      <div><label>জেলা *</label><select id="locDistrict" onchange="locDistrictChange()"><option value="">জেলা বাছুন</option>${DISTRICTS.map(d=>`<option value="${esc(d)}" ${d===cur.district?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+      <div><label>থানা / উপজেলা *</label><select id="locThana" onchange="locSaveState()">${locThanaOptions(cur.district,cur.thana)}</select></div>
+    </div>
+    <button class="big-btn green-btn" id="locSave" style="margin-top:18px" onclick="saveLocation()">লোকেশন সেভ করুন</button>
+    <button class="loc-later" onclick="closeSheet()">পরে করব</button>
+  </div>`);
+  locSaveState();applyI18n();
+}
+function locDistrictChange(){
+  const d=$("locDistrict").value;
+  $("locThana").innerHTML=locThanaOptions(d,"");
+  locSaveState();applyI18n();
+}
+function saveLocation(){
+  const district=$("locDistrict").value,thana=$("locThana").value;
+  if(!district||!thana)return;
+  store.set("ksb_location",{district,thana});
+  const a=store.get("ksb_address",{name:"",mobile:"",district:"",thana:"",address:""});
+  a.district=district;a.thana=thana;store.set("ksb_address",a);
+  checkoutInfo.district=district;checkoutInfo.thana=thana;
+  renderLocText();closeSheet();
+  toast("লোকেশন সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে");
+}
+const _normPlace=s=>String(s||"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\b(district|upazila|thana|sadar|division|city|municipality|paurashava)\b/g," ").replace(/\s+/g," ").trim();
+const _DISTRICT_ALIAS={chittagong:"Chattogram",comilla:"Cumilla",jessore:"Jashore",bogra:"Bogura",barisal:"Barishal","cox bazar":"Cox's Bazar",coxsbazar:"Cox's Bazar",chapainawabganj:"Chapainababganj",nawabganj:"Chapainababganj",khagrachari:"Khagrachhari",moulvibazar:"Moulvibazar",maulvibazar:"Moulvibazar",lakshmipur:"Lakshmipur",laxmipur:"Lakshmipur",netrokona:"Netrokona",netrakona:"Netrokona",jhalakathi:"Jhalokati",jhalokathi:"Jhalokati",brahmanbaria:"Brahmanbaria","b baria":"Brahmanbaria"};
+function matchDistrict(candidates){
+  for(const c of candidates){
+    const n=_normPlace(c);if(!n)continue;
+    if(_DISTRICT_ALIAS[n])return _DISTRICT_ALIAS[n];
+    const hit=DISTRICTS.find(d=>_normPlace(d)===n||_normPlace(d).replace(/ /g,"")===n.replace(/ /g,""));
+    if(hit)return hit;
+  }
+  for(const c of candidates){
+    const n=_normPlace(c);if(!n)continue;
+    const hit=DISTRICTS.find(d=>{const dn=_normPlace(d);return dn&&(n.includes(dn)||dn.includes(n));});
+    if(hit)return hit;
+  }
+  return "";
+}
+function matchThana(district,candidates){
+  const list=THANAS[district]||[];
+  for(const c of candidates){
+    const n=_normPlace(c);if(!n)continue;
+    const hit=list.find(t=>_normPlace(t)===n||_normPlace(t).replace(/ /g,"")===n.replace(/ /g,""));
+    if(hit)return hit;
+  }
+  for(const c of candidates){
+    const n=_normPlace(c);if(!n)continue;
+    const hit=list.find(t=>{const tn=_normPlace(t);return tn&&tn.length>3&&(n.includes(tn)||tn.includes(n));});
+    if(hit)return hit;
+  }
+  return "";
+}
+async function useCurrentLocation(){
+  const btn=$("geoBtn");
+  if(!navigator.geolocation){toast("এই ফোনে লোকেশন সাপোর্ট নেই — নিজে জেলা ও থানা বাছুন");return;}
+  if(btn){btn.disabled=true;btn.textContent="◎ "+tr("লোকেশন খোঁজা হচ্ছে…");}
+  const done=()=>{if(btn){btn.disabled=false;btn.textContent="◎ "+tr("বর্তমান লোকেশন ব্যবহার করুন");}};
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{
+      const{latitude,longitude}=pos.coords;
+      const r=await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+latitude+"&longitude="+longitude+"&localityLanguage=en");
+      const j=await r.json();
+      const cand=[j.locality,j.city,j.principalSubdivision];
+      const adm=(j.localityInfo&&j.localityInfo.administrative)||[];
+      adm.forEach(a=>cand.push(a.name));
+      const district=matchDistrict(cand);
+      if(!district)throw new Error("no-match");
+      const thana=matchThana(district,cand);
+      $("locDistrict").value=district;
+      $("locThana").innerHTML=locThanaOptions(district,thana);
+      locSaveState();applyI18n();done();
+      toast("লোকেশন পাওয়া গেছে — জেলা ও থানা মিলিয়ে সেভ করুন");
+    }catch(e){done();toast("লোকেশন পাওয়া যায়নি — নিজে জেলা ও থানা বাছুন");}
+  },()=>{done();toast("লোকেশন পাওয়া যায়নি — নিজে জেলা ও থানা বাছুন");},
+  {timeout:10000,maximumAge:300000});
+}
 async function placeOrder(){
   saveCheckoutFields();
   const items=cartItems(),t=totals();
@@ -2076,6 +2192,8 @@ window.addEventListener("online",()=>toast("✅ নেট ফিরেছে"));
 /* ---------- Init ---------- */
 applyTheme();
 initData();
+renderLocText();
+{const _l=savedLocation();if(_l){checkoutInfo.district=checkoutInfo.district||_l.district;checkoutInfo.thana=checkoutInfo.thana||_l.thana;}}
 renderAll();
 new MutationObserver(()=>{if(!applyingI18n)queueI18n();}).observe(document.body,{childList:true,subtree:true,characterData:true});
 applyI18n();
