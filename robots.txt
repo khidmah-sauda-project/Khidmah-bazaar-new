@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://khidmah-sauda-project.github.io/Khidmah-bazaar-new/sitemap.xml
