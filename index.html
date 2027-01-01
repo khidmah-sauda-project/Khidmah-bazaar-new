@@ -147,6 +147,11 @@ nav.bottom button.on{color:var(--green)}nav.bottom button.on .ic{background:#dff
 .pp-agent h3{font-size:25px;line-height:1.35}.pp-agent .cash{font-size:22px;font-weight:900;color:#ffe9a8;margin:10px 0}
 .pp-contact{display:grid;gap:11px;margin:14px 16px}
 .pp-contact a{display:block;text-align:center;font-weight:900;font-size:17px;padding:16px;border-radius:16px;text-decoration:none;color:#fff}
+.contact-row{display:flex;gap:10px;flex-wrap:wrap}
+.contact-row a{flex:1 1 140px;display:block;text-align:center;font-weight:900;font-size:16px;padding:15px 10px;border-radius:16px;text-decoration:none;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.contact-row a.wa-btn{background:#25d366}.contact-row a.tg-btn{background:#229ed9}
+.contact-wrap{margin:14px 16px}.contact-wrap h3{font-size:19px;margin-bottom:10px}
+.p-name{display:block;color:var(--ink,#1c2b1f);visibility:visible;opacity:1}
 .pay-note{background:#e9f7ec;border:1.5px solid #bfe6cb;border-radius:16px;padding:15px;margin-top:12px;line-height:1.6}
 .pay-note a{color:var(--dgreen);font-weight:900}
 .fashion-banner{margin:14px 16px;border-radius:22px;color:#fff;background:radial-gradient(circle at 88% 10%,#ffd9ec 0,#c2185b 26%,transparent 52%),linear-gradient(125deg,#4a1030,#8e1450 55%,#f06414);padding:22px 20px;box-shadow:0 10px 26px rgba(142,20,80,.28);cursor:pointer;position:relative;overflow:hidden}
@@ -241,7 +246,7 @@ header.top{background:#faf7f0;border-bottom:0}
 .banner{padding:0;min-height:150px;background:#064e2b}
 .banner-track{display:flex;transition:transform .65s ease}
 .banner-slide{min-width:100%;position:relative;min-height:150px;padding:20px 16px;overflow:hidden;background:linear-gradient(100deg,#043d22 0%,#0b6b3a 52%,rgba(11,107,58,.25) 100%)}
-.banner-slide img{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:cover;z-index:0}
+.banner-slide img{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:cover;object-position:center;z-index:0}
 .banner-slide:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#043d22 34%,rgba(4,61,34,.88) 52%,rgba(4,61,34,0) 78%);z-index:1}
 .banner-slide h2,.banner-slide p{position:relative;z-index:2}
 .banner-slide h2{color:#fff;font-size:clamp(18px,5.4vw,23px);max-width:62%}
@@ -251,12 +256,12 @@ header.top{background:#faf7f0;border-bottom:0}
 .progress i,.toast{transition:none!important}
 .p-img{background:#f1ece1;font-size:40px}
 .p-img:after{display:none}
-.p-img img,.cat-chip .tile img,.cat-card .tile img{width:100%;height:100%;object-fit:cover;display:block}
+.p-img img,.cat-chip .tile img,.cat-card .tile img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .cat-chip .tile,.cat-card .tile{overflow:hidden;background:#f1ece1;padding:0}
 .price-row{white-space:nowrap;overflow:hidden}
 .price{font-size:16.5px}.old{font-size:11.5px}
 .fashion-banner{background:#4a1030}
-.fashion-banner .fb-img{position:absolute;inset:0 0 0 auto;width:52%;height:100%;object-fit:cover;opacity:.92}
+.fashion-banner .fb-img{position:absolute;inset:0 0 0 auto;width:52%;height:100%;object-fit:cover;object-position:center;opacity:.92}
 .fashion-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3d0d29 36%,rgba(61,13,41,.88) 55%,rgba(61,13,41,0) 82%);z-index:1}
 .fashion-banner>*{position:relative;z-index:2}
 .fashion-banner .art{display:none}
@@ -264,7 +269,7 @@ header.top{background:#faf7f0;border-bottom:0}
 nav.bottom{background:#fff}
 nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
 .cart-item .thumb{overflow:hidden;background:#f1ece1}
-.cart-item .thumb img{width:100%;height:100%;object-fit:cover}
+.cart-item .thumb img{width:100%;height:100%;object-fit:cover;object-position:center}
 
 /* Running notice board above banner */
 .notice-bar{margin:10px 12px 0;border-radius:12px;display:flex;align-items:center;overflow:hidden;min-height:38px}
@@ -322,6 +327,8 @@ nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
     <div class="sec-head"><h3>বিউটি কেয়ার Beauty</h3><button onclick="openCategory('beauty')">সব দেখুন</button></div>
     <div class="grid" id="beautyProducts"></div>
     <div style="text-align:center;padding:14px"><button class="big-btn" style="width:auto;padding:15px 44px" onclick="showView('offers')">আরও দেখুন</button></div>
+    <div id="homeContact"></div>
+    <div style="height:18px"></div>
   </section>
 
   <section class="view" id="view-categories"><div class="page-title">ক্যাটাগরি</div><div class="cat-grid" id="catGrid"></div></section>
@@ -367,7 +374,40 @@ nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="firebase-config.js"></script>
+<script>
+// ============================================================
+// খিদমাহ্ সওদা বাজার — Firebase কনফিগ
+// ------------------------------------------------------------
+// এখানে আপনার নিজের Firebase প্রজেক্টের কনফিগ বসান।
+// কোথায় পাবেন: Firebase Console → Project settings (⚙️)
+//   → General → Your apps → Web app (</>) → SDK setup and configuration
+//   → Config অপশনে যে কোড দেখাবে, সেখান থেকে মানগুলো কপি করুন।
+//
+// যতক্ষণ নিচের মানগুলো "YOUR_..." থাকবে, ওয়েবসাইট ডেমো মোডে চলবে
+// (ডেটা ফোনের ব্রাউজারেই থাকবে)। আসল মান বসালেই Firebase চালু হবে।
+//
+// ⚠️ এই ফাইলটা GitHub রিপোতে (Khidmah-bazaar-new) index.html-এর
+//    পাশেই আপলোড করতে হবে — শুধু index.html তুললে ডেমো মোডেই থাকবে।
+//    ধাপে ধাপে নির্দেশনা README.md-তে আছে।
+// ============================================================
+
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBxYXh1IOO_tHmu6u-Jp__to9Zwb1tVatU",
+  authDomain: "khidmah-sawda-bazar.firebaseapp.com",
+  projectId: "khidmah-sawda-bazar",
+  storageBucket: "khidmah-sawda-bazar.firebasestorage.app",
+  messagingSenderId: "26809728690",
+  appId: "1:26809728690:web:359c5d2a9f6cb150d553ab"
+};
+
+// এডমিনের ইমেইল — Firebase Authentication-এ যে ইমেইল দিয়ে
+// এডমিন ইউজার বানাবেন, ঠিক সেই ইমেইলটা এখানে বসান।
+// শুধু এই ইমেইলই এডমিন বোর্ডে ঢুকতে পারবে।
+// ⚠️ একই ইমেইল firestore.rules ফাইলের ADMIN_EMAIL জায়গাতেও বসাতে হবে।
+window.ADMIN_UID = "aQ6aH2HohePUR7TKIfwomJR2nyE3";
+window.ADMIN_EMAIL = "";
+
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -450,6 +490,13 @@ const EN_MAP={
 "মোবাইল পেমেন্ট (বিকাশ / নগদ / রকেট)":"Mobile Payments (bKash / Nagad / Rocket)","নম্বর বসালে চেকআউটে কাস্টমার সেই নম্বরে Send Money করে ট্রানজেকশন আইডি দেবে। নম্বর খালি রাখলে “নম্বর শীঘ্রই যোগ হবে” দেখাবে।":"If you set a number, customers will Send Money to it at checkout and give the Transaction ID. If empty, “Number coming soon” is shown.",
 "নম্বর":"number","নির্দেশনা (খালি রাখলে সাধারণ নির্দেশনা দেখাবে)":"instructions (default shown if empty)","যেমন: Send Money করে ট্রানজেকশন আইডি দিন":"e.g. Send Money and give the Transaction ID",
 "দোকানে প্রবাসী পে দেখান":"Show Probashi Pay in shop","শিরোনাম":"Title","প্রবাসী পে-র লিংক":"Probashi Pay link","হোয়াটসঅ্যাপ লিংক (খালি রাখলে দেখাবে না)":"WhatsApp link (hidden if empty)","টেলিগ্রাম লিংক (খালি রাখলে দেখাবে না)":"Telegram link (hidden if empty)",
+"যোগাযোগ করুন":"Contact us","হোয়াটসঅ্যাপ নম্বর":"WhatsApp number","টেলিগ্রাম নম্বর / ইউজারনেম":"Telegram number / username",
+"নম্বর বসালেই দোকানে হোয়াটসঅ্যাপ/টেলিগ্রাম বাটন অটোমেটিক চালু হবে। খালি রাখলে বাটন দেখাবে না। যেকোনো সময় নম্বর বদলাতে পারবেন।":"Add a number and the WhatsApp/Telegram buttons turn on automatically in the shop. Leave empty to hide them. You can change the numbers anytime.",
+"বাংলাদেশি নম্বর 01XXXXXXXXX, সৌদি নম্বর 05XXXXXXXX, অথবা +880... / পুরো লিংক — যেকোনোভাবে লিখলেই হবে":"BD number 01XXXXXXXXX, Saudi number 05XXXXXXXX, or +880... / full link — any format works",
+"টেলিগ্রামে ইউজারনেম (@name) বা মোবাইল নম্বর — যেকোনোভাবে লিখলেই হবে":"Telegram username (@name) or mobile number — any format works",
+"সঠিক হোয়াটসঅ্যাপ নম্বর দিন (যেমন 01XXXXXXXXX)":"Enter a correct WhatsApp number (e.g. 01XXXXXXXXX)",
+"সঠিক টেলিগ্রাম নম্বর/ইউজারনেম দিন":"Enter a correct Telegram number/username",
+"অর্ডারের বিষয়ে জানতে মেসেজ করুন":"Message us about your order","পণ্য":"Product",
 "সব সেভ করুন":"Save all","এডমিন পাসওয়ার্ড বদলান (ডেমো মোড)":"Change admin password (demo mode)","নতুন পাসওয়ার্ড":"New password","পাসওয়ার্ড বদলান":"Change password","সেটিংস সেভ হয়েছে":"Settings saved","কমপক্ষে ৪ অক্ষর দিন":"Enter at least 4 characters","এডমিন পাসওয়ার্ড বদলানো হয়েছে":"Admin password changed",
 "কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন":"Enter a password of at least 4 characters","এডমিন পাসওয়ার্ড বসানো হয়েছে":"Admin password set","স্বাগতম, এডমিন":"Welcome, Admin","পাসওয়ার্ড ভুল":"Wrong password","এই ইমেইল এডমিন নয়":"This email is not an admin","লগইন হয়নি — ইমেইল/পাসওয়ার্ড চেক করুন":"Login failed — check email/password",
 "ডেমো মোডে সিড লাগবে না — পণ্য আগেই আছে":"No seed needed in demo mode — products already exist","সব পণ্য/ক্যাটাগরি আগেই আছে":"All products/categories already exist","সিড সম্পন্ন":"Seed complete",
@@ -668,6 +715,36 @@ const FIREBASE_ON=!!(cfg.apiKey&&cfg.apiKey!=="YOUR_API_KEY"&&cfg.projectId&&cfg
 let db=null,auth=null;
 
 /* ---------- Data layer: Firebase or demo(localStorage) ---------- */
+let _fbErrAt=0;
+function fbErrorText(e){
+  const code=(e&&e.code)||"";
+  if(code.includes("permission-denied"))return "Firebase অনুমতি দেয়নি — Firestore Rules-এ ADMIN_EMAIL ঠিকমতো বসানো হয়েছে কিনা আর এডমিন ইমেইল দিয়ে লগইন করা হয়েছে কিনা দেখুন (README ধাপ ৩)";
+  if(code.includes("unavailable")||code.includes("network"))return "নেট সমস্যা — ইন্টারনেট চেক করে আবার চেষ্টা করুন";
+  if(code.includes("auth/invalid-credential")||code.includes("auth/wrong-password")||code.includes("auth/user-not-found"))return "লগইন হয়নি — এডমিন ইমেইল/পাসওয়ার্ড চেক করুন (Firebase Authentication-এ এই ইউজার বানানো আছে তো?)";
+  if(code.includes("auth/invalid-email"))return "সঠিক এডমিন ইমেইল দিন";
+  if(code.includes("auth/too-many-requests"))return "অনেকবার ভুল চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন";
+  if(code.includes("auth/operation-not-allowed"))return "Firebase-এ Email/Password লগইন চালু করা হয়নি — README ধাপ ২ দেখুন";
+  if(code.includes("not-found"))return "ডেটা পাওয়া যায়নি — Firestore তৈরি করা হয়েছে কিনা দেখুন (README ধাপ ৩)";
+  return "Firebase-এ সমস্যা হয়েছে — নেট আর Firebase সেটআপ চেক করুন (README দেখুন)";
+}
+function fbToast(e){console.warn(e);const now=Date.now();if(now-_fbErrAt<4000)return;_fbErrAt=now;toast("⚠️ "+fbErrorText(e));}
+function normalizeProduct(p){
+  const seed=SEED_PRODUCTS.find(x=>x.id===p.id)||{};
+  return {...seed,...p,
+    name:(p.name||"").trim()||p.nameEn||seed.name||seed.nameEn||"পণ্য",
+    nameEn:p.nameEn||seed.nameEn||p.name||"",
+    cat:p.cat||p.categoryId||seed.cat||"",
+    price:+p.price||+seed.price||0,
+    old:+(p.old??p.oldPrice)||+seed.old||+p.price||0,
+    stock:p.stock!==undefined?!!p.stock:(p.inStock!==undefined?!!p.inStock:(p.stockQty!==undefined?p.stockQty>0:true)),
+    image:p.image||(p.imageKey?"img:"+p.imageKey.replace(/^f-/,"").replace(/^p-/,""):"")||seed.image||"",
+    sizes:p.sizes||seed.sizes||[],colors:p.colors||seed.colors||[]};
+}
+function normalizeCategory(c){
+  const seed=SEED_CATEGORIES.find(x=>x.id===c.id)||{};
+  return {...seed,...c,name:(c.name||c.label||"").trim()||seed.name||c.id,
+    nameEn:c.nameEn||seed.nameEn||c.label||c.name||"",image:c.image||seed.image||""};
+}
 function normalizeSettings(saved){
   const base=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
   const out=Object.assign(base,saved||{});
@@ -682,8 +759,8 @@ function normalizeSettings(saved){
   return out;
 }
 function demoLoad(){
-  products=store.get("ksb_products",null)||JSON.parse(JSON.stringify(SEED_PRODUCTS));
-  categories=store.get("ksb_categories",null)||JSON.parse(JSON.stringify(SEED_CATEGORIES));
+  products=(store.get("ksb_products",null)||JSON.parse(JSON.stringify(SEED_PRODUCTS))).map(normalizeProduct);
+  categories=(store.get("ksb_categories",null)||JSON.parse(JSON.stringify(SEED_CATEGORIES))).map(normalizeCategory);
   const _seedVer=store.get("ksb_seed_version",1);
   if(_seedVer<5){ // v5: Space-এর মতো ক্যাটালগ + ফাইলের ভেতরে ছবি; সেটিংস/অর্ডার/কার্ট থাকবে
     products=JSON.parse(JSON.stringify(SEED_PRODUCTS));
@@ -704,20 +781,25 @@ function demoLoad(){
 function demoSaveLater(){setTimeout(()=>{try{demoSave();}catch(e){}},0);}
 function demoSave(){store.set("ksb_products",products);store.set("ksb_categories",categories);store.set("ksb_settings",settings);store.set("ksb_orders",orders);}
 function initData(){
+  demoLoad(); // Firebase ডেটা আসার আগ পর্যন্ত নমুনা ক্যাটালগ দেখাবে
+  if(FIREBASE_ON&&!window.firebase){
+    setTimeout(()=>toast("⚠️ Firebase লোড হয়নি (নেট ধীর?) — আপাতত ডেমো ডেটা দেখাচ্ছে, পেজ রিফ্রেশ করুন"),600);
+    return;
+  }
   if(FIREBASE_ON&&window.firebase){
     try{
       firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
-      db.collection("products").onSnapshot(s=>{if(!s.empty){products=s.docs.map(d=>({id:d.id,...d.data()}));renderAll();}},e=>console.warn(e));
-      db.collection("categories").onSnapshot(s=>{if(!s.empty){categories=s.docs.map(d=>({id:d.id,...d.data()}));renderAll();}},e=>console.warn(e));
-      db.collection("settings").doc("shop").onSnapshot(d=>{if(d.exists){settings=normalizeSettings(d.data());renderAll();}},e=>console.warn(e));
+      db.collection("products").onSnapshot(s=>{if(!s.empty){products=s.docs.map(d=>normalizeProduct({id:d.id,...d.data()}));renderAll();}},e=>fbToast(e));
+      db.collection("categories").onSnapshot(s=>{if(!s.empty){categories=s.docs.map(d=>normalizeCategory({id:d.id,...d.data()}));renderAll();}},e=>fbToast(e));
+      db.collection("settings").doc("shop").onSnapshot(d=>{if(d.exists){settings=normalizeSettings(d.data());renderAll();}},e=>fbToast(e));
       auth.onAuthStateChanged(u=>{if(u&&isAdminUser(u)&&pinPassed){adminAuthed=true;listenOrders();if(location.hash==="#admin")renderAdmin();}});
       return;
-    }catch(e){console.warn("Firebase init failed, demo mode",e);}
+    }catch(e){console.warn("Firebase init failed, demo mode",e);db=null;auth=null;
+      setTimeout(()=>toast("⚠️ Firebase চালু হয়নি — firebase-config.js-এর মানগুলো চেক করুন (README ধাপ ১)"),600);}
   }
-  demoLoad();
 }
-function isAdminUser(u){const ae=(window.ADMIN_EMAIL||"").trim();return !ae||ae==="admin@example.com"||u.email===ae;}
-function listenOrders(){if(!db)return;db.collection("orders").orderBy("createdAt","desc").onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));if(adminAuthed)renderAdmin();},e=>console.warn(e));}
+function isAdminUser(u){const au=(window.ADMIN_UID||"").trim();if(au)return u.uid===au;const ae=(window.ADMIN_EMAIL||"").trim();return !ae||ae==="admin@example.com"||u.email===ae;}
+function listenOrders(){if(!db)return;db.collection("orders").orderBy("createdAt","desc").onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));if(adminAuthed)renderAdmin();},e=>fbToast(e));}
 async function saveProduct(p){
   if(db){const{id,...data}=p;await db.collection("products").doc(id).set(data);}
   else{const i=products.findIndex(x=>x.id===p.id);if(i>=0)products[i]=p;else products.unshift(p);demoSave();}
@@ -744,13 +826,15 @@ async function updateOrderStatus(id,status){
 }
 async function seedToFirestore(){
   if(!db){toast("ডেমো মোডে সিড লাগবে না — পণ্য আগেই আছে");return;}
-  const[ps,cs,ss]=await Promise.all([db.collection("products").get(),db.collection("categories").get(),db.collection("settings").doc("shop").get()]);
-  const haveP=new Set(ps.docs.map(d=>d.id)),haveC=new Set(cs.docs.map(d=>d.id));
-  const batch=db.batch();let added=0;
-  SEED_PRODUCTS.forEach(p=>{if(!haveP.has(p.id)){const{id,...d}=p;batch.set(db.collection("products").doc(id),d);added++;}});
-  SEED_CATEGORIES.forEach(c=>{if(!haveC.has(c.id)){const{id,...d}=c;batch.set(db.collection("categories").doc(id),d);added++;}});
-  if(!ss.exists)batch.set(db.collection("settings").doc("shop"),DEFAULT_SETTINGS);
-  await batch.commit();toast(added?`✅ ${bn(added)}টি নতুন পণ্য/ক্যাটাগরি Firestore-এ যোগ হয়েছে`:"সব পণ্য/ক্যাটাগরি আগেই আছে");
+  try{
+    const[ps,cs,ss]=await Promise.all([db.collection("products").get(),db.collection("categories").get(),db.collection("settings").doc("shop").get()]);
+    const haveP=new Set(ps.docs.map(d=>d.id)),haveC=new Set(cs.docs.map(d=>d.id));
+    const batch=db.batch();let added=0;
+    SEED_PRODUCTS.forEach(p=>{if(!haveP.has(p.id)){const{id,...d}=p;batch.set(db.collection("products").doc(id),d);added++;}});
+    SEED_CATEGORIES.forEach(c=>{if(!haveC.has(c.id)){const{id,...d}=c;batch.set(db.collection("categories").doc(id),d);added++;}});
+    if(!ss.exists)batch.set(db.collection("settings").doc("shop"),settings);
+    await batch.commit();toast(added?`✅ ${bn(added)}টি নতুন পণ্য/ক্যাটাগরি Firestore-এ যোগ হয়েছে`:"সব পণ্য/ক্যাটাগরি আগেই আছে");
+  }catch(e){fbToast(e);}
 }
 
 /* ---------- Navigation ---------- */
@@ -774,7 +858,7 @@ if(location.hash==="#probashi-pay"){showView("probashi");}
 /* ---------- Shop rendering ---------- */
 const visibleCats=()=>categories.filter(c=>!c.hidden);
 const catName=id=>{const c=categories.find(x=>x.id===id)||{};const seed=SEED_CATEGORIES.find(x=>x.id===id)||{};return LANG==="en"?(c.nameEn||seed.nameEn||c.name||id):(c.name||id);};
-const pName=p=>{if(!p)return "";const seed=SEED_PRODUCTS.find(x=>x.id===p.id)||{};return LANG==="en"?(p.nameEn||seed.nameEn||p.name):p.name;};
+const pName=p=>{if(!p)return "পণ্য";const seed=SEED_PRODUCTS.find(x=>x.id===p.id)||{};const n=LANG==="en"?(p.nameEn||seed.nameEn||p.name||seed.name):(p.name||seed.name||p.nameEn||seed.nameEn);return (n&&String(n).trim())||"পণ্য";};
 const noticeText=x=>LANG==="en"?(EN_MAP[x.text]||x.text):x.text;
 const bannerText=(b,field)=>LANG==="en"?(EN_MAP[b[field]]||b[field]):b[field];
 const ppTitleText=()=>LANG==="en"?(EN_MAP[pp().title]||pp().title):pp().title;
@@ -930,15 +1014,55 @@ function setQty(key,qty){
   if($("view-cart").classList.contains("on"))renderCart();
   if($("view-checkout").classList.contains("on"))renderCheckout();
 }
+/* ---------- যোগাযোগ: হোয়াটসঅ্যাপ / টেলিগ্রাম নম্বর ---------- */
+// নম্বর যেকোনোভাবে লিখলেই হবে: 01XXXXXXXXX (বাংলাদেশ), 05XXXXXXXX (সৌদি),
+// +8801..., 8801..., স্পেস/ড্যাশসহ, অথবা পুরো wa.me / t.me লিংক।
+function normalizePhoneDigits(raw){
+  let v=String(raw||"").trim();
+  if(!v)return "";
+  v=v.replace(/[\u09E6-\u09EF]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d))); // বাংলা সংখ্যা -> ইংরেজি
+  const link=v.match(/(?:wa\.me\/|api\.whatsapp\.com\/send\?phone=|t\.me\/+?)(\+?\d[\d\s\-()]*)/i);
+  if(link)v=link[1];
+  let d=v.replace(/[^\d]/g,"");
+  if(!d)return "";
+  if(d.startsWith("00"))d=d.slice(2);
+  if(/^01[3-9]\d{8}$/.test(d))d="880"+d.slice(1);          // বাংলাদেশ 01... -> 8801...
+  else if(/^05\d{8}$/.test(d))d="966"+d.slice(1);           // সৌদি 05... -> 9665...
+  else if(/^1[3-9]\d{8}$/.test(d))d="880"+d;               // 1... (শূন্য ছাড়া বাংলাদেশ)
+  if(d.length<10||d.length>15)return "";
+  return d;
+}
+function whatsappLink(raw){
+  const d=normalizePhoneDigits(raw);
+  return d?"https://wa.me/"+d:"";
+}
+function telegramLink(raw){
+  let v=String(raw||"").trim();
+  if(!v)return "";
+  const m=v.match(/t\.me\/(@?[A-Za-z0-9_]{5,})/i);
+  if(m&&!/^\+?\d+$/.test(m[1]))return "https://t.me/"+m[1].replace(/^@/,"");
+  if(/^@?[A-Za-z][A-Za-z0-9_]{4,}$/.test(v))return "https://t.me/"+v.replace(/^@/,"");
+  const d=normalizePhoneDigits(v);
+  return d?"https://t.me/+"+d:"";
+}
+function contactButtonsHTML(){
+  const w=whatsappLink(pp().whatsapp),t=telegramLink(pp().telegram);
+  if(!w&&!t)return "";
+  return `<div class="contact-row">${w?`<a class="wa-btn" href="${esc(w)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 হোয়াটসঅ্যাপে মেসেজ করুন</a>`:""}${t?`<a class="tg-btn" href="${esc(t)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">✈️ টেলিগ্রামে মেসেজ করুন</a>`:""}</div>`;
+}
+function contactSectionHTML(){
+  const b=contactButtonsHTML();
+  return b?`<div class="contact-wrap"><h3>📞 যোগাযোগ করুন</h3>${b}</div>`:"";
+}
+function renderHomeContact(){const el=$("homeContact");if(el)el.innerHTML=contactSectionHTML();}
+
 /* ---------- Probashi Pay (প্রবাসী পে) ---------- */
 const PP_COUNTRIES=["🇸🇦 সৌদি আরব","🇦🇪 দুবাই/UAE","🇶🇦 কাতার","🇴🇲 ওমান","🇰🇼 কুয়েত","🇧🇭 বাহরাইন","🇲🇾 মালয়েশিয়া"];
 const pp=()=>settings.probashi||DEFAULT_SETTINGS.probashi;
 const ppLink=()=>{const l=(pp().link||"").trim();return /^https?:\/\//.test(l)?l:DEFAULT_SETTINGS.probashi.link;};
 function ppContactButtons(){
-  const w=(pp().whatsapp||"").trim(),t=(pp().telegram||"").trim();let h="";
-  if(/^https?:\/\//.test(w))h+=`<a href="${esc(w)}" target="_blank" rel="noopener" style="background:#25d366">💬 হোয়াটসঅ্যাপে মেসেজ করুন</a>`;
-  if(/^https?:\/\//.test(t))h+=`<a href="${esc(t)}" target="_blank" rel="noopener" style="background:#229ed9">✈️ টেলিগ্রামে মেসেজ করুন</a>`;
-  return h?`<div class="pp-contact">${h}</div>`:"";
+  const b=contactButtonsHTML();
+  return b?`<div class="pp-contact">${b}</div>`:"";
 }
 function ppCardHTML(){
   if(!pp().visible)return "";
@@ -978,7 +1102,7 @@ function renderProbashi(){
   <div class="pad" style="text-align:center"><a class="pp-cta" style="display:block" href="${esc(ppLink())}" target="_blank" rel="noopener">ডাউনলোড করুন, গর্বিত সদস্য হোন 💚</a></div>
   <div style="height:14px"></div>`;
 }
-function renderAll(){renderNotice();renderProbashiHome();renderBanner();renderStrip();renderReward();renderCats();renderHome();if($("view-offers").classList.contains("on"))renderOffers();if($("view-probashi").classList.contains("on"))renderProbashi();if($("view-account").classList.contains("on"))renderAccount();if($("view-checkout").classList.contains("on")){saveCheckoutFields();renderCheckout();}}
+function renderAll(){renderNotice();renderHomeContact();renderProbashiHome();renderBanner();renderStrip();renderReward();renderCats();renderHome();if($("view-offers").classList.contains("on"))renderOffers();if($("view-probashi").classList.contains("on"))renderProbashi();if($("view-account").classList.contains("on"))renderAccount();if($("view-checkout").classList.contains("on")){saveCheckoutFields();renderCheckout();}}
 
 /* ---------- Cart & Checkout ---------- */
 function renderCart(){
@@ -1065,12 +1189,12 @@ function renderPayNote(){
     return;
   }
   if(checkoutInfo.payment!=="প্রবাসী পে দিয়ে পেমেন্ট"||!pp().visible){el.innerHTML="";return;}
-  const w=(pp().whatsapp||"").trim(),tg=(pp().telegram||"").trim();
+  const w=whatsappLink(pp().whatsapp),tg=telegramLink(pp().telegram);
   el.innerHTML=`<div class="pay-note">💚 <b>প্রবাসী পে দিয়ে পেমেন্ট:</b> অর্ডারটি আগে এখানে সম্পন্ন করুন, তারপর
     <a href="${esc(ppLink())}" target="_blank" rel="noopener">প্রবাসী পে খুলে</a> পেমেন্ট করে অর্ডার নম্বরটি জানিয়ে দিন।
     পেমেন্ট যাচাইয়ের পর অর্ডার কনফার্ম করা হবে ইনশাআল্লাহ।
-    ${/^https?:\/\//.test(w)?`<br>💬 <a href="${esc(w)}" target="_blank" rel="noopener">হোয়াটসঅ্যাপে জানান</a>`:""}
-    ${/^https?:\/\//.test(tg)?`<br>✈️ <a href="${esc(tg)}" target="_blank" rel="noopener">টেলিগ্রামে জানান</a>`:""}
+    ${w?`<br>💬 <a href="${esc(w)}" target="_blank" rel="noopener">হোয়াটসঅ্যাপে জানান</a>`:""}
+    ${tg?`<br>✈️ <a href="${esc(tg)}" target="_blank" rel="noopener">টেলিগ্রামে জানান</a>`:""}
   </div>`;
 }
 function openSheet(html){$("sheet").innerHTML=html;$("sheetBg").classList.add("on");}
@@ -1114,8 +1238,9 @@ async function placeOrder(){
     cart={};store.set("ksb_cart",cart);renderStrip();
     $("view-checkout").innerHTML=`<div class="empty"><div class="circ">✅</div><h3>অর্ডার সফল হয়েছে!</h3>
       <p style="color:var(--muted);margin-bottom:22px">ধন্যবাদ ${esc(checkoutInfo.name)} 💚<br>অর্ডার নম্বর: <b>${esc(String(id).slice(0,12))}</b><br>শীঘ্রই কল করে কনফার্ম করা হবে ইনশাআল্লাহ।</p>
+      ${contactButtonsHTML()?`<p style="font-weight:800;margin-bottom:10px">অর্ডারের বিষয়ে জানতে মেসেজ করুন</p><div style="margin-bottom:18px">${contactButtonsHTML()}</div>`:""}
       <button class="big-btn" onclick="showView('home')">কেনাকাটা চালিয়ে যান</button></div>`;
-  }catch(e){console.error(e);toast("অর্ডার হয়নি — নেট চেক করে আবার চেষ্টা করুন");}
+  }catch(e){console.error(e);toast(db?"⚠️ অর্ডার হয়নি — "+fbErrorText(e):"অর্ডার হয়নি — নেট চেক করে আবার চেষ্টা করুন");}
 }
 
 /* ---------- Account / Login ---------- */
@@ -1130,6 +1255,7 @@ function renderAccount(){
     <p style="color:var(--muted)">${esc(customer.mobile||customer.email||"")}</p>
     <p style="margin-top:10px;font-weight:800">⭐ রিওয়ার্ড পয়েন্ট: ${bn(points)}/${bn(settings.rewardTarget)}</p></div>
     <div class="card"><h3>আমার অর্ডার</h3><p style="color:var(--muted);margin-top:6px">অর্ডারের আপডেট মোবাইলে কল/মেসেজে জানানো হবে।</p></div>
+    ${contactSectionHTML()}
     <div class="pad">${pp().visible?`<button class="alt-btn" style="background:#e9f7ec;border-color:#bfe6cb" onclick="location.hash='probashi-pay';showView('probashi')">💚 প্রবাসী পে — টাকা পাঠান ও মোবাইল রিচার্জ</button>`:""}
     <button class="alt-btn" onclick="logout()">লগআউট</button></div>`;
     return;
@@ -1150,6 +1276,7 @@ function renderAccount(){
     <button class="alt-btn" onclick="sendCode('ইমেইল')">ইমেইলে কোড দিয়ে সাইন আপ</button>
     <div id="codeArea"></div>
     ${pp().visible?`<button class="alt-btn" style="background:#e9f7ec;border-color:#bfe6cb" onclick="location.hash='probashi-pay';showView('probashi')">💚 প্রবাসী পে — টাকা পাঠান ও মোবাইল রিচার্জ</button>`:""}
+    ${contactButtonsHTML()?`<div style="margin-top:14px"><p style="font-weight:800;margin-bottom:10px">📞 যোগাযোগ করুন</p>${contactButtonsHTML()}</div>`:""}
   </div></div>`;
 }
 function togglePw(){const i=$("loginPw");i.type=i.type==="password"?"text":"password";}
@@ -1271,6 +1398,7 @@ function renderAdmin(){
   <div class="admin-sec ${adminTab==="categories"?"on":""}">${adminCategories()}</div>
   <div class="admin-sec ${adminTab==="settings"?"on":""}">${adminSettings()}</div>
   <div style="height:30px"></div>`;
+  if(adminTab==="settings")contactPreview();
 }
 async function adminLogin(){
   const pw=$("adminPw").value;
@@ -1278,7 +1406,7 @@ async function adminLogin(){
     try{const cred=await auth.signInWithEmailAndPassword($("adminEmail").value.trim(),pw);
       if(!isAdminUser(cred.user)){await auth.signOut();toast("এই ইমেইল এডমিন নয়");return;}
       adminAuthed=true;listenOrders();renderAdmin();toast("স্বাগতম, এডমিন 💚");
-    }catch(e){toast("লগইন হয়নি — ইমেইল/পাসওয়ার্ড চেক করুন");}
+    }catch(e){fbToast(e);}
     return;
   }
   if(pw.length<4){toast("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন");return;}
@@ -1295,7 +1423,7 @@ function adminDashboard(){
   ${recent.length?recent.map(o=>`<div class="list-row"><div class="row"><div><b>${esc(o.customer?.name||"")}</b><br><small style="color:var(--muted)">${esc(o.customer?.mobile||"")} · ${esc(o.customer?.district||"")}</small></div>
   <div style="margin-left:auto;text-align:right"><b>${money(o.total)}</b><br><span class="status">${esc(o.status)}</span></div></div></div>`).join("")
   :`<p class="pad" style="color:var(--muted)">এখনো অর্ডার আসেনি। দোকান থেকে অর্ডার এলেই এখানে দেখাবে।</p>`}
-  ${auth?`<div class="pad"><button class="big-btn green-btn" onclick="seedToFirestore().then(()=>toast('সিড সম্পন্ন'))">🌱 Firestore-এ নমুনা পণ্য/ক্যাটাগরি বসান (Seed)</button>
+  ${auth?`<div class="pad"><button class="big-btn green-btn" onclick="seedToFirestore()">🌱 Firestore-এ নমুনা পণ্য/ক্যাটাগরি বসান (Seed)</button>
   <p style="color:var(--muted);margin-top:9px">প্রথমবার Firebase চালু করার পর একবার চাপুন।</p></div>`:""}`;
 }
 function adminOrders(){
@@ -1309,7 +1437,7 @@ function adminOrders(){
     ${ORDER_STATUSES.map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
   </div>`).join("");
 }
-async function changeStatus(id,s){await updateOrderStatus(id,s);toast("স্ট্যাটাস: "+s);renderAdmin();}
+async function changeStatus(id,s){try{await updateOrderStatus(id,s);toast("স্ট্যাটাস: "+s);}catch(e){fbToast(e);}renderAdmin();}
 function adminProducts(){
   const p=editingProductId?products.find(x=>x.id===editingProductId):null;
   return `<p class="pad" style="padding-bottom:0;color:var(--muted)">বর্তমান সব পণ্যই এখান থেকে বদলানো যাবে — নাম, ক্যাটাগরি, দাম, আগের দাম, স্টক, ছবির লিংক, বিবরণ, সাইজ ও রঙ। নিচের তালিকায় প্রতিটি পণ্যের “✏️ বদলান” বাটন আছে; সেভ করলেই দোকানে সঙ্গে সঙ্গে দেখাবে।</p>
@@ -1350,15 +1478,15 @@ async function submitProduct(){
     desc:$("apDesc").value.trim(),stock:$("apStock").checked,
     sizes:$("apSizes").value.split(",").map(x=>x.trim()).filter(Boolean),
     colors:$("apColors").value.split(",").map(x=>x.trim()).filter(Boolean)};
-  await saveProduct(p);
+  try{await saveProduct(p);}catch(e){fbToast(e);return;}
   if(!db){/* demo already updated */}
   else{const i=products.findIndex(x=>x.id===p.id);if(i>=0)products[i]=p;else products.unshift(p);}
   editingProductId=null;renderAll();renderAdmin();toast("✅ পণ্য সেভ হয়েছে — দোকানে দেখাচ্ছে");
 }
-async function toggleStock(id){const p=products.find(x=>x.id===id);if(!p)return;p.stock=!p.stock;await saveProduct(p);renderAll();renderAdmin();}
+async function toggleStock(id){const p=products.find(x=>x.id===id);if(!p)return;p.stock=!p.stock;try{await saveProduct(p);}catch(e){p.stock=!p.stock;fbToast(e);}renderAll();renderAdmin();}
 async function removeProduct(id){
   if(!confirm(tr("এই পণ্যটা মুছে ফেলবেন?")))return;
-  await deleteProduct(id);products=products.filter(p=>p.id!==id);renderAll();renderAdmin();toast("পণ্য মুছে ফেলা হয়েছে");
+  try{await deleteProduct(id);}catch(e){fbToast(e);return;}products=products.filter(p=>p.id!==id);renderAll();renderAdmin();toast("পণ্য মুছে ফেলা হয়েছে");
 }
 function adminCategories(){
   return `<div class="form-card"><h3>➕ নতুন ক্যাটাগরি</h3>
@@ -1374,14 +1502,14 @@ function adminCategories(){
 async function addCategory(){
   const name=$("acName").value.trim();if(!name){toast("ক্যাটাগরির নাম দিন");return;}
   const c={id:"c"+Date.now(),name,nameEn:$("acNameEn").value.trim()||name,emoji:$("acEmoji").value.trim()||"🛍️",hidden:false};
-  await saveCategory(c);if(db)categories.push(c);renderAll();renderAdmin();toast("✅ ক্যাটাগরি যোগ হয়েছে");
+  try{await saveCategory(c);}catch(e){fbToast(e);return;}if(db)categories.push(c);renderAll();renderAdmin();toast("✅ ক্যাটাগরি যোগ হয়েছে");
 }
 async function renameCategory(id){
   const c=categories.find(x=>x.id===id);const name=prompt(tr("নতুন নাম:"),c.name);
-  if(!name)return;c.name=name;await saveCategory(c);renderAll();renderAdmin();
+  if(!name)return;c.name=name;try{await saveCategory(c);}catch(e){fbToast(e);}renderAll();renderAdmin();
 }
 async function toggleCategory(id){
-  const c=categories.find(x=>x.id===id);c.hidden=!c.hidden;await saveCategory(c);renderAll();renderAdmin();
+  const c=categories.find(x=>x.id===id);c.hidden=!c.hidden;try{await saveCategory(c);}catch(e){c.hidden=!c.hidden;fbToast(e);}renderAll();renderAdmin();
 }
 function adminSettings(){
   return `<div class="form-card"><h3>⚙️ দোকানের সেটিংস</h3>
@@ -1429,14 +1557,26 @@ function adminSettings(){
     <label>শিরোনাম</label><input id="ppTitle" value="${esc(pp().title)}">
     <label>বিবরণ</label><textarea id="ppText" rows="3">${esc(pp().text)}</textarea>
     <label>প্রবাসী পে-র লিংক</label><input id="ppLink" value="${esc(pp().link)}" placeholder="https://...">
-    <label>হোয়াটসঅ্যাপ লিংক (খালি রাখলে দেখাবে না)</label><input id="ppWhatsapp" value="${esc(pp().whatsapp||"")}" placeholder="https://wa.me/8801...">
-    <label>টেলিগ্রাম লিংক (খালি রাখলে দেখাবে না)</label><input id="ppTelegram" value="${esc(pp().telegram||"")}" placeholder="https://t.me/...">
+    <h3 style="margin-top:24px">📞 যোগাযোগ করুন (হোয়াটসঅ্যাপ / টেলিগ্রাম)</h3>
+    <p style="color:var(--muted)">নম্বর বসালেই দোকানে হোয়াটসঅ্যাপ/টেলিগ্রাম বাটন অটোমেটিক চালু হবে। খালি রাখলে বাটন দেখাবে না। যেকোনো সময় নম্বর বদলাতে পারবেন।</p>
+    <label>হোয়াটসঅ্যাপ নম্বর</label><input id="ppWhatsapp" inputmode="tel" value="${esc(pp().whatsapp||"")}" placeholder="01XXXXXXXXX / 05XXXXXXXX / +880..." oninput="contactPreview()">
+    <p style="color:var(--muted);font-size:13px;margin-top:5px">বাংলাদেশি নম্বর 01XXXXXXXXX, সৌদি নম্বর 05XXXXXXXX, অথবা +880... / পুরো লিংক — যেকোনোভাবে লিখলেই হবে</p>
+    <label>টেলিগ্রাম নম্বর / ইউজারনেম</label><input id="ppTelegram" value="${esc(pp().telegram||"")}" placeholder="01XXXXXXXXX / @username" oninput="contactPreview()">
+    <p style="color:var(--muted);font-size:13px;margin-top:5px">টেলিগ্রামে ইউজারনেম (@name) বা মোবাইল নম্বর — যেকোনোভাবে লিখলেই হবে</p>
+    <div id="contactPreview" style="margin-top:12px"></div>
     <button class="big-btn" style="margin-top:18px" onclick="submitSettings()">সব সেভ করুন</button>
     ${auth?"":`<label style="margin-top:22px">এডমিন পিন বদলান (ডেমো মোড)</label><input id="asPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="নতুন পিন (৪–৬ ডিজিট)">
     <button class="alt-btn" onclick="changeDemoPw()">পিন বদলান</button>`}
   </div>`;
 }
 
+function contactPreview(){
+  const el=$("contactPreview");if(!el)return;
+  const w=whatsappLink($("ppWhatsapp")?.value),t=telegramLink($("ppTelegram")?.value);
+  const wRaw=($("ppWhatsapp")?.value||"").trim(),tRaw=($("ppTelegram")?.value||"").trim();
+  el.innerHTML=(w||t)?`<div class="contact-row">${w?`<a class="wa-btn" href="${esc(w)}" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপে মেসেজ করুন</a>`:""}${t?`<a class="tg-btn" href="${esc(t)}" target="_blank" rel="noopener">✈️ টেলিগ্রামে মেসেজ করুন</a>`:""}</div>`
+    :((wRaw||tRaw)?`<p style="color:#c62828;font-weight:800">${wRaw&&!w?"সঠিক হোয়াটসঅ্যাপ নম্বর দিন (যেমন 01XXXXXXXXX)":"সঠিক টেলিগ্রাম নম্বর/ইউজারনেম দিন"}</p>`:"");
+}
 function collectNotices(){
   const items=[];
   for(let i=0;;i++){const t=$("noticeText"+i);if(!t)break;
@@ -1445,12 +1585,12 @@ function collectNotices(){
 }
 async function addNotice(){
   settings.notice={...noticeCfg(),visible:$("noticeVisible").checked,bg:$("noticeBg").value,color:$("noticeColor").value,items:[...collectNotices(),{text:"নতুন নোটিশ এখানে লিখুন",visible:true}]};
-  await saveSettings();renderNotice();renderAdmin();toast("নতুন নোটিশ যোগ হয়েছে — লিখে সেভ করুন");
+  try{await saveSettings();}catch(e){fbToast(e);}renderNotice();renderAdmin();toast("নতুন নোটিশ যোগ হয়েছে — লিখে সেভ করুন");
 }
 async function deleteNotice(i){
   const items=collectNotices();items.splice(i,1);
   settings.notice={...noticeCfg(),visible:$("noticeVisible").checked,bg:$("noticeBg").value,color:$("noticeColor").value,items:items.length?items:[{text:"খিদমাহ্ সওদা বাজারে স্বাগতম",visible:true}]};
-  await saveSettings();renderNotice();renderAdmin();toast("নোটিশ মুছে ফেলা হয়েছে");
+  try{await saveSettings();}catch(e){fbToast(e);}renderNotice();renderAdmin();toast("নোটিশ মুছে ফেলা হয়েছে");
 }
 async function submitSettings(){
   settings.shopName=$("asName").value.trim()||settings.shopName;
@@ -1463,10 +1603,14 @@ async function submitSettings(){
   settings.payments={};
   for(const[k]of MOBILE_PAYMENTS)settings.payments[k]={visible:$("payVisible_"+k).checked,
     number:$("payNumber_"+k).value.trim(),instructions:$("payInstr_"+k).value.trim()};
+  const waNum=$("ppWhatsapp").value.trim(),tgNum=$("ppTelegram").value.trim();
+  if(waNum&&!whatsappLink(waNum)){toast("সঠিক হোয়াটসঅ্যাপ নম্বর দিন (যেমন 01XXXXXXXXX)");return;}
+  if(tgNum&&!telegramLink(tgNum)){toast("সঠিক টেলিগ্রাম নম্বর/ইউজারনেম দিন");return;}
   settings.probashi={visible:$("ppVisible").checked,title:$("ppTitle").value.trim()||DEFAULT_SETTINGS.probashi.title,
     text:$("ppText").value.trim(),link:$("ppLink").value.trim()||DEFAULT_SETTINGS.probashi.link,
-    whatsapp:$("ppWhatsapp").value.trim(),telegram:$("ppTelegram").value.trim()};
-  await saveSettings();renderAll();renderAdmin();toast("✅ সেটিংস সেভ হয়েছে");
+    whatsapp:waNum,telegram:tgNum};
+  try{await saveSettings();}catch(e){fbToast(e);return;}
+  renderAll();renderAdmin();toast("✅ সেটিংস সেভ হয়েছে");
 }
 function changeDemoPw(){
   const pw=($("asPw").value||"").trim();if(!/^\d{4,6}$/.test(pw)){toast("পিন ৪–৬ ডিজিটের সংখ্যা হতে হবে");return;}
