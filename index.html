@@ -165,6 +165,8 @@ nav.bottom button.on{color:var(--green)}nav.bottom button.on .ic{background:#dff
 .pp-countries{display:flex;flex-wrap:wrap;gap:9px;padding:4px 16px 8px}
 .pp-countries span{background:#e9f7ec;border:1.5px solid #bfe6cb;color:var(--dgreen);font-weight:900;padding:10px 15px;border-radius:99px}
 .pp-agent{margin:14px 16px;border-radius:22px;background:linear-gradient(125deg,#7a2d08,#f06414);color:#fff;padding:22px 20px}
+.pp-subagent{background:linear-gradient(125deg,#064e2b,#0e9f6e)}
+.pp-paycard{background:linear-gradient(125deg,#0b3d5c,#12805c)}
 .pp-agent h3{font-size:25px;line-height:1.35}.pp-agent .cash{font-size:22px;font-weight:900;color:#ffe9a8;margin:10px 0}
 .pp-contact{display:grid;gap:11px;margin:14px 16px}
 .pp-contact a{display:block;text-align:center;font-weight:900;font-size:17px;padding:16px;border-radius:16px;text-decoration:none;color:#fff}
@@ -391,6 +393,11 @@ html.dark .bubble.me{background:#14532d}html.dark .bubble.admin{background:#2230
 html.dark .notice-admin-row{background:#223028}
 html.dark .stock{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.acct-extras:before,.acct-extras:after,.refer-card,.refer-card:before,.qa-tile .tile,.qa-tile .tile:after,.set-card:before{animation:none!important}}
+.country-row{display:flex;gap:10px;margin:12px 14px 0}
+.country-row button{flex:1;padding:13px 8px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:16px}
+.country-row button.on{border-color:var(--green);background:#e9f7ec;color:var(--dgreen)}
+.pp-acct{background:#fff;border:2px dashed var(--green);border-radius:14px;padding:14px;margin:10px 0;text-align:center}
+.pp-acct .num{font-size:26px;font-weight:900;letter-spacing:1px;color:var(--dgreen);word-break:break-all}
 </style>
 </head>
 <body>
@@ -413,6 +420,7 @@ html.dark .stock{color:var(--muted)}
       </div>
     </header>
     <div id="noticeBar"></div>
+    <div id="countryBar"></div>
     <div class="banner" id="banner"></div>
     <div class="dots" id="bannerDots"></div>
     <div class="strip">
@@ -470,6 +478,8 @@ html.dark .stock{color:var(--muted)}
 
   <section class="view" id="view-probashi"></section>
   <section class="view" id="view-complaint"></section>
+  <section class="view" id="view-agentapply"></section>
+  <section class="view" id="view-loadmoney"></section>
   <section class="view" id="view-account"></section>
   <section class="view" id="view-acctsub"></section>
   <section class="view" id="view-admin"></section>
@@ -530,10 +540,16 @@ window.ADMIN_EMAIL = "";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bn=n=>LANG==="en"?String(n):String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
-const money=n=>"৳"+bn(Number(n||0).toLocaleString("en-IN"));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let shopCountry=store.get("ksb_country","bd")==="sa"?"sa":"bd";
+const sarRate=()=>{try{return Math.max(1,+(settings.saudi&&settings.saudi.rate)||32);}catch(e){return 32;}};
+const toSAR=n=>Math.round((Number(n||0)/sarRate())*100)/100;
+const fmtSAR=v=>bn((Math.round(v*100)/100).toLocaleString("en-IN",{maximumFractionDigits:2}));
+const money=n=>shopCountry==="sa"?("SAR "+fmtSAR(toSAR(n))):("৳"+bn(Number(n||0).toLocaleString("en-IN")));
+const moneyCur=(n,cur)=>cur==="SAR"?("SAR "+fmtSAR(n)):("৳"+bn(Number(n||0).toLocaleString("en-IN")));
 let toastTimer;
 function toast(msg){const t=$("toast");t.textContent=tr(msg);t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),2600);}
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+
 
 /* ---------- Language BN <-> EN ---------- */
 let LANG=store.get("ksb_lang","bn")==="en"?"en":"bn";
@@ -559,7 +575,7 @@ const EN_MAP={
 "আপনার নাম":"Your name","নাম লিখুন":"Enter your name","মোবাইল নম্বর":"Mobile number","জেলা (District)":"District","জেলা বেছে নিন":"Choose district","থানা (Thana)":"Thana","থানা বেছে নিন":"Choose thana",
 "থানার নাম লিখুন":"Enter thana name","আগে জেলা বেছে নিন":"Choose a district first","সম্পূর্ণ ঠিকানা":"Full address","বাসা/হোল্ডিং, রাস্তা, এলাকা":"House/holding, road, area","পেমেন্ট":"Payment",
 "ক্যাশ অন ডেলিভারি":"Cash on Delivery","বিকাশ (bKash)":"bKash","নগদ (Nagad)":"Nagad","রকেট (Rocket)":"Rocket","প্রবাসী পে দিয়ে পেমেন্ট":"Pay with Probashi Pay","অর্ডার করুন":"Place order",
-"জেলা বেছে নিন (Pick district)":"Pick district","লিখে খুঁজুন":"Type to search","পেমেন্ট:":"payment:","নম্বর:":"Number:","নম্বর শীঘ্রই যোগ হবে":"Number coming soon","অর্ডার করুন, নম্বর জানিয়ে দেওয়া হবে।":"Place your order and we will share the number.",
+"জেলা বেছে নিন (Pick district)":"Pick district","লিখে খুঁজুন":"Type to search","পেমেন্ট:":"payment:","নম্বর:":"Number:","নম্বর শীঘ্রই যোগ হবে":"Number coming soon","অর্ডারের সময় চেকআউটে পেমেন্ট অপশনে টাচ করলে অ্যাকাউন্ট নম্বর দেখতে পাবেন":"Tap the payment option at checkout to see the account number","অর্ডার করুন, নম্বর জানিয়ে দেওয়া হবে।":"Place your order and we will share the number.",
 "উপরের নম্বরে সর্বমোট":"Send Money of the total","Send Money করুন। তারপর ট্রানজেকশন আইডি (Transaction ID) নিচে লিখুন অথবা অর্ডার নম্বর জানিয়ে দিন। পেমেন্ট যাচাইয়ের পর অর্ডার কনফার্ম করা হবে ইনশাআল্লাহ।":"to the number above. Then enter the Transaction ID below or share your order number. Your order will be confirmed after payment verification, In Sha Allah.",
 "ট্রানজেকশন আইডি (Transaction ID)":"Transaction ID","যেমন:":"e.g.:","অর্ডারটি আগে এখানে সম্পন্ন করুন, তারপর":"Complete your order here first, then","প্রবাসী পে খুলে":"open Probashi Pay, pay and share your order number.",
 "পেমেন্ট করে অর্ডার নম্বরটি জানিয়ে দিন।":"Pay and share your order number.","পেমেন্ট যাচাইয়ের পর অর্ডার কনফার্ম করা হবে ইনশাআল্লাহ।":"Your order will be confirmed after payment verification, In Sha Allah.",
@@ -574,7 +590,7 @@ const EN_MAP={
 "এডমিন বোর্ড — পণ্য, অর্ডার ও পেমেন্ট সেটিংস":"Admin Board — products, orders & payment settings","শুধু মালিকের জন্য · আলাদা পাসওয়ার্ড লাগবে":"Owner only · separate password required","লগআউট":"Log out",
 "প্রবাসী পে":"Probashi Pay","প্রবাসী পে শীঘ্রই আসছে":"Probashi Pay coming soon","দোকানে ফিরুন":"Back to shop","প্রবাসী পে — প্রবাসী ও বাংলাদেশ স্মার্ট ওয়ালেট":"Probashi Pay — Smart Wallet for Expatriates & Bangladesh",
 "প্রবাস থেকে সহজে বাংলাদেশে টাকা পাঠান ও মোবাইল রিচার্জ করুন। নতুন গ্রাহক অ্যাকাউন্টে আকর্ষণীয় বোনাস, আর ৬ মাস পর্যন্ত গ্রাহকের টাকা পাঠাতে কোনো খরচ নেই!":"Easily send money and mobile recharge to Bangladesh from abroad. Attractive bonus for new customer accounts, and no money-sending cost for up to 6 months!",
-"সহজ মোবাইল রিচার্জ":"Easy mobile recharge","নতুন গ্রাহকে বোনাস":"Bonus for new customers","বাংলাদেশে এজেন্ট নিয়োগ চলছে":"Agent recruitment open in Bangladesh","প্রবাসী পে খুলুন":"Open Probashi Pay","বিস্তারিত দেখুন":"View details",
+"সহজ মোবাইল রিচার্জ":"Easy mobile recharge","নতুন গ্রাহকে বোনাস":"Bonus for new customers","বাংলাদেশে এজেন্ট নিয়োগ চলছে":"Agent recruitment open in Bangladesh","বাংলাদেশে এজেন্ট নিয়োগ":"Agent recruitment in Bangladesh","সৌদিতে সাব-এজেন্ট নিয়োগ চলছে":"Sub-agent recruitment open in Saudi Arabia","প্রবাসী পে খুলুন":"Open Probashi Pay","বিস্তারিত দেখুন":"View details",
 "প্রবাসী পে-র মাধ্যমে বাংলাদেশে প্রিয়জনের মোবাইলে সহজে রিচার্জ পাঠান।":"Easily send recharge to your loved ones' mobiles in Bangladesh through Probashi Pay.","প্রবাস থেকে টাকা পাঠান":"Send money from abroad",
 "প্রবাসীরা বিদেশ থেকে বাংলাদেশে পরিবারের কাছে টাকা পাঠাতে পারবেন। নতুন গ্রাহক অ্যাকাউন্টে আকর্ষণীয় বোনাস!":"Expatriates can send money to family in Bangladesh from abroad. Attractive bonus for new customer accounts!",
 "৬ মাস পর্যন্ত খরচ নেই":"No cost for up to 6 months","নতুন গ্রাহকের জন্য ৬ মাস পর্যন্ত টাকা পাঠাতে কোনো খরচ নেই।":"New customers pay no money-sending cost for up to 6 months.","QR কোডে পেমেন্ট ও উত্তোলন":"QR payment & withdrawal","QR কোড স্ক্যান করে সহজে পেমেন্ট করুন ও টাকা তুলুন।":"Scan a QR code to pay and withdraw money easily.",
@@ -626,9 +642,65 @@ const EN_MAP={
 "আমার অভিযোগ টি সফল ভাবে খিদমাহ্ সওদা বাজার অফিসিয়াল ওয়েবসাইটে পাঠানো হয়েছে, কিছুক্ষণ পরে উত্তর পাবেন মেসেজ অথবা ফোন কলের মাধ্যমে অনুগ্রহ করে অপেক্ষা করুন, ধন্যবাদ প্রিয় কাস্টমার।":"Your complaint has been sent successfully to the official Khidmah Sawda Bazar website. You will receive a reply shortly by message or phone call, please wait. Thank you, dear customer.",
 "কাস্টমারের অভিযোগের রিপ্লাই সফল হয়েছে":"Reply to the customer's complaint sent successfully",
 "দুঃখিত এই মূহুর্তে নেটওয়ার্কের সমস্যা অভিযোগ বা রিপ্লাই দিতে অনুগ্রহ করে আবার চেষ্টা করুন।":"Sorry, there is a network problem right now. Please try again to send your complaint or reply."
-,"বন্ধুকে রেফার করুন":"Refer a friend","বন্ধু পাবে ফ্রি ডেলিভারি, আপনি পাবেন ৳৫০০":"Your friend gets free delivery, you get ৳500","শুরু করুন":"Start","কুইক অ্যাকশন":"Quick Actions","অর্ডার":"Orders","পছন্দ":"Favourites","ঠিকানা":"Address","রেফার":"Refer","রিভিউ":"Review","সাপোর্ট":"Support","পেমেন্ট":"Payment","অ্যাপ সেটিংস":"App Settings","থিম মোড":"Theme mode","লাইট বা ডার্ক":"Light or dark","ভাষা":"Language","বাংলা বা ইংরেজি":"Bengali or English","নোটিফিকেশন":"Notifications","অফার ও অর্ডারের খবর":"Offers and order updates","যোগাযোগ করুন":"Contact us","হটলাইন ও হোয়াটসঅ্যাপ":"Hotline & WhatsApp","আমাদের সম্পর্কে":"About us","খিদমাহ্ সওদা বাজারের গল্প ও প্রতিশ্রুতি":"The story and promise of Khidmah Sawda Bazar","অ্যাপ":"App","রেটিং দিন":"Rate us","আপনার মতামত দিন":"Share your feedback","অ্যাপ শেয়ার করুন":"Share the app","বন্ধুদের সাথে শেয়ার করুন":"Share with friends","লিংক কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন":"Link copied — send it to your friends","আমার অর্ডারসমূহ":"My orders","এখনো কোনো অর্ডার করেননি।":"You have not placed any order yet.","এই ফোন থেকে করা অর্ডার এখানে দেখাবে।":"Orders placed from this phone will show here.","আমার পছন্দের পণ্য":"My favourite products","এখনো কোনো পণ্য পছন্দে যোগ করেননি।":"You have not added any favourite yet.","আমার ঠিকানা":"My address","ঠিকানা সেভ করুন":"Save address","ঠিকানা সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে":"Address saved — it will fill in at checkout","রিভিউ দিন":"Write a review","আপনার রিভিউ লিখুন…":"Write your review…","রিভিউ পাঠান":"Send review","ধন্যবাদ! আপনার রিভিউ পেয়েছি 💚":"Thank you! We received your review 💚","আগে স্টার দিয়ে রেটিং দিন":"Please tap the stars to rate first","পেমেন্ট পদ্ধতি":"Payment methods","সাধারণ জিজ্ঞাসা":"Frequently asked questions","ডার্ক মোড চালু হয়েছে":"Dark mode on","লাইট মোড চালু হয়েছে":"Light mode on","নোটিফিকেশন চালু হয়েছে":"Notifications on","নোটিফিকেশন বন্ধ হয়েছে":"Notifications off","এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই":"Notifications are not supported in this browser","নোটিফিকেশনের অনুমতি পাওয়া যায়নি":"Notification permission was not granted","হোয়াটসঅ্যাপ নম্বর শীঘ্রই যোগ হবে":"WhatsApp number coming soon","ধন্যবাদ! আপনার রেটিং সেভ হয়েছে ⭐":"Thank you! Your rating has been saved ⭐","নম্বর শীঘ্রই যোগ হবে":"Number coming soon","অর্ডারের সময় পেমেন্ট করুন":"Pay when you order","প্রবাসী পে দিয়ে পেমেন্ট করুন":"Pay with Probashi Pay","সততা আর সেবায়, সওদা সাশ্রয়ী দামে":"Honest service, groceries at fair prices","সঠিক ডেলিভারি চার্জ ও সময় দেখাতে আপনার জেলা ও থানা বাছুন। চেকআউটে এটা নিজে থেকে বসে যাবে।":"Choose your district and thana to see the correct delivery charge and time. It will fill in automatically at checkout.","বর্তমান লোকেশন ব্যবহার করুন":"Use current location","অথবা নিজে বাছুন":"or choose yourself","জেলা বাছুন":"Choose district","আগে জেলা বাছুন":"Choose district first","থানা / উপজেলা":"Thana / Upazila","লোকেশন সেভ করুন":"Save location","পরে করব":"Do it later","লোকেশন সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে":"Location saved — it will fill in at checkout","লোকেশন খোঁজা হচ্ছে…":"Finding your location…","লোকেশন পাওয়া গেছে — জেলা ও থানা মিলিয়ে সেভ করুন":"Location found — check district and thana, then save","লোকেশন পাওয়া যায়নি — নিজে জেলা ও থানা বাছুন":"Could not get your location — please choose district and thana yourself","এই ফোনে লোকেশন সাপোর্ট নেই — নিজে জেলা ও থানা বাছুন":"Location is not supported on this phone — please choose district and thana yourself",
+,"বন্ধুকে রেফার করুন":"Refer a friend","বন্ধু পাবে ফ্রি ডেলিভারি, আপনি পাবেন ৳৫০০":"Your friend gets free delivery, you get ৳500","শুরু করুন":"Start","কুইক অ্যাকশন":"Quick Actions","অর্ডার":"Orders","পছন্দ":"Favourites","ঠিকানা":"Address","রেফার":"Refer","রিভিউ":"Review","সাপোর্ট":"Support","পেমেন্ট":"Payment","অ্যাপ সেটিংস":"App Settings","থিম মোড":"Theme mode","লাইট বা ডার্ক":"Light or dark","ভাষা":"Language","বাংলা বা ইংরেজি":"Bengali or English","নোটিফিকেশন":"Notifications","অফার ও অর্ডারের খবর":"Offers and order updates","যোগাযোগ করুন":"Contact us","হটলাইন ও হোয়াটসঅ্যাপ":"Hotline & WhatsApp","আমাদের সম্পর্কে":"About us","খিদমাহ্ সওদা বাজারের গল্প ও প্রতিশ্রুতি":"The story and promise of Khidmah Sawda Bazar","অ্যাপ":"App","রেটিং দিন":"Rate us","আপনার মতামত দিন":"Share your feedback","অ্যাপ শেয়ার করুন":"Share the app","বন্ধুদের সাথে শেয়ার করুন":"Share with friends","লিংক কপি হয়েছে — বন্ধুদের পাঠিয়ে দিন":"Link copied — send it to your friends","আমার অর্ডারসমূহ":"My orders","এখনো কোনো অর্ডার করেননি।":"You have not placed any order yet.","এই ফোন থেকে করা অর্ডার এখানে দেখাবে।":"Orders placed from this phone will show here.","আমার পছন্দের পণ্য":"My favourite products","এখনো কোনো পণ্য পছন্দে যোগ করেননি।":"You have not added any favourite yet.","আমার ঠিকানা":"My address","ঠিকানা সেভ করুন":"Save address","ঠিকানা সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে":"Address saved — it will fill in at checkout","রিভিউ দিন":"Write a review","আপনার রিভিউ লিখুন…":"Write your review…","রিভিউ পাঠান":"Send review","ধন্যবাদ! আপনার রিভিউ পেয়েছি 💚":"Thank you! We received your review 💚","আগে স্টার দিয়ে রেটিং দিন":"Please tap the stars to rate first","পেমেন্ট পদ্ধতি":"Payment methods","সাধারণ জিজ্ঞাসা":"Frequently asked questions","ডার্ক মোড চালু হয়েছে":"Dark mode on","লাইট মোড চালু হয়েছে":"Light mode on","নোটিফিকেশন চালু হয়েছে":"Notifications on","নোটিফিকেশন বন্ধ হয়েছে":"Notifications off","এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই":"Notifications are not supported in this browser","নোটিফিকেশনের অনুমতি পাওয়া যায়নি":"Notification permission was not granted","হোয়াটসঅ্যাপ নম্বর শীঘ্রই যোগ হবে":"WhatsApp number coming soon","ধন্যবাদ! আপনার রেটিং সেভ হয়েছে ⭐":"Thank you! Your rating has been saved ⭐","নম্বর শীঘ্রই যোগ হবে":"Number coming soon","অর্ডারের সময় চেকআউটে পেমেন্ট অপশনে টাচ করলে অ্যাকাউন্ট নম্বর দেখতে পাবেন":"Tap the payment option at checkout to see the account number","অর্ডারের সময় পেমেন্ট করুন":"Pay when you order","প্রবাসী পে দিয়ে পেমেন্ট করুন":"Pay with Probashi Pay","সততা আর সেবায়, সওদা সাশ্রয়ী দামে":"Honest service, groceries at fair prices","সঠিক ডেলিভারি চার্জ ও সময় দেখাতে আপনার জেলা ও থানা বাছুন। চেকআউটে এটা নিজে থেকে বসে যাবে।":"Choose your district and thana to see the correct delivery charge and time. It will fill in automatically at checkout.","বর্তমান লোকেশন ব্যবহার করুন":"Use current location","অথবা নিজে বাছুন":"or choose yourself","জেলা বাছুন":"Choose district","আগে জেলা বাছুন":"Choose district first","থানা / উপজেলা":"Thana / Upazila","লোকেশন সেভ করুন":"Save location","পরে করব":"Do it later","লোকেশন সেভ হয়েছে — চেকআউটে নিজে নিজে বসবে":"Location saved — it will fill in at checkout","লোকেশন খোঁজা হচ্ছে…":"Finding your location…","লোকেশন পাওয়া গেছে — জেলা ও থানা মিলিয়ে সেভ করুন":"Location found — check district and thana, then save","লোকেশন পাওয়া যায়নি — নিজে জেলা ও থানা বাছুন":"Could not get your location — please choose district and thana yourself","এই ফোনে লোকেশন সাপোর্ট নেই — নিজে জেলা ও থানা বাছুন":"Location is not supported on this phone — please choose district and thana yourself",
 
 };
+Object.assign(EN_MAP,{
+"🇧🇩 বাংলাদেশ":"🇧🇩 Bangladesh","🇸🇦 সৌদি আরব":"🇸🇦 Saudi Arabia","কোন দেশে ডেলিভারি নেবেন?":"Which country is delivery to?",
+"শহর (City)":"City","শহর বেছে নিন":"Choose city","এলাকা (Area)":"Area","এলাকা বেছে নিন":"Choose area","আগে শহর বেছে নিন":"Choose a city first",
+"নিজের এলাকার নাম লিখুন (তালিকায় না থাকলে)":"Type your area name (if not in the list)","বাসা/বিল্ডিং, রাস্তা, ল্যান্ডমার্ক":"House/building, road, landmark",
+"মক্কা ও আশেপাশে — নিজে ডেলিভারি":"Makkah & surroundings — own delivery","কুরিয়ারে ডেলিভারি":"Courier delivery",
+"ডেলিভারির ধরন:":"Delivery type:","নাম ও সঠিক সৌদি মোবাইল নম্বর দিন (05XXXXXXXX)":"Enter your name and a correct Saudi mobile number (05XXXXXXXX)",
+"শহর, এলাকা ও ঠিকানা দিন":"Enter city, area and address","প্রবাসী পে অ্যাকাউন্ট নম্বর":"Probashi Pay account number",
+"নম্বর কপি করুন":"Copy number","নম্বর কপি হয়েছে":"Number copied","বিল পরিশোধের পরিমাণ:":"Bill amount to pay:",
+"উপরের প্রবাসী পে অ্যাকাউন্টে বিল পরিশোধ করুন, তারপর ট্রানজেকশন আইডি / রেফারেন্স নম্বর নিচে লিখুন। পেমেন্ট যাচাইয়ের পর অর্ডার কনফার্ম করা হবে ইনশাআল্লাহ।":"Pay the bill to the Probashi Pay account above, then enter the Transaction ID / reference number below. Your order will be confirmed after payment verification, In Sha Allah.",
+"ট্রানজেকশন আইডি / রেফারেন্স নম্বর":"Transaction ID / Reference number","অ্যাকাউন্টের নাম:":"Account name:",
+"বিল পেমেন্টের অ্যাকাউন্ট":"Bill payment account","প্রবাসী পে-তে বিল পরিশোধ করুন এই অ্যাকাউন্টে:":"Pay your bill via Probashi Pay to this account:",
+"সৌদি আরব ও বাংলাদেশ — দুই দেশেই বিক্রি":"Selling in Saudi Arabia & Bangladesh",
+"সৌদি সেটিংস (রিয়ালের দাম ও ডেলিভারি চার্জ)":"Saudi settings (exchange rate & delivery charges)",
+"১ রিয়াল = কত টাকা (BDT)":"1 SAR = how many Taka (BDT)","মক্কা ও আশেপাশে নিজে ডেলিভারি চার্জ (SAR)":"Own delivery charge in Makkah & surroundings (SAR)",
+"অন্য শহরে কুরিয়ার চার্জ (SAR)":"Courier charge to other cities (SAR)","সৌদিতেও ৩টি পণ্যে ফ্রি ডেলিভারি":"Free delivery on 3 items in Saudi too",
+"আমার প্রবাসী পে অ্যাকাউন্ট নম্বর (বিল পেমেন্টের জন্য)":"My Probashi Pay account number (for bill payment)",
+"অ্যাকাউন্টের নাম (ঐচ্ছিক)":"Account name (optional)","বিল পেমেন্টের নির্দেশনা (ঐচ্ছিক)":"Bill payment instructions (optional)",
+"কাস্টমার প্রবাসী পে বাছলেই এই নম্বর বড় করে দেখাবে, কপি বাটনসহ। খালি রাখলে “নম্বর শীঘ্রই যোগ হবে” দেখাবে।":"When a customer chooses Probashi Pay, this number shows big with a copy button. If empty, 'Number coming soon' is shown.",
+"দেশ:":"Country:","সৌদি আরব":"Saudi Arabia","বাংলাদেশ":"Bangladesh","শহর:":"City:","এলাকা:":"Area:",
+"প্রবাসী পে দিয়ে বিল পেমেন্ট":"Pay your bill with Probashi Pay",
+"বাংলাদেশ বা সৌদি আরব — যেখান থেকেই অর্ডার করুন, পেমেন্ট অপশনে টাচ করলেই অ্যাকাউন্ট নম্বর দেখতে পাবেন। বিল পরিশোধ করে ট্রানজেকশন আইডি / রেফারেন্স নম্বরটা অর্ডারের ঘরে লিখে দিন।":"Whether you order from Bangladesh or Saudi Arabia, tap the payment option to see the account number. Pay your bill and enter the Transaction ID / reference number in the order form.",
+"অ্যাকাউন্ট নম্বর শীঘ্রই যোগ হবে — অর্ডারের সময় চেকআউটে দেখতে পাবেন":"Account number coming soon — you will see it at checkout when you order",
+"সৌদি আরবেও সাব-এজেন্ট নিয়োগ চলছে!":"Sub-agent recruitment is now open in Saudi Arabia too!",
+"নতুন সাব-এজেন্টে ১,০০০ রিয়াল পর্যন্ত প্রবাসী পে ওয়ালেট ক্যাশ (শর্ত প্রযোজ্য)":"New sub-agents get up to 1,000 SAR Probashi Pay wallet cash (terms apply)",
+"নিজের কাজের পাশাপাশি বাড়তি আয়ের জন্য খিদমাহ্ সওদা বাজার ও প্রবাসী পে-র সাব-এজেন্ট হোন। সৌদি আরবে থাকা বাংলাদেশি ভাইদের জন্য দারুণ সুযোগ — নিজের এলাকায় বসেই গ্রাহকদের সেবা দিয়ে আয় করুন।":"Become a sub-agent of Khidmah Sawda Bazar and Probashi Pay for extra income alongside your job. A great opportunity for Bangladeshis living in Saudi Arabia — earn by serving customers in your own area.",
+"সাব-এজেন্ট হতে আবেদন করুন":"Apply to become a sub-agent",
+"সৌদি সাব-এজেন্ট নিয়োগের শিরোনাম":"Saudi sub-agent recruitment title",
+"সৌদি সাব-এজেন্ট নিয়োগের বিবরণ":"Saudi sub-agent recruitment description",
+"প্রবাসী পে দিয়ে পেমেন্ট করুন":"Pay with Probashi Pay","নম্বর শীঘ্রই যোগ হবে":"Number coming soon","অর্ডারের সময় চেকআউটে পেমেন্ট অপশনে টাচ করলে অ্যাকাউন্ট নম্বর দেখতে পাবেন":"Tap the payment option at checkout to see the account number"
+});
+
+Object.assign(EN_MAP,{
+"এজেন্ট আবেদন ফর্ম":"Agent application form","সাব-এজেন্ট আবেদন ফর্ম":"Sub-agent application form",
+"দেশ: বাংলাদেশ":"Country: Bangladesh","দেশ: সৌদি আরব":"Country: Saudi Arabia",
+"নাম *":"Name *","ঠিকানা *":"Address *","মোবাইল নম্বর *":"Mobile number *",
+"আপনার নাম লিখুন":"Enter your name","আপনার ঠিকানা লিখুন":"Enter your address",
+"বিস্তারিত নিয়ম সরাসরি কথা বলে বুঝিয়ে দেওয়া হবে।":"Detailed rules will be explained directly over a call.",
+"আবেদন পাঠান":"Send application","বাতিল করুন":"Cancel",
+"নাম, ঠিকানা ও মোবাইল নম্বর দিন":"Enter name, address and mobile number",
+"সঠিক মোবাইল নম্বর দিন (বাংলাদেশ 01XXXXXXXXX)":"Enter a correct mobile number (Bangladesh 01XXXXXXXXX)",
+"সঠিক মোবাইল নম্বর দিন (সৌদি 05XXXXXXXX)":"Enter a correct mobile number (Saudi 05XXXXXXXX)",
+"আপনার আবেদন সফলভাবে পৌঁছেছে। শীঘ্রই ফোন বা হোয়াটসঅ্যাপে যোগাযোগ করে বিস্তারিত নিয়ম বুঝিয়ে দেওয়া হবে ইনশাআল্লাহ। ধন্যবাদ।":"Your application has been received. We will contact you soon by phone or WhatsApp and explain the detailed rules, In Sha Allah. Thank you.",
+"প্রবাসী পে অ্যাকাউন্টে টাকা লোড করুন":"Load money to Probashi Pay account",
+"আপনার প্রবাসী পে অ্যাকাউন্ট নম্বর *":"Your Probashi Pay account number *",
+"টাকার পরিমাণ *":"Amount *","মুদ্রা":"Currency","টাকা (৳)":"Taka (৳)","রিয়াল (SAR)":"Riyal (SAR)",
+"পাঠান":"Send","অ্যাকাউন্ট নম্বর, টাকার পরিমাণ, নাম ও মোবাইল নম্বর দিন":"Enter account number, amount, name and mobile number",
+"সঠিক মোবাইল নম্বর দিন":"Enter a correct mobile number",
+"আপনার টাকা লোডের রিকোয়েস্ট সফলভাবে পৌঁছেছে। শীঘ্রই ফোন বা মেসেজে যোগাযোগ করে বিস্তারিত নিয়ম বুঝিয়ে দেওয়া হবে ইনশাআল্লাহ। ধন্যবাদ।":"Your money load request has been received. We will contact you soon by phone or message and explain the detailed rules, In Sha Allah. Thank you.",
+"এজেন্ট আবেদন":"Agent applications","টাকা লোড রিকোয়েস্ট":"Money load requests",
+"কোনো এজেন্ট আবেদন নেই এখনো।":"No agent applications yet.","কোনো টাকা লোড রিকোয়েস্ট নেই এখনো।":"No money load requests yet.",
+"নতুন আবেদন":"New application","নতুন রিকোয়েস্ট":"New request","দেখা হয়েছে":"Seen","দেখা হয়েছে বলে চিহ্ন দিন":"Mark as seen",
+"ঠিকানা:":"Address:","মোবাইল:":"Mobile:","কল করুন":"Call","হোয়াটসঅ্যাপ":"WhatsApp",
+"অ্যাকাউন্ট নম্বর:":"Account number:","পরিমাণ:":"Amount:",
+"এই আবেদনটা ডিলেট করবেন?":"Delete this application?","এই রিকোয়েস্টটা ডিলেট করবেন?":"Delete this request?",
+"দুঃখিত এই মূহুর্তে নেটওয়ার্কের সমস্যা, অনুগ্রহ করে আবার চেষ্টা করুন।":"Sorry, there is a network problem right now. Please try again."
+});
 const EN_PHRASES=Object.entries(EN_MAP).sort((a,b)=>b[0].length-a[0].length);
 const enDigits=s=>String(s).replace(/[০-৯]/g,d=>String("০১২৩৪৫৬৭৮৯".indexOf(d)));
 function tr(s){
@@ -775,7 +847,10 @@ const FASHION_CATS=["fashion","women","saree","kids","men","threepiece","borka"]
 const DEFAULT_SETTINGS={shopName:"খিদমাহ্ সওদা বাজার",freeThreshold:3,deliveryCharge:80,rewardPerDay:10,rewardTarget:100,
  probashi:{visible:true,title:"প্রবাসী পে — প্রবাসী ও বাংলাদেশ স্মার্ট ওয়ালেট",
   text:"প্রবাস থেকে সহজে বাংলাদেশে টাকা পাঠান ও মোবাইল রিচার্জ করুন। নতুন গ্রাহক অ্যাকাউন্টে আকর্ষণীয় বোনাস, আর ৬ মাস পর্যন্ত গ্রাহকের টাকা পাঠাতে কোনো খরচ নেই!",
-  link:"https://khidmah-sauda-project.github.io/probashi-pay/",whatsapp:"",telegram:""},
+  link:"https://khidmah-sauda-project.github.io/probashi-pay/",whatsapp:"",telegram:"",accountNumber:"",accountName:"",payInstructions:"",
+  saAgentTitle:"🇸🇦 সৌদি আরবেও সাব-এজেন্ট নিয়োগ চলছে!",
+  saAgentText:"নিজের কাজের পাশাপাশি বাড়তি আয়ের জন্য খিদমাহ্ সওদা বাজার ও প্রবাসী পে-র সাব-এজেন্ট হোন। সৌদি আরবে থাকা বাংলাদেশি ভাইদের জন্য দারুণ সুযোগ — নিজের এলাকায় বসেই গ্রাহকদের সেবা দিয়ে আয় করুন।"},
+ saudi:{rate:32,makkahCharge:15,courierCharge:30,freeDelivery:true},
  payments:{
   bkash:{visible:true,number:"",instructions:""},
   nagad:{visible:true,number:"",instructions:""},
@@ -856,6 +931,64 @@ const THANAS={
  "Thakurgaon":["Baliadangi", "Haripur", "Pirganj", "Ranishankail", "Thakurgaon Sadar"]
 };
 const ORDER_STATUSES=["নতুন","কনফার্ম","প্যাকিং","ডেলিভারিতে","সম্পন্ন","বাতিল"];
+/* ---------- Saudi cities & local areas (সৌদি শহর ও এলাকা) ---------- */
+const SAUDI_CITIES={
+"মক্কা (Makkah)":{own:true,areas:["আজিজিয়া","শিশা","আওয়ালি","জাহের","কাকিয়া","শওকিয়া","রুসাইফা","জারওয়াল","মিসফালা","কুদাই","আল-নুজহা","আল-শরাইয়া","বাথা কুরাইশ","আল-খালিদিয়া","আল-উতাইবিয়া","আল-হিন্দাউইয়া","আল-রাওদা","আল-তানদাবাউই","জাবাল আল-নূর এলাকা","আল-হারাম আশেপাশে"]},
+"মক্কার আশেপাশে (Near Makkah)":{own:true,areas:["বাহরা","জুমুম","ওয়াদি ফাতিমা","হাদ্দা","শুমাইসি","আরাফাত রোড এলাকা","মিনা","মুজদালিফা","উম আল-জুদ","বাহরা পুরনো এলাকা"]},
+"জেদ্দা (Jeddah)":{own:false,areas:["আল-বালাদ","আল-সাফা","আল-রওদা","বনি মালেক","আল-জামেয়া","আল-আজিজিয়া","আল-ফয়সালিয়া","আল-নাহদা","আল-সালামা","হাই আল-মারওয়া","আল-শারাফিয়া","আল-রিহাব","আল-বাওয়াদি","আল-নুজহা","আল-হামদানিয়া","আল-সানাবেল","কিলো ১৪","আল-কারান্তিনা","আল-ওয়াজিরিয়া","আল-রুওয়াইস","বাব মক্কা","আল-কান্দারা","আল-মুশরিফা","আল-খালিদিয়া","আবহুর আল-জুনুবিয়া"]},
+"রিয়াদ (Riyadh)":{own:false,areas:["আল-বাথা","আল-মালাজ","আল-নাসিম","আল-শিফা","আল-বাদিয়া","আল-উলাইয়া","আল-মালকা","আল-সুলাই","আল-দার আল-বাইদা","হাই আল-ওয়াজারাত","আল-মারকাব","আল-শুমাইসি","আল-আজিজিয়া","আল-হাজম","লাবান","আল-সুওয়াইদি","আল-নাহদা","আল-রওদা","আল-ইয়ারমুক","আল-খালিজ"]},
+"মদিনা (Madinah)":{own:false,areas:["আল-হারাম আশেপাশে","কুবা","আল-আওয়ালি","আল-আজিজিয়া","আল-আরিধ","আল-জামেয়াত","আল-খালিদিয়া","আল-শুরাইবাত","আল-বাহর","আল-নাসর","আল-ফাতহ","আল-উয়ুন","আল-হিজরা","কুরবান","আল-রানুনা"]},
+"দাম্মাম (Dammam)":{own:false,areas:["আল-ফয়সালিয়া","আল-আদামা","আল-জালাউইয়া","আল-শাতি","আল-নাহদা","আল-আজিজিয়া","আল-বাদিয়া","আল-খালিদিয়া","আল-আনুদ","আল-রায়ান","আল-নূর","আল-সাইফ"]},
+"খোবার (Khobar)":{own:false,areas:["আল-খোবার আল-শামালিয়া","আল-খোবার আল-জুনুবিয়া","আল-আকরাবিয়া","আল-রাকা","আল-হিদায়া","আল-বান্দারিয়া","আল-জিসর","আল-তুকবা","আল-সাওয়ারি","আল-আজিজিয়া"]},
+"তায়েফ (Taif)":{own:false,areas:["আল-শিফা","আল-হাউইয়া","আল-সালামা","আল-কাইম","আল-রিয়ান","আল-ওয়াসিম","আল-জাল","আল-মাথনাত","আল-খালিদিয়া","আল-নুজহা","শাহার","আল-আরজ"]},
+"আবহা (Abha)":{own:false,areas:["আল-মানসাক","আল-মুওয়াজ্জাফিন","আল-খালিদিয়া","আল-নামিস","আল-সাদ","আল-মাহালা","আল-কাবিল","আল-বাদি","আল-শামসান","আল-আরিন"]},
+"তাবুক (Tabuk)":{own:false,areas:["আল-ফয়সালিয়া","আল-আজিজিয়া","আল-নাহদা","আল-রওদা","আল-সুলাইমানিয়া","আল-মুরুজ","আল-কাদিসিয়া","আল-বাওয়াদি","আল-আখদার","আল-রাজহি"]},
+"হাইল (Hail)":{own:false,areas:["আল-মাহাত্তা","আল-জামেয়িন","আল-নুক্রা","আল-সামরা","আল-শিফা","আল-আজিজিয়া","আল-খালিজ","আল-বাদিয়া","আল-রসাফা","আল-ওয়াদি"]},
+"বুরাইদা / কাসিম (Buraidah)":{own:false,areas:["আল-সাফরা","আল-রিয়ান","আল-নাহদা","আল-খালিজ","আল-শিমাস","আল-ইসকান","আল-ফাখেরিয়া","আল-বাসাতিন","আল-জারদা","আল-নাকিব"]},
+"জিজান (Jazan)":{own:false,areas:["আল-শাতি","আল-রওদা","আল-সুওয়াইস","আল-মাহাত্তা","আল-জাবাল","আল-কানাতির","আল-নাহদা","আল-খালিদিয়া","আল-বাহর","আল-সাফা"]},
+"নাজরান (Najran)":{own:false,areas:["আল-ফয়সালিয়া","আল-মুখাইয়াম","আল-আরিসা","আল-দাহদা","আল-শুরফা","আল-খালিদিয়া","আল-আবাস","আল-জামেয়া","আল-নাহদা","আল-আথাইবা"]},
+"ইয়ানবু (Yanbu)":{own:false,areas:["আল-বাহর","আল-নাখিল","আল-সানাইয়া","আল-রাদওয়া","আল-জাওহারা","আল-মাজদ","আল-সুমাইরি","আল-আজিজিয়া","আল-নাহদা","আল-শাতি"]},
+"জুবাইল (Jubail)":{own:false,areas:["আল-জুবাইল আল-বালাদ","আল-সানাইয়া","আল-ফানাতির","আল-হুওয়াইলাত","আল-দাফি","আল-মারকাজ","আল-তাইবা","আল-রিমাল","আল-খালিদিয়া","আল-নাখিল"]},
+"আল-আহসা / হোফুফ (Al-Ahsa)":{own:false,areas:["আল-হোফুফ","আল-মুবাররাজ","আল-উয়ুন","আল-জাফর","আল-উমরান","আল-খালিদিয়া","আল-সুলাইমানিয়া","আল-নুজহা","আল-রাশিদিয়া","আল-মাহাসিন"]},
+"খামিস মুশাইত (Khamis Mushait)":{own:false,areas:["আল-রাকি","আল-মুসা","আল-দাবাব","আল-ওয়াহা","আল-শাবান","আল-আজিজিয়া","আল-নাহদা","আল-খালিদিয়া","আল-জামেয়িন","আল-সাদ"]},
+"আল-কুনফুদা (Al-Qunfudhah)":{own:false,areas:["আল-খালিদিয়া","আল-শাতি","আল-নাহদা","আল-সাফা","আল-বাহর","আল-জামেয়া","আল-রওদা","আল-মাহাত্তা"]},
+"আল-লিথ (Al-Lith)":{own:false,areas:["আল-শাতি","আল-নাহদা","আল-খালিদিয়া","আল-সাফা","আল-বাহর","আল-রওদা","আল-মাহাত্তা","আল-জামেয়া"]}
+};
+const saudiCityNames=()=>Object.keys(SAUDI_CITIES);
+const isOwnDeliveryCity=c=>!!(SAUDI_CITIES[c]&&SAUDI_CITIES[c].own);
+const saudiCfg=()=>Object.assign({},DEFAULT_SETTINGS.saudi,(settings&&settings.saudi)||{});
+const normDigits=s=>String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+function normSaudiMobile(raw){
+  let d=normDigits(raw).replace(/[\s\-()]/g,"");
+  if(d.startsWith("+966"))d="0"+d.slice(4);
+  else if(d.startsWith("966")&&d.length===12)d="0"+d.slice(3);
+  else if(d.startsWith("5")&&d.length===9)d="0"+d;
+  return /^05\d{8}$/.test(d)?d:"";
+}
+function countrySelectorHTML(){
+  return `<div class="pad" style="padding-bottom:0"><b>🌍 কোন দেশে ডেলিভারি নেবেন?</b></div>
+  <div class="country-row">
+    <button type="button" class="${shopCountry==="bd"?"on":""}" onclick="setCountry('bd')">🇧🇩 বাংলাদেশ</button>
+    <button type="button" class="${shopCountry==="sa"?"on":""}" onclick="setCountry('sa')">🇸🇦 সৌদি আরব</button>
+  </div>`;
+}
+function setCountry(c){
+  saveCheckoutFields();
+  shopCountry=c==="sa"?"sa":"bd";
+  store.set("ksb_country",shopCountry);
+  checkoutInfo.country=shopCountry;
+  if(shopCountry==="sa"&&["বিকাশ (bKash)","নগদ (Nagad)","রকেট (Rocket)"].includes(checkoutInfo.payment))checkoutInfo.payment="ক্যাশ অন ডেলিভারি";
+  renderAll();renderCart();renderOffers();
+  if($("view-checkout").classList.contains("on"))renderCheckout();
+  applyI18n();
+}
+function deliveryInfo(){
+  const count=cartCount();
+  if(shopCountry!=="sa")return{type:"",label:""};
+  const own=isOwnDeliveryCity(checkoutInfo.city);
+  return{type:own?"own":"courier",label:own?"মক্কা ও আশেপাশে — নিজে ডেলিভারি":"কুরিয়ারে ডেলিভারি"};
+}
+
 
 /* ---------- State ---------- */
 let settings=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
@@ -876,8 +1009,9 @@ let favs=store.get("ksb_favs",[]);
 let points=store.get("ksb_points",0);
 let lastCollect=store.get("ksb_last_collect","");
 let customer=store.get("ksb_customer",null);
-let checkoutInfo={name:"",mobile:"",address:"",district:"",thana:"",payment:"ক্যাশ অন ডেলিভারি",txnId:""};
+let checkoutInfo={name:"",mobile:"",address:"",district:"",thana:"",city:"",area:"",areaCustom:"",country:shopCountry,payment:"ক্যাশ অন ডেলিভারি",txnId:""};
 let complaintsAdmin=[],openComplaintId=null;
+let agentAppsAdmin=[],loadReqAdmin=[];
 let myComplaints=store.get("ksb_my_complaints",[]);
 let bannerIdx=0, adminTab="dashboard", editingProductId=null, adminAuthed=false, pinPassed=false;
 const cfg=window.FIREBASE_CONFIG||{};
@@ -919,6 +1053,7 @@ function normalizeSettings(saved){
   const base=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
   const out=Object.assign(base,saved||{});
   out.probashi=Object.assign({},base.probashi,(saved&&saved.probashi)||{});
+  out.saudi=Object.assign({},base.saudi,(saved&&saved.saudi)||{});
   out.notice=Object.assign({},base.notice,(saved&&saved.notice)||{});
   if(!Array.isArray(out.notice.items)||!out.notice.items.length)out.notice.items=base.notice.items;
   out.notice.speed=Math.min(10,Math.max(1,+out.notice.speed||5));
@@ -962,7 +1097,7 @@ function initData(){
       db.collection("products").onSnapshot(s=>{if(!s.empty){products=s.docs.map(d=>normalizeProduct({id:d.id,...d.data()}));renderAll();}},e=>fbToast(e));
       db.collection("categories").onSnapshot(s=>{if(!s.empty){categories=s.docs.map(d=>normalizeCategory({id:d.id,...d.data()}));renderAll();}},e=>fbToast(e));
       db.collection("settings").doc("shop").onSnapshot(d=>{if(d.exists){settings=normalizeSettings(d.data());renderAll();}},e=>fbToast(e));
-      auth.onAuthStateChanged(u=>{if(u&&isAdminUser(u)&&pinPassed){adminAuthed=true;listenOrders();listenComplaints();if(location.hash==="#admin")renderAdmin();}});
+      auth.onAuthStateChanged(u=>{if(u&&isAdminUser(u)&&pinPassed){adminAuthed=true;listenOrders();listenComplaints();listenAgentApps();listenLoadRequests();if(location.hash==="#admin")renderAdmin();}});
       return;
     }catch(e){console.warn("Firebase init failed, demo mode",e);db=null;auth=null;
       setTimeout(()=>toast("⚠️ Firebase চালু হয়নি — firebase-config.js-এর মানগুলো চেক করুন (README ধাপ ১)"),600);}
@@ -1016,8 +1151,10 @@ function showView(name){
   if(name==="cart")renderCart();
   if(name==="account")renderAccount();
   if(name==="complaint")renderComplaint();
+  if(name==="agentapply")renderAgentApply();
+  if(name==="loadmoney")renderLoadMoney();
   if(name==="offers")renderOffers();
-  if(name==="probashi")renderProbashi();
+  if(name==="probashi"){ppPayRevealed=false;renderProbashi();}
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",()=>{
@@ -1086,9 +1223,19 @@ function cartCount(){return Object.values(cart).reduce((a,b)=>a+(b.qty||0),0);}
 function cartItems(){return Object.entries(cart).map(([key,it])=>({key,p:products.find(x=>x.id===it.id),qty:it.qty,size:it.size||"",color:it.color||""})).filter(x=>x.p);}
 function totals(){
   const items=cartItems(),sub=items.reduce((a,x)=>a+x.p.price*x.qty,0),count=cartCount();
-  const free=count>=settings.freeThreshold||points>=settings.rewardTarget;
-  const delivery=count===0?0:(free?0:settings.deliveryCharge);
-  return{sub,delivery,total:sub+delivery,count,free};
+  let free=count>=settings.freeThreshold||points>=settings.rewardTarget;
+  let delivery;
+  if(shopCountry==="sa"){
+    const cfg=saudiCfg();
+    if(cfg.freeDelivery===false)free=false;
+    const chargeSAR=isOwnDeliveryCity(checkoutInfo.city)?(+cfg.makkahCharge||0):(+cfg.courierCharge||0);
+    delivery=count===0?0:(free?0:chargeSAR*sarRate());
+    return{sub,delivery,total:sub+delivery,count,free,currency:"SAR",
+      subCur:toSAR(sub),deliveryCur:free||count===0?0:chargeSAR,totalCur:toSAR(sub)+(free||count===0?0:chargeSAR),
+      deliveryType:deliveryInfo().type,deliveryLabel:deliveryInfo().label};
+  }
+  delivery=count===0?0:(free?0:settings.deliveryCharge);
+  return{sub,delivery,total:sub+delivery,count,free,currency:"BDT",subCur:sub,deliveryCur:delivery,totalCur:sub+delivery,deliveryType:"",deliveryLabel:""};
 }
 function renderStrip(){
   const t=totals(),th=settings.freeThreshold;
@@ -1232,6 +1379,8 @@ function renderHomeContact(){const el=$("homeContact");if(el)el.innerHTML=contac
 const PP_COUNTRIES=["🇸🇦 সৌদি আরব","🇦🇪 দুবাই/UAE","🇶🇦 কাতার","🇴🇲 ওমান","🇰🇼 কুয়েত","🇧🇭 বাহরাইন","🇲🇾 মালয়েশিয়া"];
 const pp=()=>settings.probashi||DEFAULT_SETTINGS.probashi;
 const ppLink=()=>{const l=(pp().link||"").trim();return /^https?:\/\//.test(l)?l:DEFAULT_SETTINGS.probashi.link;};
+const ppSaTitle=()=>{const t=(pp().saAgentTitle||"").trim()||DEFAULT_SETTINGS.probashi.saAgentTitle;return LANG==="en"?(EN_MAP[t]||t):t;};
+const ppSaText=()=>{const t=(pp().saAgentText||"").trim()||DEFAULT_SETTINGS.probashi.saAgentText;return LANG==="en"?(EN_MAP[t]||t):t;};
 function ppContactButtons(){
   const b=contactButtonsHTML();
   return b?`<div class="pp-contact">${b}</div>`:"";
@@ -1242,7 +1391,7 @@ function ppCardHTML(){
     <span class="tag">💚 প্রবাসী পে</span>
     <h3 data-no-i18n>${esc(ppTitleText())}</h3>
     <p data-no-i18n>${esc(ppBodyText())}</p>
-    <p style="margin-top:9px">📱 সহজ মোবাইল রিচার্জ · 🎁 নতুন গ্রাহকে বোনাস · 🇧🇩 বাংলাদেশে এজেন্ট নিয়োগ চলছে</p>
+    <p style="margin-top:9px">📱 সহজ মোবাইল রিচার্জ · 🎁 নতুন গ্রাহকে বোনাস · 🇧🇩 বাংলাদেশে এজেন্ট নিয়োগ · 🇸🇦 সৌদিতে সাব-এজেন্ট নিয়োগ চলছে</p>
     <a class="pp-cta" href="${esc(ppLink())}" target="_blank" rel="noopener" onclick="event.stopPropagation()">প্রবাসী পে খুলুন ›</a>
     <span class="pp-cta green" style="margin-left:8px">বিস্তারিত দেখুন</span>
   </div>`;
@@ -1251,6 +1400,8 @@ function renderProbashiHome(){
   $("probashiHome").innerHTML=ppCardHTML();
   $("probashiOffers").innerHTML=ppCardHTML();
 }
+let ppPayRevealed=false;
+function revealPpPay(){ppPayRevealed=true;renderProbashi();}
 function renderProbashi(){
   const el=$("view-probashi");
   if(!pp().visible){el.innerHTML=`<div class="empty"><div class="circ">💚</div><h3>প্রবাসী পে শীঘ্রই আসছে</h3><button class="big-btn" onclick="showView('home')">দোকানে ফিরুন</button></div>`;return;}
@@ -1269,12 +1420,25 @@ function renderProbashi(){
   <div class="pp-agent"><h3>📢 বাংলাদেশে জরুরি এজেন্ট নিয়োগ চলছে!</h3>
     <div class="cash">🎁 নতুন এজেন্টে ৫০,০০০/- টাকা পর্যন্ত ওয়ালেট ক্যাশ (শর্ত প্রযোজ্য)</div>
     <p style="font-weight:700;line-height:1.6">এজেন্ট হবেন বাংলাদেশে থাকা ব্যক্তিরা — নিজের এলাকায় বসেই বাড়তি আয়ের সুযোগ, গ্রাহকদের সেবা দিয়ে। আর প্রবাসীরা বিদেশ থেকে টাকা ও মোবাইল রিচার্জ পাঠাবেন।</p>
-    <a class="pp-cta green" href="${esc(ppLink())}" target="_blank" rel="noopener">এজেন্ট হতে আবেদন করুন ›</a></div>
+    <button type="button" class="pp-cta green" style="border:0;cursor:pointer;font:inherit" onclick="openAgentApply('bd')">এজেন্ট হতে আবেদন করুন ›</button></div>
+  <div class="pp-agent pp-subagent"><h3 data-no-i18n>${esc(ppSaTitle())}</h3>
+    <div class="cash">🎁 নতুন সাব-এজেন্টে ১,০০০ রিয়াল পর্যন্ত প্রবাসী পে ওয়ালেট ক্যাশ (শর্ত প্রযোজ্য)</div>
+    <p style="font-weight:700;line-height:1.6" data-no-i18n>${esc(ppSaText())}</p>
+    <button type="button" class="pp-cta green" style="border:0;cursor:pointer;font:inherit" onclick="openAgentApply('sa')">সাব-এজেন্ট হতে আবেদন করুন ›</button></div>
+  <div class="pp-agent pp-paycard"><h3>💳 প্রবাসী পে দিয়ে বিল পেমেন্ট</h3>
+    <p style="font-weight:700;line-height:1.6">বাংলাদেশ বা সৌদি আরব — যেখান থেকেই অর্ডার করুন, পেমেন্ট অপশনে টাচ করলেই অ্যাকাউন্ট নম্বর দেখতে পাবেন। বিল পরিশোধ করে ট্রানজেকশন আইডি / রেফারেন্স নম্বরটা অর্ডারের ঘরে লিখে দিন।</p>
+    ${!ppPayRevealed?`<button type="button" class="pp-cta green" style="border:0;cursor:pointer;font:inherit" onclick="revealPpPay()">প্রবাসী পে দিয়ে পেমেন্ট করুন ›</button>`
+    :(pp().accountNumber||"").trim()?`<div class="pp-acct"><small>প্রবাসী পে অ্যাকাউন্ট নম্বর</small><div class="num" data-no-i18n>${esc(pp().accountNumber.trim())}</div>
+    ${(pp().accountName||"").trim()?`<div style="color:#1c2b1f">অ্যাকাউন্টের নাম: <b data-no-i18n>${esc(pp().accountName.trim())}</b></div>`:""}
+    <button type="button" class="mini" style="margin-top:9px" onclick="copyText('${esc(pp().accountNumber.trim())}')">📋 নম্বর কপি করুন</button></div>
+    ${(pp().payInstructions||"").trim()?`<p style="font-weight:700" data-no-i18n>${esc(pp().payInstructions.trim())}</p>`:""}`
+    :`<div class="pp-acct"><b style="color:#1c2b1f;font-size:17px;line-height:1.5">অ্যাকাউন্ট নম্বর শীঘ্রই যোগ হবে — অর্ডারের সময় চেকআউটে দেখতে পাবেন</b></div>`}
+    <button type="button" class="pp-cta" style="border:0;cursor:pointer;font:inherit;margin-top:10px;background:#ff8f00" onclick="openLoadMoney()">💰 প্রবাসী পে অ্যাকাউন্টে টাকা লোড করুন ›</button></div>
   ${ppContactButtons()}
   <div class="pad" style="text-align:center"><a class="pp-cta" style="display:block" href="${esc(ppLink())}" target="_blank" rel="noopener">ডাউনলোড করুন, গর্বিত সদস্য হোন 💚</a></div>
   <div style="height:14px"></div>`;
 }
-function renderAll(){renderNotice();renderHomeContact();renderFloatingContact();renderProbashiHome();renderBanner();renderStrip();renderReward();renderCats();renderHome();if($("view-offers").classList.contains("on"))renderOffers();if($("view-probashi").classList.contains("on"))renderProbashi();if($("view-account").classList.contains("on"))renderAccount();if($("view-checkout").classList.contains("on")){saveCheckoutFields();renderCheckout();}}
+function renderAll(){renderNotice();{const cb=$("countryBar");if(cb)cb.innerHTML=countrySelectorHTML();}renderHomeContact();renderFloatingContact();renderProbashiHome();renderBanner();renderStrip();renderReward();renderCats();renderHome();if($("view-offers").classList.contains("on"))renderOffers();if($("view-probashi").classList.contains("on"))renderProbashi();if($("view-account").classList.contains("on"))renderAccount();if($("view-checkout").classList.contains("on")){saveCheckoutFields();renderCheckout();}}
 
 /* ---------- Cart & Checkout ---------- */
 function renderCart(){
@@ -1285,7 +1449,7 @@ function renderCart(){
   }
   const need=Math.max(0,settings.freeThreshold-t.count);
   const inCart=new Set(items.map(x=>x.p.id));const together=products.filter(p=>p.stock&&!inCart.has(p.id)).slice(0,6);
-  el.innerHTML=`<div class="page-title">আমার কার্ট</div>
+  el.innerHTML=`<div class="page-title">আমার কার্ট</div>${countrySelectorHTML()}
   ${items.map(({key,p,qty,size,color})=>`<div class="cart-item"><div class="thumb">${p.image?`<img src="${esc(imgSrc(p.image))}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:14px" onerror="this.remove()">`:esc(p.emoji||"🛍️")}</div>
     <div><b data-no-i18n>${esc(pName(p))}</b>${(size||color)?`<div class="variant">${size?"সাইজ: "+esc(size):""}${size&&color?" · ":""}${color?"রঙ: "+esc(color):""}</div>`:""}<div class="price" style="font-size:18px">${money(p.price*qty)}</div></div>
     <div class="qty"><button onclick="setQty('${esc(key)}',${qty-1})">−</button><b>${bn(qty)}</b><button onclick="setQty('${esc(key)}',${qty+1})">+</button></div></div>`).join("")}
@@ -1293,7 +1457,7 @@ function renderCart(){
     <div class="progress" style="background:#e3eadf"><i style="background:var(--orange);width:${Math.min(100,t.count/settings.freeThreshold*100)}%"></i></div></div>
   <div class="summary">
     <div class="row"><span>সাবটোটাল</span><b>${money(t.sub)}</b></div>
-    <div class="row"><span>ডেলিভারি</span><b>${t.delivery===0?"ফ্রি 🎉":money(t.delivery)}</b></div>
+    <div class="row"><span>ডেলিভারি</span><b>${t.delivery===0?"ফ্রি 🎉":money(t.delivery)}</b></div>${t.deliveryLabel?`<div class="row"><span>ডেলিভারির ধরন:</span><b>${t.deliveryLabel}</b></div>`:""}
     <div class="row total"><span>সর্বমোট</span><span>${money(t.total)}</span></div>
   </div>
   <div class="sec-head"><div><h3 style="font-size:21px">একসাথে বেশি কেনা হয়</h3><small>আপনার কার্টের সাথে মানানসই</small></div></div>
@@ -1306,7 +1470,7 @@ const payCfg=k=>(settings.payments&&settings.payments[k])||DEFAULT_SETTINGS.paym
 const payKeyByLabel=label=>{const m=MOBILE_PAYMENTS.find(x=>x[1]===label);return m?m[0]:null;};
 function paymentOptions(){
   const opts=["ক্যাশ অন ডেলিভারি"];
-  for(const[k,label]of MOBILE_PAYMENTS)if(payCfg(k).visible)opts.push(label);
+  if(shopCountry!=="sa")for(const[k,label]of MOBILE_PAYMENTS)if(payCfg(k).visible)opts.push(label);
   if(pp().visible)opts.push("প্রবাসী পে দিয়ে পেমেন্ট");
   return opts;
 }
@@ -1316,7 +1480,7 @@ function renderCheckout(){
   if(customer){checkoutInfo.name=checkoutInfo.name||customer.name||"";checkoutInfo.mobile=checkoutInfo.mobile||customer.mobile||"";}
   const _sa=store.get("ksb_address",null);if(_sa){for(const k of["name","mobile","district","thana","address"])if(!checkoutInfo[k])checkoutInfo[k]=_sa[k]||"";}
   $("view-checkout").innerHTML=`
-  <div class="title-row"><button class="back" onclick="showView('cart')">‹</button><h2>চেকআউট</h2></div>
+  <div class="title-row"><button class="back" onclick="showView('cart')">‹</button><h2>চেকআউট</h2></div>${countrySelectorHTML()}
   ${items.map(({key,p,qty,size,color})=>`<div class="cart-item"><div class="thumb">${p.image?`<img src="${esc(imgSrc(p.image))}" alt="" loading="lazy" onerror="this.remove()">`:esc(p.emoji||"🛍️")}</div>
     <div><b data-no-i18n>${esc(pName(p))}</b>${(size||color)?`<div class="variant">${size?"সাইজ: "+esc(size):""}${size&&color?" · ":""}${color?"রঙ: "+esc(color):""}</div>`:""}<div class="price" style="font-size:17px">${money(p.price*qty)}</div></div>
     <div class="qty"><button onclick="setQty('${esc(key)}',${qty-1})">−</button><b>${bn(qty)}</b><button onclick="setQty('${esc(key)}',${qty+1})">+</button></div>
@@ -1325,13 +1489,23 @@ function renderCheckout(){
   <div class="form-card" style="margin-top:0">
     <h3 style="font-size:21px">আপনার তথ্য</h3>
     <label>আপনার নাম *</label><input id="coName" value="${esc(checkoutInfo.name)}" placeholder="নাম লিখুন">
-    <label>মোবাইল নম্বর *</label><input id="coMobile" inputmode="tel" value="${esc(checkoutInfo.mobile)}" placeholder="01XXXXXXXXX">
+    <label>মোবাইল নম্বর *</label><input id="coMobile" inputmode="tel" value="${esc(checkoutInfo.mobile)}" placeholder="${shopCountry==="sa"?"05XXXXXXXX":"01XXXXXXXXX"}">
+    ${shopCountry==="sa"?`
+    <label>শহর (City) *</label><button class="alt-btn" style="margin:0;text-align:left" onclick="openCityPicker()">${esc(checkoutInfo.city)||"শহর বেছে নিন ⌄"}</button>
+    <label>এলাকা (Area) *</label>
+    ${checkoutInfo.city&&SAUDI_CITIES[checkoutInfo.city]
+      ?`<button class="alt-btn" style="margin:0;text-align:left" onclick="openAreaPicker()">${esc(checkoutInfo.area)||"এলাকা বেছে নিন ⌄"}</button>`
+      :`<input id="coArea" value="${esc(checkoutInfo.area)}" placeholder="আগে শহর বেছে নিন">`}
+    <label>নিজের এলাকার নাম লিখুন (তালিকায় না থাকলে)</label><input id="coAreaCustom" value="${esc(checkoutInfo.areaCustom||"")}" placeholder="নিজের এলাকার নাম লিখুন (তালিকায় না থাকলে)">
+    <label>সম্পূর্ণ ঠিকানা *</label><textarea id="coAddress" rows="2" placeholder="বাসা/বিল্ডিং, রাস্তা, ল্যান্ডমার্ক">${esc(checkoutInfo.address)}</textarea>
+    <p style="margin-top:10px;font-weight:800;color:var(--green)">🚚 ডেলিভারির ধরন: ${deliveryInfo().label}</p>`
+    :`
     <label>জেলা (District) *</label><button class="alt-btn" style="margin:0;text-align:left" onclick="openDistrictPicker()">${esc(checkoutInfo.district)||"জেলা বেছে নিন ⌄"}</button>
     <label>থানা (Thana) *</label>
     ${checkoutInfo.district&&THANAS[checkoutInfo.district]
       ?`<button class="alt-btn" style="margin:0;text-align:left" onclick="openThanaPicker()">${esc(checkoutInfo.thana)||"থানা বেছে নিন ⌄"}</button>`
       :`<input id="coThana" value="${esc(checkoutInfo.thana)}" placeholder="${checkoutInfo.district?"থানার নাম লিখুন":"আগে জেলা বেছে নিন"}">`}
-    <label>সম্পূর্ণ ঠিকানা *</label><textarea id="coAddress" rows="2" placeholder="বাসা/হোল্ডিং, রাস্তা, এলাকা">${esc(checkoutInfo.address)}</textarea>
+    <label>সম্পূর্ণ ঠিকানা *</label><textarea id="coAddress" rows="2" placeholder="বাসা/হোল্ডিং, রাস্তা, এলাকা">${esc(checkoutInfo.address)}</textarea>`}
     <label>পেমেন্ট</label><select id="coPay" onchange="checkoutInfo.payment=this.value;renderPayNote()">
       ${paymentOptions().map(o=>`<option value="${esc(o)}" ${checkoutInfo.payment===o?"selected":""}>${o}</option>`).join("")}
     </select>
@@ -1339,6 +1513,7 @@ function renderCheckout(){
     <div class="summary" style="margin:16px 0 0;padding:6px 0;box-shadow:none">
       <div class="row"><span>সাবটোটাল</span><b>${money(t.sub)}</b></div>
       <div class="row"><span>ডেলিভারি</span><b>${t.delivery===0?"ফ্রি 🎉":money(t.delivery)}</b></div>
+      ${t.deliveryLabel?`<div class="row"><span>ডেলিভারির ধরন:</span><b>${t.deliveryLabel}</b></div>`:""}
       <div class="row total"><span>সর্বমোট</span><span>${money(t.total)}</span></div>
     </div>
     <button class="big-btn" style="margin-top:14px" onclick="placeOrder()">অর্ডার করুন · ${money(t.total)}</button>
@@ -1363,9 +1538,18 @@ function renderPayNote(){
   }
   if(checkoutInfo.payment!=="প্রবাসী পে দিয়ে পেমেন্ট"||!pp().visible){el.innerHTML="";return;}
   const w=whatsappLink(pp().whatsapp),tg=telegramLink(pp().telegram);
-  el.innerHTML=`<div class="pay-note">💚 <b>প্রবাসী পে দিয়ে পেমেন্ট:</b> অর্ডারটি আগে এখানে সম্পন্ন করুন, তারপর
-    <a href="${esc(ppLink())}" target="_blank" rel="noopener">প্রবাসী পে খুলে</a> পেমেন্ট করে অর্ডার নম্বরটি জানিয়ে দিন।
-    পেমেন্ট যাচাইয়ের পর অর্ডার কনফার্ম করা হবে ইনশাআল্লাহ।
+  const acct=(pp().accountNumber||"").trim(),acctName=(pp().accountName||"").trim(),instr=(pp().payInstructions||"").trim();
+  el.innerHTML=`<div class="pay-note">💚 <b>প্রবাসী পে দিয়ে পেমেন্ট:</b><br>
+    ${acct?`প্রবাসী পে-তে বিল পরিশোধ করুন এই অ্যাকাউন্টে:
+    <div class="pp-acct"><small>প্রবাসী পে অ্যাকাউন্ট নম্বর</small><div class="num" data-no-i18n>${esc(acct)}</div>
+    ${acctName?`<div>অ্যাকাউন্টের নাম: <b data-no-i18n>${esc(acctName)}</b></div>`:""}
+    <button type="button" class="mini" style="margin-top:9px" onclick="copyText('${esc(acct)}')">📋 নম্বর কপি করুন</button></div>
+    বিল পরিশোধের পরিমাণ: <b style="font-size:19px">${money(t.total)}</b><br>
+    ${instr?esc(instr):"উপরের প্রবাসী পে অ্যাকাউন্টে বিল পরিশোধ করুন, তারপর ট্রানজেকশন আইডি / রেফারেন্স নম্বর নিচে লিখুন। পেমেন্ট যাচাইয়ের পর অর্ডার কনফার্ম করা হবে ইনশাআল্লাহ।"}
+    <label>ট্রানজেকশন আইডি / রেফারেন্স নম্বর</label>
+    <input id="coTxn" value="${esc(checkoutInfo.txnId||"")}" placeholder="যেমন: 9HX7K2LMNP" oninput="checkoutInfo.txnId=this.value">`
+    :`<b>নম্বর শীঘ্রই যোগ হবে</b> — অর্ডার করুন, নম্বর জানিয়ে দেওয়া হবে।<br>বিল পরিশোধের পরিমাণ: <b>${money(t.total)}</b>`}
+    <br><a href="${esc(ppLink())}" target="_blank" rel="noopener">প্রবাসী পে খুলুন ›</a>
     ${w?`<br>💬 <a href="${esc(w)}" target="_blank" rel="noopener">হোয়াটসঅ্যাপে জানান</a>`:""}
     ${tg?`<br>✈️ <a href="${esc(tg)}" target="_blank" rel="noopener">টেলিগ্রামে জানান</a>`:""}
   </div>`;
@@ -1379,6 +1563,8 @@ function saveCheckoutFields(){
   checkoutInfo.mobile=g("coMobile")||checkoutInfo.mobile;
   checkoutInfo.address=g("coAddress")||checkoutInfo.address;
   if($("coThana"))checkoutInfo.thana=g("coThana");
+  if($("coArea"))checkoutInfo.area=g("coArea");
+  if($("coAreaCustom"))checkoutInfo.areaCustom=g("coAreaCustom");
   if($("coPay"))checkoutInfo.payment=$("coPay").value;
   if($("coTxn"))checkoutInfo.txnId=$("coTxn").value.trim();
 }
@@ -1395,6 +1581,27 @@ function openThanaPicker(){
   <div id="pickList">${list.map(t=>`<button class="pick ${checkoutInfo.thana===t?"sel":""}" data-v="${esc(t)}" onclick="pickThana('${esc(t)}')">${esc(t)}<span>${checkoutInfo.thana===t?"✓":""}</span></button>`).join("")}</div>`);
 }
 function pickThana(t){checkoutInfo.thana=t;closeSheet();renderCheckout();}
+function copyText(txt){
+  const done=()=>toast("নম্বর কপি হয়েছে");
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>{fallbackCopy(txt);done();});
+  else{fallbackCopy(txt);done();}
+}
+function fallbackCopy(txt){const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();}
+function openCityPicker(){
+  saveCheckoutFields();
+  openSheet(`<h3>শহর বেছে নিন</h3><input placeholder="লিখে খুঁজুন" oninput="filterPicks(this.value)">
+  <div id="pickList">${saudiCityNames().map(c=>`<button class="pick ${checkoutInfo.city===c?"sel":""}" data-v="${esc(c)}" onclick="pickCity('${esc(c)}')">${esc(c)}<span>${checkoutInfo.city===c?"✓":""}</span></button>`).join("")}</div>`);
+  applyI18n();
+}
+function pickCity(c){checkoutInfo.city=c;checkoutInfo.area="";closeSheet();renderCheckout();applyI18n();}
+function openAreaPicker(){
+  saveCheckoutFields();
+  const list=(SAUDI_CITIES[checkoutInfo.city]||{}).areas||[];
+  openSheet(`<h3>এলাকা বেছে নিন · ${esc(checkoutInfo.city)}</h3><input placeholder="লিখে খুঁজুন" oninput="filterPicks(this.value)">
+  <div id="pickList">${list.map(a=>`<button class="pick ${checkoutInfo.area===a?"sel":""}" data-v="${esc(a)}" onclick="pickArea('${esc(a)}')">${esc(a)}<span>${checkoutInfo.area===a?"✓":""}</span></button>`).join("")}</div>`);
+  applyI18n();
+}
+function pickArea(a){checkoutInfo.area=a;closeSheet();renderCheckout();applyI18n();}
 function filterPicks(q){q=q.toLowerCase();document.querySelectorAll("#pickList .pick").forEach(b=>b.style.display=b.dataset.v.toLowerCase().includes(q)?"flex":"none");}
 /* ---------- Location sheet (আপনার লোকেশন দিন) ---------- */
 function savedLocation(){
@@ -1507,11 +1714,23 @@ async function placeOrder(){
   saveCheckoutFields();
   const items=cartItems(),t=totals();
   if(!items.length){toast("কার্ট খালি");return;}
-  if(!checkoutInfo.name||!/^01[3-9]\d{8}$/.test(checkoutInfo.mobile.replace(/[\s-]/g,""))){toast("নাম ও সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)");return;}
-  if(!checkoutInfo.district||!checkoutInfo.thana||!checkoutInfo.address){toast("জেলা, থানা ও ঠিকানা দিন");return;}
-  const order={customer:{...checkoutInfo},items:items.map(({p,qty,size,color})=>({id:p.id,name:p.name,nameEn:p.nameEn||pName(p),price:p.price,qty,size:size||"",color:color||""})),
-    subtotal:t.sub,delivery:t.delivery,total:t.total,payment:$("coPay").value,
-    transactionId:payKeyByLabel($("coPay").value)?(checkoutInfo.txnId||""):"",status:"নতুন",
+  if(shopCountry==="sa"){
+    const m=normSaudiMobile(checkoutInfo.mobile);
+    if(!checkoutInfo.name||!m){toast("নাম ও সঠিক সৌদি মোবাইল নম্বর দিন (05XXXXXXXX)");return;}
+    checkoutInfo.mobile=m;
+    if(!checkoutInfo.city||!(checkoutInfo.area||checkoutInfo.areaCustom)||!checkoutInfo.address){toast("শহর, এলাকা ও ঠিকানা দিন");return;}
+  }else{
+    checkoutInfo.mobile=normDigits(checkoutInfo.mobile);
+    if(!checkoutInfo.name||!/^01[3-9]\d{8}$/.test(checkoutInfo.mobile.replace(/[\s-]/g,""))){toast("নাম ও সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)");return;}
+    if(!checkoutInfo.district||!checkoutInfo.thana||!checkoutInfo.address){toast("জেলা, থানা ও ঠিকানা দিন");return;}
+  }
+  const order={customer:{...checkoutInfo,country:shopCountry,area:checkoutInfo.areaCustom||checkoutInfo.area},
+    country:shopCountry,currency:t.currency,city:checkoutInfo.city||"",area:checkoutInfo.areaCustom||checkoutInfo.area||"",
+    deliveryType:t.deliveryType,deliveryLabel:t.deliveryLabel,
+    items:items.map(({p,qty,size,color})=>({id:p.id,name:p.name,nameEn:p.nameEn||pName(p),price:p.price,priceCur:shopCountry==="sa"?toSAR(p.price):p.price,qty,size:size||"",color:color||""})),
+    subtotal:t.subCur,delivery:t.deliveryCur,total:t.totalCur,subtotalBDT:t.sub,deliveryBDT:t.delivery,totalBDT:t.total,
+    exchangeRate:shopCountry==="sa"?sarRate():1,payment:$("coPay").value,
+    transactionId:(payKeyByLabel($("coPay").value)||$("coPay").value==="প্রবাসী পে দিয়ে পেমেন্ট")?(checkoutInfo.txnId||""):"",status:"নতুন",
     createdAt:db?firebase.firestore.FieldValue.serverTimestamp():new Date().toISOString()};
   try{
     const id=await createOrder(order);
@@ -1690,7 +1909,7 @@ function openAcctSub(kind){
     const rows=[["💵","ক্যাশ অন ডেলিভারি","অর্ডারের সময় পেমেন্ট করুন"]];
     for(const[k,label,ic]of MOBILE_PAYMENTS){if(!payCfg(k).visible)continue;const num=(payCfg(k).number||"").trim();
       rows.push([ic,label,num?("নম্বর: "+num+" (Send Money)"):"নম্বর শীঘ্রই যোগ হবে"]);}
-    if(pp().visible)rows.push(["💚","প্রবাসী পে","প্রবাসী পে দিয়ে পেমেন্ট করুন"]);
+    if(pp().visible)rows.push(["💚","প্রবাসী পে","অর্ডারের সময় চেকআউটে পেমেন্ট অপশনে টাচ করলে অ্যাকাউন্ট নম্বর দেখতে পাবেন"]);
     body=acctSubHead("পেমেন্ট পদ্ধতি")+rows.map(r=>`<div class="pp-item"><span class="ic">${r[0]}</span><div><b>${r[1]}</b><p data-no-i18n>${esc(r[2])}</p></div></div>`).join("")
       +(contactButtonsHTML()?`<div class="contact-wrap"><h3>📞 যোগাযোগ করুন</h3>${contactButtonsHTML()}</div>`:"");
   }else if(kind==="faq"){
@@ -1886,6 +2105,168 @@ async function deleteComplaintAdmin(id){
   renderAdmin();toast("ডিলেট হয়েছে");
 }
 
+
+/* ---------- Agent application + Probashi Pay load money ---------- */
+const REQ_NET_ERR="দুঃখিত এই মূহুর্তে নেটওয়ার্কের সমস্যা, অনুগ্রহ করে আবার চেষ্টা করুন।";
+const reqNormDigits=v=>String(v||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[\s-]/g,"");
+function validMobileFor(country,v){
+  const d=reqNormDigits(v).replace(/^\+/,"");
+  if(country==="sa")return /^05\d{8}$/.test(d)||/^9665\d{8}$/.test(d);
+  return /^01[3-9]\d{8}$/.test(d)||/^8801[3-9]\d{8}$/.test(d);
+}
+async function saveRequest(collection,demoKey,data){
+  if(!navigator.onLine)throw new Error("offline");
+  if(db){const ref=await db.collection(collection).add(data);return ref.id;}
+  if(FIREBASE_ON)throw new Error("firebase-not-loaded");
+  data.id=collection+Date.now();
+  const list=store.get(demoKey,[]);list.unshift(data);store.set(demoKey,list);
+  return data.id;
+}
+let agentApplyCountry="bd";
+function openAgentApply(country){agentApplyCountry=country==="sa"?"sa":"bd";showView("agentapply");}
+function renderAgentApply(){
+  const sa=agentApplyCountry==="sa";
+  const name=(customer&&customer.name&&customer.name!=="গ্রাহক")?customer.name:(checkoutInfo.name||"");
+  $("view-agentapply").innerHTML=`<div class="title-row"><button class="back" onclick="showView('probashi')">‹</button><h2>${sa?"🇸🇦 সাব-এজেন্ট আবেদন ফর্ম":"🇧🇩 এজেন্ট আবেদন ফর্ম"}</h2></div>
+  <div class="complaint-wrap"><div class="complaint-card">
+    <p style="font-weight:900">${sa?"দেশ: সৌদি আরব":"দেশ: বাংলাদেশ"}</p>
+    <label>নাম *</label><input id="agName" value="${esc(name)}" placeholder="আপনার নাম লিখুন">
+    <label>ঠিকানা *</label><textarea id="agAddress" rows="3" placeholder="আপনার ঠিকানা লিখুন"></textarea>
+    <label>মোবাইল নম্বর *</label><input id="agMobile" inputmode="tel" placeholder="${sa?"05XXXXXXXX":"01XXXXXXXXX"}">
+    <p style="color:var(--muted);font-weight:800;margin-top:12px">ℹ️ বিস্তারিত নিয়ম সরাসরি কথা বলে বুঝিয়ে দেওয়া হবে।</p>
+    <div id="agResult"></div>
+    <button class="big-btn green-btn" style="margin-top:14px" onclick="sendAgentApply()">📩 আবেদন পাঠান</button>
+    <button class="cancel-btn" onclick="showView('probashi')">বাতিল করুন</button>
+  </div></div>`;
+}
+async function sendAgentApply(){
+  const name=$("agName").value.trim(),address=$("agAddress").value.trim(),mobile=$("agMobile").value.trim();
+  const box=$("agResult");
+  if(!name||!address||!mobile){box.innerHTML=`<div class="error-box">⚠️ নাম, ঠিকানা ও মোবাইল নম্বর দিন</div>`;toast("নাম, ঠিকানা ও মোবাইল নম্বর দিন");return;}
+  if(!validMobileFor(agentApplyCountry,mobile)){
+    const warn=agentApplyCountry==="sa"?"সঠিক মোবাইল নম্বর দিন (সৌদি 05XXXXXXXX)":"সঠিক মোবাইল নম্বর দিন (বাংলাদেশ 01XXXXXXXXX)";
+    box.innerHTML=`<div class="error-box">⚠️ ${warn}</div>`;toast(warn);$("agMobile").focus();return;
+  }
+  const data={name,address,mobile,country:agentApplyCountry,type:agentApplyCountry==="sa"?"sub-agent":"agent",status:"new",createdAt:Date.now()};
+  try{await saveRequest("agentApplications","ksb_agent_apps",data);}
+  catch(e){console.warn(e);box.innerHTML=`<div class="error-box">${REQ_NET_ERR}</div>`;toast(REQ_NET_ERR);return;}
+  const ok="আপনার আবেদন সফলভাবে পৌঁছেছে। শীঘ্রই ফোন বা হোয়াটসঅ্যাপে যোগাযোগ করে বিস্তারিত নিয়ম বুঝিয়ে দেওয়া হবে ইনশাআল্লাহ। ধন্যবাদ।";
+  box.innerHTML=`<div class="success-box">✅ ${ok}</div>`;toast(ok);
+  $("agName").value="";$("agAddress").value="";$("agMobile").value="";
+}
+function openLoadMoney(){showView("loadmoney");}
+function renderLoadMoney(){
+  const cur=shopCountry==="sa"?"SAR":"BDT";
+  const name=(customer&&customer.name&&customer.name!=="গ্রাহক")?customer.name:(checkoutInfo.name||"");
+  const mobile=(customer&&customer.mobile)||checkoutInfo.mobile||"";
+  $("view-loadmoney").innerHTML=`<div class="title-row"><button class="back" onclick="showView('probashi')">‹</button><h2>💰 প্রবাসী পে অ্যাকাউন্টে টাকা লোড করুন</h2></div>
+  <div class="complaint-wrap"><div class="complaint-card">
+    <label>আপনার প্রবাসী পে অ্যাকাউন্ট নম্বর *</label><input id="ldAccount" inputmode="tel" placeholder="প্রবাসী পে অ্যাকাউন্ট নম্বর">
+    <label>টাকার পরিমাণ *</label><input id="ldAmount" inputmode="decimal" placeholder="0">
+    <label>মুদ্রা</label><select id="ldCurrency">
+      <option value="BDT" ${cur==="BDT"?"selected":""}>টাকা (৳)</option>
+      <option value="SAR" ${cur==="SAR"?"selected":""}>রিয়াল (SAR)</option>
+    </select>
+    <label>নাম *</label><input id="ldName" value="${esc(name)}" placeholder="আপনার নাম লিখুন">
+    <label>মোবাইল নম্বর *</label><input id="ldMobile" inputmode="tel" value="${esc(mobile)}" placeholder="${shopCountry==="sa"?"05XXXXXXXX":"01XXXXXXXXX"}">
+    <p style="color:var(--muted);font-weight:800;margin-top:12px">ℹ️ বিস্তারিত নিয়ম সরাসরি কথা বলে বুঝিয়ে দেওয়া হবে।</p>
+    <div id="ldResult"></div>
+    <button class="big-btn green-btn" style="margin-top:14px" onclick="sendLoadMoney()">📩 পাঠান</button>
+    <button class="cancel-btn" onclick="showView('probashi')">বাতিল করুন</button>
+  </div></div>`;
+}
+async function sendLoadMoney(){
+  const accountNumber=$("ldAccount").value.trim(),amount=parseFloat(reqNormDigits($("ldAmount").value)),currency=$("ldCurrency").value;
+  const name=$("ldName").value.trim(),mobile=$("ldMobile").value.trim();
+  const box=$("ldResult");
+  if(!accountNumber||!(amount>0)||!name||!mobile){box.innerHTML=`<div class="error-box">⚠️ অ্যাকাউন্ট নম্বর, টাকার পরিমাণ, নাম ও মোবাইল নম্বর দিন</div>`;toast("অ্যাকাউন্ট নম্বর, টাকার পরিমাণ, নাম ও মোবাইল নম্বর দিন");return;}
+  if(!validMobileFor("bd",mobile)&&!validMobileFor("sa",mobile)){box.innerHTML=`<div class="error-box">⚠️ সঠিক মোবাইল নম্বর দিন</div>`;toast("সঠিক মোবাইল নম্বর দিন");$("ldMobile").focus();return;}
+  const data={accountNumber,amount,currency,name,mobile,country:shopCountry,status:"new",createdAt:Date.now()};
+  try{await saveRequest("loadRequests","ksb_load_reqs",data);}
+  catch(e){console.warn(e);box.innerHTML=`<div class="error-box">${REQ_NET_ERR}</div>`;toast(REQ_NET_ERR);return;}
+  const ok="আপনার টাকা লোডের রিকোয়েস্ট সফলভাবে পৌঁছেছে। শীঘ্রই ফোন বা মেসেজে যোগাযোগ করে বিস্তারিত নিয়ম বুঝিয়ে দেওয়া হবে ইনশাআল্লাহ। ধন্যবাদ।";
+  box.innerHTML=`<div class="success-box">✅ ${ok}</div>`;toast(ok);
+  $("ldAccount").value="";$("ldAmount").value="";
+}
+/* Admin: agent applications + load requests */
+const demoAgentApps=()=>store.get("ksb_agent_apps",[]);
+const demoLoadReq=()=>store.get("ksb_load_reqs",[]);
+function unreadAgentApps(){return (db?agentAppsAdmin:demoAgentApps()).filter(x=>x.status==="new").length;}
+function unreadLoadReq(){return (db?loadReqAdmin:demoLoadReq()).filter(x=>x.status==="new").length;}
+function listenAgentApps(){
+  if(!db||listenAgentApps._on)return;listenAgentApps._on=true;
+  db.collection("agentApplications").orderBy("createdAt","desc").onSnapshot(s=>{
+    agentAppsAdmin=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(adminAuthed&&$("view-admin").classList.contains("on"))renderAdmin();
+  },e=>console.warn(e));
+}
+function listenLoadRequests(){
+  if(!db||listenLoadRequests._on)return;listenLoadRequests._on=true;
+  db.collection("loadRequests").orderBy("createdAt","desc").onSnapshot(s=>{
+    loadReqAdmin=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(adminAuthed&&$("view-admin").classList.contains("on"))renderAdmin();
+  },e=>console.warn(e));
+}
+function contactBtnsHTML(mobile){
+  const w=whatsappLink(mobile),tel="tel:"+reqNormDigits(mobile).replace(/^00/,"+");
+  return `<a class="mini" style="text-decoration:none" href="${esc(tel)}">📞 কল করুন</a>${w?` <a class="mini orange" style="text-decoration:none" href="${esc(w)}" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপ</a>`:""}`;
+}
+function reqActionsHTML(kind,x){
+  return `<div class="row" style="margin-top:10px;gap:10px;flex-wrap:wrap">${contactBtnsHTML(x.mobile||"")}
+    ${x.status==="new"?`<button class="mini" onclick="markReqSeen('${kind}','${x.id}')">✅ দেখা হয়েছে বলে চিহ্ন দিন</button>`:""}
+    <button class="del-btn" onclick="deleteReqAdmin('${kind}','${x.id}')">🗑️ ডিলেট</button></div>`;
+}
+function adminAgentApps(){
+  const list=db?agentAppsAdmin:demoAgentApps();
+  if(!list.length)return `<p class="pad" style="color:var(--muted)">কোনো এজেন্ট আবেদন নেই এখনো।</p>`;
+  return list.map(x=>`<div class="list-row">
+    <div class="row"><div><b data-no-i18n>${esc(x.name||"")}</b> · ${x.country==="sa"?"🇸🇦 সৌদি আরব":"🇧🇩 বাংলাদেশ"}<br>
+    <small style="color:var(--muted)">${complaintDate(x)}</small></div>
+    <span style="margin-left:auto" class="${x.status==="new"?"new-dot":"status"}">${x.status==="new"?"🔴 নতুন আবেদন":"✅ দেখা হয়েছে"}</span></div>
+    <div style="margin-top:8px;line-height:1.7">ঠিকানা: <span data-no-i18n>${esc(x.address||"")}</span><br>
+    মোবাইল: <a href="tel:${esc(reqNormDigits(x.mobile||""))}" data-no-i18n>${esc(x.mobile||"")}</a></div>
+    ${reqActionsHTML("agent",x)}
+  </div>`).join("");
+}
+function adminLoadReq(){
+  const list=db?loadReqAdmin:demoLoadReq();
+  if(!list.length)return `<p class="pad" style="color:var(--muted)">কোনো টাকা লোড রিকোয়েস্ট নেই এখনো।</p>`;
+  return list.map(x=>`<div class="list-row">
+    <div class="row"><div><b data-no-i18n>${esc(x.name||"")}</b> · ${x.country==="sa"?"🇸🇦 সৌদি আরব":"🇧🇩 বাংলাদেশ"}<br>
+    <small style="color:var(--muted)">${complaintDate(x)}</small></div>
+    <span style="margin-left:auto" class="${x.status==="new"?"new-dot":"status"}">${x.status==="new"?"🔴 নতুন রিকোয়েস্ট":"✅ দেখা হয়েছে"}</span></div>
+    <div style="margin-top:8px;line-height:1.7">অ্যাকাউন্ট নম্বর: <b data-no-i18n>${esc(x.accountNumber||"")}</b><br>
+    পরিমাণ: <b>${x.currency==="SAR"?"SAR ":"৳"}${bn(Number(x.amount||0).toLocaleString("en-IN"))}</b><br>
+    মোবাইল: <a href="tel:${esc(reqNormDigits(x.mobile||""))}" data-no-i18n>${esc(x.mobile||"")}</a></div>
+    ${reqActionsHTML("load",x)}
+  </div>`).join("");
+}
+async function markReqSeen(kind,id){
+  const coll=kind==="agent"?"agentApplications":"loadRequests";
+  const demoKey=kind==="agent"?"ksb_agent_apps":"ksb_load_reqs";
+  try{
+    if(db)await db.collection(coll).doc(id).update({status:"seen",seenAt:Date.now()});
+    else if(FIREBASE_ON)throw new Error("firebase-not-loaded");
+    else store.set(demoKey,store.get(demoKey,[]).map(x=>x.id===id?{...x,status:"seen"}:x));
+  }catch(e){console.warn(e);toast(REQ_NET_ERR);return;}
+  const arr=kind==="agent"?agentAppsAdmin:loadReqAdmin;
+  const item=arr.find(x=>x.id===id);if(item)item.status="seen";
+  renderAdmin();
+}
+async function deleteReqAdmin(kind,id){
+  if(!confirm(tr(kind==="agent"?"এই আবেদনটা ডিলেট করবেন?":"এই রিকোয়েস্টটা ডিলেট করবেন?")))return;
+  const coll=kind==="agent"?"agentApplications":"loadRequests";
+  const demoKey=kind==="agent"?"ksb_agent_apps":"ksb_load_reqs";
+  try{
+    if(db)await db.collection(coll).doc(id).delete();
+    else if(FIREBASE_ON)throw new Error("firebase-not-loaded");
+    else store.set(demoKey,store.get(demoKey,[]).filter(x=>x.id!==id));
+  }catch(e){console.warn(e);toast(REQ_NET_ERR);return;}
+  if(kind==="agent")agentAppsAdmin=agentAppsAdmin.filter(x=>x.id!==id);
+  else loadReqAdmin=loadReqAdmin.filter(x=>x.id!==id);
+  renderAdmin();toast("ডিলেট হয়েছে");
+}
+
 /* ---------- Admin board (separate #admin) ---------- */
 /* ---------- Hidden admin entry: bags x5, greeting x3, welcome x5, then PIN ---------- */
 let secretStep=0,secretCount=0,secretLast=0;
@@ -1921,7 +2302,7 @@ function submitPin(){
   }else if(pin!==saved){pinError("পিন ভুল হয়েছে, আবার চেষ্টা করুন");return;}
   pinPassed=true;
   if(!auth){adminAuthed=true;renderAdmin();toast("স্বাগতম, এডমিন 💚");return;}
-  if(auth.currentUser&&isAdminUser(auth.currentUser)){adminAuthed=true;listenOrders();listenComplaints();renderAdmin();toast("স্বাগতম, এডমিন 💚");return;}
+  if(auth.currentUser&&isAdminUser(auth.currentUser)){adminAuthed=true;listenOrders();listenComplaints();listenAgentApps();listenLoadRequests();renderAdmin();toast("স্বাগতম, এডমিন 💚");return;}
   renderAdmin();
 }
 function renderPinPage(el){
@@ -1967,13 +2348,15 @@ function renderAdmin(){
     <div class="stat"><b>${bn(stockOut)}</b><span>স্টক আউট</span></div>
   </div>
   <div class="admin-tabs">
-    ${[["dashboard","📊 ড্যাশবোর্ড"],["orders","🧾 অর্ডার"],["products","🛍️ পণ্য"],["categories","▦ ক্যাটাগরি"],["complaints","📩 কাস্টমার অভিযোগ বক্স"+(unreadComplaints()?'<span class="red-badge">'+bn(unreadComplaints())+"</span>":"")],["settings","⚙️ ব্যানার ও সেটিংস"]].map(([k,l])=>`<button class="${adminTab===k?"on":""}" onclick="adminTab='${k}';renderAdmin()">${l}</button>`).join("")}
+    ${[["dashboard","📊 ড্যাশবোর্ড"],["orders","🧾 অর্ডার"],["products","🛍️ পণ্য"],["categories","▦ ক্যাটাগরি"],["complaints","📩 কাস্টমার অভিযোগ বক্স"+(unreadComplaints()?'<span class="red-badge">'+bn(unreadComplaints())+"</span>":"")],["agentapps","🧑‍💼 এজেন্ট আবেদন"+(unreadAgentApps()?'<span class="red-badge">'+bn(unreadAgentApps())+"</span>":"")],["loadreq","💰 টাকা লোড রিকোয়েস্ট"+(unreadLoadReq()?'<span class="red-badge">'+bn(unreadLoadReq())+"</span>":"")],["settings","⚙️ ব্যানার ও সেটিংস"]].map(([k,l])=>`<button class="${adminTab===k?"on":""}" onclick="adminTab='${k}';renderAdmin()">${l}</button>`).join("")}
   </div>
   <div class="admin-sec ${adminTab==="dashboard"?"on":""}">${adminDashboard()}</div>
   <div class="admin-sec ${adminTab==="orders"?"on":""}">${adminOrders()}</div>
   <div class="admin-sec ${adminTab==="products"?"on":""}">${adminProducts()}</div>
   <div class="admin-sec ${adminTab==="categories"?"on":""}">${adminCategories()}</div>
   <div class="admin-sec ${adminTab==="complaints"?"on":""}">${adminComplaints()}</div>
+  <div class="admin-sec ${adminTab==="agentapps"?"on":""}">${adminAgentApps()}</div>
+  <div class="admin-sec ${adminTab==="loadreq"?"on":""}">${adminLoadReq()}</div>
   <div class="admin-sec ${adminTab==="settings"?"on":""}">${adminSettings()}</div>
   <div style="height:30px"></div>`;
   if(adminTab==="settings")contactPreview();
@@ -1983,7 +2366,7 @@ async function adminLogin(){
   if(auth){
     try{const cred=await auth.signInWithEmailAndPassword($("adminEmail").value.trim(),pw);
       if(!isAdminUser(cred.user)){await auth.signOut();toast("এই ইমেইল এডমিন নয়");return;}
-      adminAuthed=true;listenOrders();listenComplaints();renderAdmin();toast("স্বাগতম, এডমিন 💚");
+      adminAuthed=true;listenOrders();listenComplaints();listenAgentApps();listenLoadRequests();renderAdmin();toast("স্বাগতম, এডমিন 💚");
     }catch(e){fbToast(e);}
     return;
   }
@@ -1999,7 +2382,7 @@ function adminDashboard(){
   const recent=orders.slice(0,5);
   return `<div class="sec-head"><h3 style="font-size:20px">সাম্প্রতিক অর্ডার</h3><button onclick="adminTab='orders';renderAdmin()">সব দেখুন</button></div>
   ${recent.length?recent.map(o=>`<div class="list-row"><div class="row"><div><b>${esc(o.customer?.name||"")}</b><br><small style="color:var(--muted)">${esc(o.customer?.mobile||"")} · ${esc(o.customer?.district||"")}</small></div>
-  <div style="margin-left:auto;text-align:right"><b>${money(o.total)}</b><br><span class="status">${esc(o.status)}</span></div></div></div>`).join("")
+  <div style="margin-left:auto;text-align:right"><b>${moneyCur(o.total,o.currency||"BDT")}</b><br><span class="status">${esc(o.status)}</span></div></div></div>`).join("")
   :`<p class="pad" style="color:var(--muted)">এখনো অর্ডার আসেনি। দোকান থেকে অর্ডার এলেই এখানে দেখাবে।</p>`}
   ${auth?`<div class="pad"><button class="big-btn green-btn" onclick="seedToFirestore()">🌱 Firestore-এ নমুনা পণ্য/ক্যাটাগরি বসান (Seed)</button>
   <p style="color:var(--muted);margin-top:9px">প্রথমবার Firebase চালু করার পর একবার চাপুন।</p></div>`:""}`;
@@ -2008,8 +2391,10 @@ function adminOrders(){
   if(!orders.length)return `<p class="pad" style="color:var(--muted)">কোনো অর্ডার নেই এখনো।</p>`;
   return orders.map(o=>`<div class="list-row">
     <div class="row"><div><b>${esc(o.customer?.name||"")}</b> · ${esc(o.customer?.mobile||"")}<br>
-    <small style="color:var(--muted)">${esc(o.customer?.district||"")}, ${esc(o.customer?.thana||"")} — ${esc(o.customer?.address||"")}<br>${orderDate(o)} · ${esc(o.payment||"")}${o.transactionId?`<br>ট্রানজেকশন আইডি: <b>${esc(o.transactionId)}</b>`:""}</small></div>
-    <b style="margin-left:auto">${money(o.total)}</b></div>
+    <small style="color:var(--muted)">${(o.country||o.customer?.country)==="sa"
+      ?`🇸🇦 সৌদি আরব · শহর: ${esc(o.city||o.customer?.city||"")} · এলাকা: ${esc(o.area||o.customer?.area||"")} — ${esc(o.customer?.address||"")}<br>🚚 ${esc(o.deliveryLabel||"")}`
+      :`🇧🇩 বাংলাদেশ · ${esc(o.customer?.district||"")}, ${esc(o.customer?.thana||"")} — ${esc(o.customer?.address||"")}`}<br>${orderDate(o)} · ${esc(o.payment||"")}${o.transactionId?`<br>ট্রানজেকশন আইডি: <b>${esc(o.transactionId)}</b>`:""}</small></div>
+    <b style="margin-left:auto">${moneyCur(o.total,o.currency||"BDT")}</b></div>
     <p style="margin:9px 0;color:#3d4a3f">${(o.items||[]).map(i=>`<span data-no-i18n>${esc(LANG==="en"?(i.nameEn||i.name):i.name)}</span> ×${bn(i.qty)}${i.size?" · সাইজ: "+esc(i.size):""}${i.color?" · রঙ: "+esc(i.color):""}`).join("<br>")}</p>
     <div class="row"><span>স্ট্যাটাস:</span><select style="width:auto;flex:1" onchange="changeStatus('${o.id}',this.value)">
     ${ORDER_STATUSES.map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
@@ -2135,6 +2520,18 @@ function adminSettings(){
     <label>শিরোনাম</label><input id="ppTitle" value="${esc(pp().title)}">
     <label>বিবরণ</label><textarea id="ppText" rows="3">${esc(pp().text)}</textarea>
     <label>প্রবাসী পে-র লিংক</label><input id="ppLink" value="${esc(pp().link)}" placeholder="https://...">
+    <label>আমার প্রবাসী পে অ্যাকাউন্ট নম্বর (বিল পেমেন্টের জন্য)</label><input id="ppAccountNumber" value="${esc(pp().accountNumber||"")}" placeholder="আপনার প্রবাসী পে অ্যাকাউন্ট নম্বর">
+    <p style="color:var(--muted);font-size:13px;margin-top:5px">কাস্টমার প্রবাসী পে বাছলেই এই নম্বর বড় করে দেখাবে, কপি বাটনসহ। খালি রাখলে “নম্বর শীঘ্রই যোগ হবে” দেখাবে।</p>
+    <label>অ্যাকাউন্টের নাম (ঐচ্ছিক)</label><input id="ppAccountName" value="${esc(pp().accountName||"")}" placeholder="অ্যাকাউন্টের নাম">
+    <label>বিল পেমেন্টের নির্দেশনা (ঐচ্ছিক)</label><textarea id="ppPayInstr" rows="2" placeholder="খালি রাখলে সাধারণ নির্দেশনা দেখাবে">${esc(pp().payInstructions||"")}</textarea>
+    <label>সৌদি সাব-এজেন্ট নিয়োগের শিরোনাম</label><input id="ppSaTitle" value="${esc(pp().saAgentTitle||DEFAULT_SETTINGS.probashi.saAgentTitle)}">
+    <label>সৌদি সাব-এজেন্ট নিয়োগের বিবরণ</label><textarea id="ppSaText" rows="3">${esc(pp().saAgentText||DEFAULT_SETTINGS.probashi.saAgentText)}</textarea>
+    <h3 style="margin-top:24px">🇸🇦 সৌদি সেটিংস (রিয়ালের দাম ও ডেলিভারি চার্জ)</h3>
+    <p style="color:var(--muted)">সৌদি আরব ও বাংলাদেশ — দুই দেশেই বিক্রি। সৌদি কাস্টমারের কাছে দাম রিয়ালে (SAR) দেখাবে।</p>
+    <label>১ রিয়াল = কত টাকা (BDT)</label><input id="saRate" type="number" step="0.01" value="${saudiCfg().rate}">
+    <div class="two"><div><label>মক্কা ও আশেপাশে নিজে ডেলিভারি চার্জ (SAR)</label><input id="saMakkah" type="number" step="0.01" value="${saudiCfg().makkahCharge}"></div>
+    <div><label>অন্য শহরে কুরিয়ার চার্জ (SAR)</label><input id="saCourier" type="number" step="0.01" value="${saudiCfg().courierCharge}"></div></div>
+    <label style="display:flex;gap:9px;align-items:center"><input type="checkbox" id="saFree" ${saudiCfg().freeDelivery!==false?"checked":""} style="width:auto"> সৌদিতেও ৩টি পণ্যে ফ্রি ডেলিভারি</label>
     <h3 style="margin-top:24px">📞 যোগাযোগ করুন (হোয়াটসঅ্যাপ / টেলিগ্রাম)</h3>
     <p style="color:var(--muted)">নম্বর বসালেই দোকানে হোয়াটসঅ্যাপ/টেলিগ্রাম বাটন অটোমেটিক চালু হবে। খালি রাখলে বাটন দেখাবে না। যেকোনো সময় নম্বর বদলাতে পারবেন।</p>
     <label>হোয়াটসঅ্যাপ নম্বর</label><input id="ppWhatsapp" inputmode="tel" value="${esc(pp().whatsapp||"")}" placeholder="01XXXXXXXXX / 05XXXXXXXX / +880..." oninput="contactPreview()">
@@ -2186,7 +2583,15 @@ async function submitSettings(){
   if(tgNum&&!telegramLink(tgNum)){toast("সঠিক টেলিগ্রাম নম্বর/ইউজারনেম দিন");return;}
   settings.probashi={visible:$("ppVisible").checked,title:$("ppTitle").value.trim()||DEFAULT_SETTINGS.probashi.title,
     text:$("ppText").value.trim(),link:$("ppLink").value.trim()||DEFAULT_SETTINGS.probashi.link,
-    whatsapp:waNum,telegram:tgNum};
+    whatsapp:waNum,telegram:tgNum,
+    accountNumber:$("ppAccountNumber").value.trim(),accountName:$("ppAccountName").value.trim(),
+    payInstructions:$("ppPayInstr").value.trim(),
+    saAgentTitle:$("ppSaTitle").value.trim()||DEFAULT_SETTINGS.probashi.saAgentTitle,
+    saAgentText:$("ppSaText").value.trim()||DEFAULT_SETTINGS.probashi.saAgentText};
+  settings.saudi={rate:Math.max(0.01,+($("saRate").value||32)),
+    makkahCharge:Math.max(0,+($("saMakkah").value||0)),
+    courierCharge:Math.max(0,+($("saCourier").value||0)),
+    freeDelivery:$("saFree").checked};
   try{await saveSettings();}catch(e){fbToast(e);return;}
   renderAll();renderAdmin();toast("✅ সেটিংস সেভ হয়েছে");
 }
