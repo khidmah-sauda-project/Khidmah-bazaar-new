@@ -172,7 +172,7 @@ nav.bottom button.on{color:var(--green)}nav.bottom button.on .ic{background:#dff
 .pp-contact a{display:block;text-align:center;font-weight:900;font-size:17px;padding:16px;border-radius:16px;text-decoration:none;color:#fff}
 .contact-row{display:flex;gap:10px;flex-wrap:wrap}
 .contact-row a{flex:1 1 140px;display:block;text-align:center;font-weight:900;font-size:16px;padding:15px 10px;border-radius:16px;text-decoration:none;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12)}
-.contact-row a.wa-btn{background:#25d366}.contact-row a.tg-btn{background:#229ed9}
+.contact-row a.wa-btn{background:#25d366}.contact-row a.tg-btn{background:#229ed9}.contact-row a.fb-btn{background:#1877f2}
 .contact-wrap{margin:14px 16px}.contact-wrap h3{font-size:19px;margin-bottom:10px}
 .p-name{display:block;color:var(--ink,#1c2b1f);visibility:visible;opacity:1}
 .pay-note{background:#e9f7ec;border:1.5px solid #bfe6cb;border-radius:16px;padding:15px;margin-top:12px;line-height:1.6}
@@ -306,7 +306,7 @@ nav.bottom .ic svg{width:23px;height:23px;display:block;margin:0 auto}
 .notice-speed button{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.22);color:inherit;font-size:17px;font-weight:900;line-height:1}
 .float-contact{position:fixed;right:14px;bottom:92px;z-index:60;display:flex;flex-direction:column;gap:12px}
 .float-contact a{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28);text-decoration:none}
-.float-contact a.wa-float{background:#25d366}.float-contact a.tg-float{background:#229ed9}
+.float-contact a.wa-float{background:#25d366}.float-contact a.tg-float{background:#229ed9}.float-contact a.fb-float{background:#1877f2}
 .float-contact svg{width:32px;height:32px}
 @media(min-width:560px){.float-contact{right:calc(50% - 256px)}}
 
@@ -619,7 +619,7 @@ const EN_MAP={
 "মোবাইল পেমেন্ট (বিকাশ / নগদ / রকেট)":"Mobile Payments (bKash / Nagad / Rocket)","নম্বর বসালে চেকআউটে কাস্টমার সেই নম্বরে Send Money করে ট্রানজেকশন আইডি দেবে। নম্বর খালি রাখলে “নম্বর শীঘ্রই যোগ হবে” দেখাবে।":"If you set a number, customers will Send Money to it at checkout and give the Transaction ID. If empty, “Number coming soon” is shown.",
 "নম্বর":"number","নির্দেশনা (খালি রাখলে সাধারণ নির্দেশনা দেখাবে)":"instructions (default shown if empty)","যেমন: Send Money করে ট্রানজেকশন আইডি দিন":"e.g. Send Money and give the Transaction ID",
 "দোকানে প্রবাসী পে দেখান":"Show Probashi Pay in shop","শিরোনাম":"Title","প্রবাসী পে-র লিংক":"Probashi Pay link","হোয়াটসঅ্যাপ লিংক (খালি রাখলে দেখাবে না)":"WhatsApp link (hidden if empty)","টেলিগ্রাম লিংক (খালি রাখলে দেখাবে না)":"Telegram link (hidden if empty)",
-"যোগাযোগ করুন":"Contact us","হোয়াটসঅ্যাপ নম্বর":"WhatsApp number","টেলিগ্রাম নম্বর / ইউজারনেম":"Telegram number / username",
+"যোগাযোগ করুন":"Contact us","ফেসবুক পেজে ফলো করুন":"Follow our Facebook Page","ফেসবুক পেজের লিংক / ইউজারনেম":"Facebook Page link / username","হোয়াটসঅ্যাপ নম্বর":"WhatsApp number","টেলিগ্রাম নম্বর / ইউজারনেম":"Telegram number / username",
 "নম্বর বসালেই দোকানে হোয়াটসঅ্যাপ/টেলিগ্রাম বাটন অটোমেটিক চালু হবে। খালি রাখলে বাটন দেখাবে না। যেকোনো সময় নম্বর বদলাতে পারবেন।":"Add a number and the WhatsApp/Telegram buttons turn on automatically in the shop. Leave empty to hide them. You can change the numbers anytime.",
 "বাংলাদেশি নম্বর 01XXXXXXXXX, সৌদি নম্বর 05XXXXXXXX, অথবা +880... / পুরো লিংক — যেকোনোভাবে লিখলেই হবে":"BD number 01XXXXXXXXX, Saudi number 05XXXXXXXX, or +880... / full link — any format works",
 "টেলিগ্রামে ইউজারনেম (@name) বা মোবাইল নম্বর — যেকোনোভাবে লিখলেই হবে":"Telegram username (@name) or mobile number — any format works",
@@ -847,7 +847,7 @@ const FASHION_CATS=["fashion","women","saree","kids","men","threepiece","borka"]
 const DEFAULT_SETTINGS={shopName:"খিদমাহ্ সওদা বাজার",freeThreshold:3,deliveryCharge:80,rewardPerDay:10,rewardTarget:100,
  probashi:{visible:true,title:"প্রবাসী পে — প্রবাসী ও বাংলাদেশ স্মার্ট ওয়ালেট",
   text:"প্রবাস থেকে সহজে বাংলাদেশে টাকা পাঠান ও মোবাইল রিচার্জ করুন। নতুন গ্রাহক অ্যাকাউন্টে আকর্ষণীয় বোনাস, আর ৬ মাস পর্যন্ত গ্রাহকের টাকা পাঠাতে কোনো খরচ নেই!",
-  link:"https://khidmah-sauda-project.github.io/probashi-pay/",whatsapp:"",telegram:"",accountNumber:"",accountName:"",payInstructions:"",
+  link:"https://khidmah-sauda-project.github.io/probashi-pay/",whatsapp:"",telegram:"",facebook:"https://www.facebook.com/KhidmahSawdaBazar",accountNumber:"",accountName:"",payInstructions:"",
   saAgentTitle:"🇸🇦 সৌদি আরবেও সাব-এজেন্ট নিয়োগ চলছে!",
   saAgentText:"নিজের কাজের পাশাপাশি বাড়তি আয়ের জন্য খিদমাহ্ সওদা বাজার ও প্রবাসী পে-র সাব-এজেন্ট হোন। সৌদি আরবে থাকা বাংলাদেশি ভাইদের জন্য দারুণ সুযোগ — নিজের এলাকায় বসেই গ্রাহকদের সেবা দিয়ে আয় করুন।"},
  saudi:{rate:32,makkahCharge:15,courierCharge:30,freeDelivery:true},
@@ -1363,16 +1363,24 @@ function telegramLink(raw){
   const d=normalizePhoneDigits(v);
   return d?"https://t.me/+"+d:"";
 }
+function facebookLink(raw){
+  if(raw===undefined||raw===null)return DEFAULT_SETTINGS.probashi.facebook;
+  let v=String(raw).trim();if(!v)return "";
+  const m=v.match(/facebook\.com\/(@?[A-Za-z0-9.]{3,})/i);
+  if(m)return "https://www.facebook.com/"+m[1].replace(/^@/,"");
+  if(/^@?[A-Za-z0-9.]{3,}$/.test(v))return "https://www.facebook.com/"+v.replace(/^@/,"");
+  return "";
+}
 function contactButtonsHTML(){
-  const w=whatsappLink(pp().whatsapp),t=telegramLink(pp().telegram);
-  if(!w&&!t)return "";
-  return `<div class="contact-row">${w?`<a class="wa-btn" href="${esc(w)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 হোয়াটসঅ্যাপে মেসেজ করুন</a>`:""}${t?`<a class="tg-btn" href="${esc(t)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">✈️ টেলিগ্রামে মেসেজ করুন</a>`:""}</div>`;
+  const w=whatsappLink(pp().whatsapp),t=telegramLink(pp().telegram),f=facebookLink(pp().facebook);
+  if(!w&&!t&&!f)return "";
+  return `<div class="contact-row">${w?`<a class="wa-btn" href="${esc(w)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 হোয়াটসঅ্যাপে মেসেজ করুন</a>`:""}${t?`<a class="tg-btn" href="${esc(t)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">✈️ টেলিগ্রামে মেসেজ করুন</a>`:""}${f?`<a class="fb-btn" href="${esc(f)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">👍 ফেসবুক পেজে ফলো করুন</a>`:""}</div>`;
 }
 function contactSectionHTML(){
   const b=contactButtonsHTML();
   return b?`<div class="contact-wrap"><h3>📞 যোগাযোগ করুন</h3>${b}</div>`:"";
 }
-function renderFloatingContact(){const el=$("floatContact");if(!el)return;const w=whatsappLink(pp().whatsapp),t=telegramLink(pp().telegram);el.innerHTML=(w?`<a class="wa-float" href="${esc(w)}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg></a>`:"")+(t?`<a class="tg-float" href="${esc(t)}" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8L18 6.3c.4-.3-.1-.5-.6-.2L6.6 12.9 2 11.5c-1-.3-1-1 .2-1.5l18.2-7c.8-.3 1.6.2 1.5 1.4z"/></svg></a>`:"");}
+function renderFloatingContact(){const el=$("floatContact");if(!el)return;const w=whatsappLink(pp().whatsapp),t=telegramLink(pp().telegram),f=facebookLink(pp().facebook);el.innerHTML=(w?`<a class="wa-float" href="${esc(w)}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg></a>`:"")+(f?`<a class="fb-float" href="${esc(f)}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>`:"")+(t?`<a class="tg-float" href="${esc(t)}" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8L18 6.3c.4-.3-.1-.5-.6-.2L6.6 12.9 2 11.5c-1-.3-1-1 .2-1.5l18.2-7c.8-.3 1.6.2 1.5 1.4z"/></svg></a>`:"");}
 function renderHomeContact(){const el=$("homeContact");if(el)el.innerHTML=contactSectionHTML();}
 
 /* ---------- Probashi Pay (প্রবাসী পে) ---------- */
@@ -2532,12 +2540,14 @@ function adminSettings(){
     <div class="two"><div><label>মক্কা ও আশেপাশে নিজে ডেলিভারি চার্জ (SAR)</label><input id="saMakkah" type="number" step="0.01" value="${saudiCfg().makkahCharge}"></div>
     <div><label>অন্য শহরে কুরিয়ার চার্জ (SAR)</label><input id="saCourier" type="number" step="0.01" value="${saudiCfg().courierCharge}"></div></div>
     <label style="display:flex;gap:9px;align-items:center"><input type="checkbox" id="saFree" ${saudiCfg().freeDelivery!==false?"checked":""} style="width:auto"> সৌদিতেও ৩টি পণ্যে ফ্রি ডেলিভারি</label>
-    <h3 style="margin-top:24px">📞 যোগাযোগ করুন (হোয়াটসঅ্যাপ / টেলিগ্রাম)</h3>
+    <h3 style="margin-top:24px">📞 যোগাযোগ করুন (হোয়াটসঅ্যাপ / টেলিগ্রাম / ফেসবুক)</h3>
     <p style="color:var(--muted)">নম্বর বসালেই দোকানে হোয়াটসঅ্যাপ/টেলিগ্রাম বাটন অটোমেটিক চালু হবে। খালি রাখলে বাটন দেখাবে না। যেকোনো সময় নম্বর বদলাতে পারবেন।</p>
     <label>হোয়াটসঅ্যাপ নম্বর</label><input id="ppWhatsapp" inputmode="tel" value="${esc(pp().whatsapp||"")}" placeholder="01XXXXXXXXX / 05XXXXXXXX / +880..." oninput="contactPreview()">
     <p style="color:var(--muted);font-size:13px;margin-top:5px">বাংলাদেশি নম্বর 01XXXXXXXXX, সৌদি নম্বর 05XXXXXXXX, অথবা +880... / পুরো লিংক — যেকোনোভাবে লিখলেই হবে</p>
     <label>টেলিগ্রাম নম্বর / ইউজারনেম</label><input id="ppTelegram" value="${esc(pp().telegram||"")}" placeholder="01XXXXXXXXX / @username" oninput="contactPreview()">
     <p style="color:var(--muted);font-size:13px;margin-top:5px">টেলিগ্রামে ইউজারনেম (@name) বা মোবাইল নম্বর — যেকোনোভাবে লিখলেই হবে</p>
+    <label>ফেসবুক পেজের লিংক / ইউজারনেম</label><input id="ppFacebook" value="${esc(pp().facebook??DEFAULT_SETTINGS.probashi.facebook)}" placeholder="facebook.com/KhidmahSawdaBazar" oninput="contactPreview()">
+    <p style="color:var(--muted);font-size:13px;margin-top:5px">লিংক বসালে দোকানে নীল ফেসবুক বাটন ভেসে থাকবে। খালি রাখলে বাটন দেখাবে না</p>
     <div id="contactPreview" style="margin-top:12px"></div>
     <button class="big-btn" style="margin-top:18px" onclick="submitSettings()">সব সেভ করুন</button>
     ${auth?"":`<label style="margin-top:22px">এডমিন পিন বদলান (ডেমো মোড)</label><input id="asPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="নতুন পিন (৪–৬ ডিজিট)">
@@ -2547,10 +2557,10 @@ function adminSettings(){
 
 function contactPreview(){
   const el=$("contactPreview");if(!el)return;
-  const w=whatsappLink($("ppWhatsapp")?.value),t=telegramLink($("ppTelegram")?.value);
-  const wRaw=($("ppWhatsapp")?.value||"").trim(),tRaw=($("ppTelegram")?.value||"").trim();
-  el.innerHTML=(w||t)?`<div class="contact-row">${w?`<a class="wa-btn" href="${esc(w)}" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপে মেসেজ করুন</a>`:""}${t?`<a class="tg-btn" href="${esc(t)}" target="_blank" rel="noopener">✈️ টেলিগ্রামে মেসেজ করুন</a>`:""}</div>`
-    :((wRaw||tRaw)?`<p style="color:#c62828;font-weight:800">${wRaw&&!w?"সঠিক হোয়াটসঅ্যাপ নম্বর দিন (যেমন 01XXXXXXXXX)":"সঠিক টেলিগ্রাম নম্বর/ইউজারনেম দিন"}</p>`:"");
+  const w=whatsappLink($("ppWhatsapp")?.value),t=telegramLink($("ppTelegram")?.value),f=facebookLink($("ppFacebook")?.value);
+  const wRaw=($("ppWhatsapp")?.value||"").trim(),tRaw=($("ppTelegram")?.value||"").trim(),fRaw=($("ppFacebook")?.value||"").trim();
+  el.innerHTML=(w||t||f)?`<div class="contact-row">${w?`<a class="wa-btn" href="${esc(w)}" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপে মেসেজ করুন</a>`:""}${t?`<a class="tg-btn" href="${esc(t)}" target="_blank" rel="noopener">✈️ টেলিগ্রামে মেসেজ করুন</a>`:""}${f?`<a class="fb-btn" href="${esc(f)}" target="_blank" rel="noopener">👍 ফেসবুক পেজে ফলো করুন</a>`:""}</div>`
+    :((wRaw||tRaw||fRaw)?`<p style="color:#c62828;font-weight:800">${wRaw&&!w?"সঠিক হোয়াটসঅ্যাপ নম্বর দিন (যেমন 01XXXXXXXXX)":(tRaw&&!t?"সঠিক টেলিগ্রাম নম্বর/ইউজারনেম দিন":"সঠিক ফেসবুক পেজের লিংক দিন")}</p>`:"");
 }
 function collectNotices(){
   const items=[];
@@ -2578,12 +2588,13 @@ async function submitSettings(){
   settings.payments={};
   for(const[k]of MOBILE_PAYMENTS)settings.payments[k]={visible:$("payVisible_"+k).checked,
     number:$("payNumber_"+k).value.trim(),instructions:$("payInstr_"+k).value.trim()};
-  const waNum=$("ppWhatsapp").value.trim(),tgNum=$("ppTelegram").value.trim();
+  const waNum=$("ppWhatsapp").value.trim(),tgNum=$("ppTelegram").value.trim(),fbLink=$("ppFacebook").value.trim();
   if(waNum&&!whatsappLink(waNum)){toast("সঠিক হোয়াটসঅ্যাপ নম্বর দিন (যেমন 01XXXXXXXXX)");return;}
   if(tgNum&&!telegramLink(tgNum)){toast("সঠিক টেলিগ্রাম নম্বর/ইউজারনেম দিন");return;}
+  if(fbLink&&!facebookLink(fbLink)){toast("সঠিক ফেসবুক পেজের লিংক দিন");return;}
   settings.probashi={visible:$("ppVisible").checked,title:$("ppTitle").value.trim()||DEFAULT_SETTINGS.probashi.title,
     text:$("ppText").value.trim(),link:$("ppLink").value.trim()||DEFAULT_SETTINGS.probashi.link,
-    whatsapp:waNum,telegram:tgNum,
+    whatsapp:waNum,telegram:tgNum,facebook:fbLink,
     accountNumber:$("ppAccountNumber").value.trim(),accountName:$("ppAccountName").value.trim(),
     payInstructions:$("ppPayInstr").value.trim(),
     saAgentTitle:$("ppSaTitle").value.trim()||DEFAULT_SETTINGS.probashi.saAgentTitle,
